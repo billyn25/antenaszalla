@@ -2,6 +2,11 @@
 
 ## Estado de esta versión
 
+Revisión editorial vigente: **`20261127-limpieza`**. Conserva la recuperación
+municipal y simplifica la presentación de noticias, canales, previsión y datos
+locales. Las fuentes y la metodología se mantienen en los datos y en esta
+documentación técnica.
+
 La recuperación se implementa sobre `rapid-base-zalla`, la rama de producción de Antenas Zalla. Sustituye la agrupación de municipios por una ficha propia para cada localidad del inventario histórico. Las URLs canónicas se conservan y las variantes históricas de nombres y extensiones siguen resolviendo a su municipio correspondiente.
 
 | Elemento | Resultado del paquete construido |
@@ -26,7 +31,7 @@ Los recuentos proceden de `dist/coverage-manifest.json`, `dist/public-seo-manife
 
 La política de `scripts/municipal-coverage.mjs` pasa a `all-municipalities`. Todas las localidades reciben su propia página con independencia de la población y de la distancia a una ciudad próxima. Las prioridades anteriores permanecen como referencias editoriales y ya no determinan qué municipio puede tener ficha.
 
-Cada índice provincial enlaza con todos sus municipios y muestra su trayecto desde Bilbao. El buscador de portada utiliza el mismo inventario completo. Las fichas incluyen entre cinco y seis localidades cercanas, ordenadas por proximidad entre coordenadas, y un enlace al directorio provincial. Se comprueba que cada ficha recibe al menos un enlace desde otra localidad.
+Cada índice provincial enlaza con todos sus municipios y muestra su trayecto desde Bilbao. El buscador de portada utiliza el mismo inventario completo. Las fichas incluyen entre cinco y seis localidades cercanas, ordenadas por proximidad entre coordenadas, y un enlace al directorio provincial. Se comprueba que cada ficha recibe al menos un enlace desde otra localidad. Los enlaces del bloque final de portada utilizan la URL municipal sin `#comprobaciones-tdt-locales`, por lo que abren la cabecera de cada ficha.
 
 Las cifras junto a los pueblos cercanos corresponden al recorrido **desde Bilbao**. El texto que acompaña a los enlaces identifica este origen para que no se interpreten como distancias desde la localidad abierta.
 
@@ -40,7 +45,7 @@ El [documento de consolidación del 13 de noviembre](consolidacion-municipal.md)
 
 La distancia procede de un itinerario por carretera calculado con el perfil de coche de OSRM. Los kilómetros se redondean a enteros y el tiempo al múltiplo de cinco minutos más próximo; metros y segundos originales se conservan en los datos. No se utiliza una conversión desde distancia aérea. El inventario no contiene rutas pendientes ni resultados de sustitución mediante `fallback_speed`.
 
-Cada ficha muestra la cifra dentro del HTML inicial, una explicación breve sobre el tiempo de conducción y un enlace a Google Maps con las mismas coordenadas. La estimación no incorpora tráfico en directo ni espera de disponibilidad; la dirección final y la hora de visita se concretan al contactar. En Bilbao se muestra «Desplazamiento urbano según barrio», en lugar de presentar la referencia matemática de cero minutos como una llegada inmediata.
+Cada ficha muestra la cifra dentro del HTML inicial, la nota breve «Trayecto aproximado en coche.» y un enlace a Google Maps con las mismas coordenadas. La estimación no incorpora tráfico en directo ni espera de disponibilidad; la dirección final y la hora de visita se concretan al contactar. En Bilbao se muestra «Desplazamiento urbano según barrio», en lugar de presentar la referencia matemática de cero minutos como una llegada inmediata.
 
 El origen del cálculo no modifica la dirección del negocio en Zalla. El navegador y el despliegue leen los datos guardados y no consultan OSRM. La metodología, las comprobaciones y la actualización manual están en [Desplazamientos desde Bilbao](bilbao-routes.md).
 
@@ -59,7 +64,7 @@ Las diez guías conservan la información específica de instalación y reparaci
 
 Las prioridades de servicios proceden de perfiles locales revisados. Cuando no existe ese perfil, se desarrollan primero TDT, porteros y videoporteros y se conserva el acceso al catálogo completo. Se elimina la elección anterior basada en el hash del nombre del pueblo.
 
-Las referencias de calles, núcleos y códigos postales se mantienen donde están documentadas. Para los demás municipios se solicita la dirección precisa. Las fotografías y trabajos existentes mantienen su contexto; esta recuperación no atribuye una instalación nueva a cada municipio.
+Las referencias de calles, núcleos y códigos postales se mantienen donde están documentadas. Para los demás municipios se solicita la dirección precisa. La limpieza retira los desplegables y pies visibles de fuentes geográficas; sus referencias permanecen en los JSON del proyecto. Las fotografías y trabajos existentes mantienen su contexto; esta recuperación no atribuye una instalación nueva a cada municipio.
 
 Las fichas municipales conservan las diez tarjetas de servicio, con un resumen breve y su enlace a la guía completa. Se retiran las rotaciones de síntomas, marcas y explicaciones que solo dependían del nombre del municipio. Los apartados de recepción describen qué comprobar y qué información enviar, sin presentar como incidencia local algo que no se ha documentado. Los textos de SAT-TDT y Starlink distinguen televisión e internet y conservan sus condiciones de acceso e instalación.
 
@@ -73,23 +78,23 @@ La tabla nacional distingue los siete múltiples: RGE1, RGE2 y MPE1 a MPE5. La S
 
 La referencia regional diferencia Euskadi, Navarra, Castilla y León, Cantabria y La Rioja. En Euskadi se identifican ETB1, ETB2, ETB1 ON y ETB2 ON según la reorganización de EITB de marzo de 2026. Para Navarra se explica el alcance de ETB1 ON en las demarcaciones documentadas. Las ediciones provinciales de La 8 y el caso León/Bierzo se distinguen de La 7 de Castilla y León; La 7 Rioja no se confunde con La Séptima nacional.
 
-La recepción exacta depende del centro emisor, la demarcación y la dirección. Por ello no se asigna una frecuencia UHF única a toda una provincia ni se promete recibir todos los canales en cada domicilio. Se enlaza la consulta oficial por código postal. La guía de La Séptima/UHD permanece accesible desde las fichas.
+La recepción exacta depende del centro emisor, la demarcación y la dirección. Por ello no se asigna una frecuencia UHF única a toda una provincia ni se promete recibir todos los canales en cada domicilio. La interfaz conserva la tabla y el enlace a la guía interna de La Séptima/UHD, sin listas externas de fuentes ni enlaces de consulta oficial. Las URLs de consulta y las notas de alcance se mantienen en `content/tdt-regional.json` y en la documentación técnica.
 
 ## Previsión municipal de AEMET
 
-La sección `#tiempo` utiliza el código INE de cada municipio. La ficha estática incluye el enlace oficial, la atribución y una explicación de la previsión. Cuando el bloque se aproxima a la pantalla, el cliente solicita `/api/tiempo?code=…` y muestra hasta tres días con temperatura, cielo, lluvia y viento, siempre que AEMET proporcione esos valores.
+La sección `#tiempo` utiliza el código INE de cada municipio. La ficha estática muestra el título municipal y el estado «Cargando previsión…», sin enlaces externos. Cuando el bloque se aproxima a la pantalla, el cliente solicita `/api/tiempo?code=…` y muestra hasta tres días con temperatura, cielo, lluvia y viento, siempre que AEMET proporcione esos valores. La atribución es un texto breve: `© AEMET · fecha de elaboración`. Los recursos usan la versión `20261127-2`.
 
-La función de Netlify consulta el XML público municipal de AEMET y solo admite los 2.007 códigos del inventario. Verifica identidad, fechas, tamaño y estructura. La caché dura como máximo veinte minutos y se rechazan previsiones de más de treinta y seis horas. La interfaz retira los datos al caducar y conserva un enlace a la fuente ante una indisponibilidad. No genera valores de sustitución.
+La función de Netlify consulta el XML público municipal de AEMET y solo admite los 2.007 códigos del inventario. Verifica identidad, fechas, tamaño y estructura. La caché dura como máximo veinte minutos y se rechazan previsiones de más de treinta y seis horas. La interfaz retira los datos al caducar. Ante una indisponibilidad muestra «Previsión no disponible.» y «Reintentar». No genera valores de sustitución.
 
-Los intervalos de predicción se muestran en horario peninsular y se conserva la fecha de elaboración de la fuente. Se aclara que la previsión corresponde a la capital del municipio. Los porcentajes de intervalos parciales no se presentan como probabilidad de todo el día. El bloque no necesita geolocalización del visitante, cookies ni un iframe externo.
+Los intervalos de predicción se muestran en horario peninsular y se conserva la fecha de elaboración de la fuente. La previsión corresponde a la capital del municipio; este alcance queda documentado en la ficha técnica, sin repetirlo como nota en la interfaz. Los porcentajes de intervalos parciales no se presentan como probabilidad de todo el día. El bloque no necesita geolocalización del visitante, cookies ni un iframe externo.
 
 La implementación, fuentes y comprobaciones están descritas en [Previsión municipal de AEMET](local-weather.md). Las consultas reales previas al despliegue comprobaron Zalla, León y Vitoria-Gasteiz, incluido el cero inicial de su código `01059`.
 
 ## Noticias automáticas en los 2.007 municipios
 
-La cobertura de noticias pasa de quince localidades prioritarias al inventario completo. Cada ficha recibe una sección `#actualidad-television-local` con hasta tres titulares de televisión y enlaces a las publicaciones originales. Las fechas se conservan y los textos identifican las tarjetas como noticias generales. No se atribuyen los cambios nacionales de televisión a sucesos ocurridos en el municipio.
+La cobertura de noticias pasa de quince localidades prioritarias al inventario completo. Cada ficha recibe una sección `#actualidad-television-local` con hasta tres titulares de televisión, cada uno enlazado a su publicación. Las tarjetas conservan fecha, medio y la indicación «vía Google Noticias» cuando corresponde. La revisión `20261127-limpieza` elimina el prefijo «Fuente:», la introducción explicativa y los enlaces duplicados a la misma noticia. No se atribuyen los cambios nacionales de televisión a sucesos ocurridos en el municipio.
 
-El blog mantiene su colección máxima de 45 noticias y su paginación de 15. `refresh-blog` intenta actualizar la colección compartida cada cuatro horas; la renovación al visitar el blog también se mantiene. Las noticias nuevas dependen de las publicaciones disponibles en las fuentes. `town-news-feed` ofrece una versión JSON compacta de esa misma colección de Netlify Blobs, con caché de cinco minutos, sin abrir otra recogida de noticias. Cada transformación municipal necesita una sola consulta a ese endpoint, en lugar de descargar las páginas del blog.
+El blog mantiene su colección máxima de 45 noticias y su paginación de 15. Si no hay noticias disponibles, presenta un estado breve; la sección de cambios por satélite se omite cuando no contiene avisos. El bloque práctico conserva sus instrucciones y enlaza a la guía interna de TDT y UHD. `refresh-blog` intenta actualizar la colección compartida cada cuatro horas; la renovación al visitar el blog también se mantiene. Las noticias nuevas dependen de las publicaciones disponibles en las fuentes. `town-news-feed` ofrece una versión JSON compacta de esa misma colección de Netlify Blobs, con caché de cinco minutos, sin abrir otra recogida de noticias. Cada transformación municipal necesita una sola consulta a ese endpoint, en lugar de descargar las páginas del blog.
 
 La selección combina el municipio, la URL de cada noticia, la fecha relativa de publicación y la diversidad de temas y medios. Se mantiene estable con la misma colección y puede renovarse cuando entran titulares nuevos. Los ámbitos regionales reconocidos filtran noticias que no corresponden al territorio; las referencias de ETB/EITB admiten también Navarra, sin afirmar que exista cobertura en cada dirección.
 
@@ -103,7 +108,7 @@ Las pruebas de `town-news`, `town-news-feed` y `town-news-build` verifican el in
 
 El mapa de cobertura se guarda en `assets/cobertura-provincias.svg` y se reutiliza mediante una imagen con dimensiones explícitas y carga diferida. Los enlaces provinciales permanecen junto al mapa. El directorio municipal se comparte en `assets/municipios-consulta.json`; el formulario de portada y el buscador lo cargan cuando corresponde.
 
-En el paquete comprobado, el HTML de portada pasa de **340.536 a 108.570 bytes** después de la externalización y del resto de ajustes finales. Son tamaños del HTML sin comprimir; no constituyen una medición de Core Web Vitals. Se retiran las estrellas decorativas para evitar que se interpreten como valoraciones de clientes.
+En la ampliación anterior a la limpieza visual, el HTML de portada pasó de **340.536 a 108.570 bytes** después de la externalización y del resto de ajustes finales. Esta medición histórica no representa el tamaño del paquete de limpieza, que se comprueba en su manifiesto de construcción. Son tamaños del HTML sin comprimir; no constituyen una medición de Core Web Vitals. Se retiran las estrellas decorativas para evitar que se interpreten como valoraciones de clientes.
 
 ## Inventario CSV
 
@@ -130,4 +135,4 @@ La revisión pública se ejecuta después del despliegue con `npm run audit:live
 
 El sitemap principal permanece en [https://antenaszalla.com/sitemap.xml](https://antenaszalla.com/sitemap.xml). Su envío a Search Console y el seguimiento de indexación se realizan por separado. Estas comprobaciones acreditan la recuperación técnica y de navegación; el posicionamiento se evalúa después del rastreo de Google. No se incorporan exportaciones ni datos privados de Search Console a esta documentación.
 
-`content/recovery-release.json` registra la revisión editorial del 27 de noviembre. Los `lastmod` de las páginas afectadas reflejan esa revisión; una reconstrucción o una actualización de titulares sindicados no adelanta por sí sola esa fecha.
+`content/recovery-release.json` registra la revisión editorial `20261127-limpieza`, del 27 de noviembre. Los `lastmod` de las páginas afectadas reflejan esa revisión; una reconstrucción o una actualización de titulares sindicados no adelanta por sí sola esa fecha.

@@ -71,7 +71,8 @@ for(const g of guides) {
   assert.equal((html.match(/<details>/g)||[]).length,3);
   assert(html.includes('id="presupuesto"'));
   assert(html.includes(`href="${DOMAIN+guideRoute(g)}"`));
-  for(const [label,url] of g.sources) {assert.equal(new URL(url).protocol,'https:');assert(html.includes(label));}
+  for(const [label,url] of g.sources) {assert(label.trim());assert.equal(new URL(url).protocol,'https:');}
+  assert(!/class="[^"]*\bservice-sources\b/.test(html),'La guía todavía muestra el listado de fuentes: '+g.name);
 }
 const report={towns:towns.length,fullServiceCardsPerTown:10,extendedDiagnosticsPerTown:3,availableGuideLinksPerTown:guides.length,directContactLinksPerTown:contactCounts[0],guideLinksFromTowns:links,guides:guides.length,index:'/servicios/',sampleTowns:sampleSize,comparedPairs:similarityPairs,finalSampleMeanSimilarity:+(similarityTotal/similarityPairs).toFixed(3),finalSampleMaxSimilarity:+highestSimilarity.score.toFixed(3),similarityPair:[highestSimilarity.a,highestSimilarity.b],release:SERVICE_RELEASE};
 console.log('CALIDAD DE SERVICIOS OK: '+JSON.stringify(report));

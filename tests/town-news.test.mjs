@@ -64,7 +64,7 @@ test('municipal selection is stable, diverse and limited to dated source headlin
       assert.ok(source);
       assert.equal(entry.title,source.label);
       assert.equal(entry.iso,source.date);
-      assert.match(entry.source,/^Fuente: (Mundoplus|SatCesc)$/);
+      assert.match(entry.source,/^(Mundoplus|SatCesc)$/);
     }
     combinations.add(selected.map(item=>item.href).join('|'));
   }
@@ -89,7 +89,7 @@ test('untrusted, future, obsolete and irrelevant data is filtered and source nam
   ]};
   assert.equal(select(dirty).length,1);
   const safe=select({items:[{...valid,publisher:'Fuente inventada',label:'Cambio TDT <script>alert(1)</script> & "canal"'}]});
-  assert.equal(safe[0].source,'Fuente: Mundoplus');
+  assert.equal(safe[0].source,'Mundoplus');
   const html=insertTownNews(shell,zalla,safe);
   assert.doesNotMatch(html,/<script>alert|Fuente inventada/);
   assert.match(html,/&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
@@ -108,7 +108,8 @@ test('current news replaces only its marked section and keeps work, metadata and
   assert.match(updated,/data-town-news-mode="current"/);
   assert.equal((updated.match(/id="actualidad-television-local"/g)||[]).length,1);
   assert.equal((updated.match(/\/assets\/town-news.css/g)||[]).length,1);
-  assert.match(updated,/Noticias generales de televisión con fecha y fuente original/);
+  assert.doesNotMatch(updated,/Noticias generales de televisión con fecha y fuente original|Fuente:/);
+  assert.equal((updated.match(/class="town-news-source">(?:Mundoplus|SatCesc)<\/p>/g)||[]).length,3);
   assert.ok(updated.includes('<section id="trabajos"><img src="/trabajo.webp" alt="Trabajo real"><p>Descripción existente</p></section>'));
   assert.match(updated,/<h1>Antenista en Zalla<\/h1>/);
   assert.match(updated,/<footer>670 042 626<\/footer>/);
@@ -120,6 +121,17 @@ test('current news replaces only its marked section and keeps work, metadata and
   assert.match(empty,/href="\/blog\/"/);
   assert.doesNotMatch(empty,/<time/);
   assert.equal(insertTownNews(shell.replace('</main>',''),zalla,select(data)),shell.replace('</main>',''));
+});
+
+test('municipal cards retain brief syndication attribution and the exact source link',()=>{
+  const syndicated={...items[0],publisher:'Mundoplus',via:'Google Noticias',url:'https://news.google.com/rss/articles/CBMi_Municipal123?oc=5'};
+  const selected=select({items:[syndicated]});
+  assert.equal(selected[0].source,'Mundoplus · vía Google Noticias');
+  const html=insertTownNews(shell,zalla,selected);
+  assert.ok(html.includes(`<h3><a href="${syndicated.url}">${syndicated.label}</a></h3>`));
+  assert.ok(html.includes(`<time datetime="${syndicated.date}">`));
+  assert.match(html,/<p class="town-news-source">Mundoplus · vía Google Noticias<\/p>/);
+  assert.doesNotMatch(html,/Fuente:|fuente original/);
 });
 
 test('the edge reads one shared JSON feed and returns three server-rendered source links',async()=>{

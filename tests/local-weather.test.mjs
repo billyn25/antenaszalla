@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createWeatherHandler, parseAemetForecast } from '../netlify/functions/local-weather.mjs';
-import { renderLocalWeather, localWeatherAssetTags } from '../scripts/local-weather.mjs';
+import { renderLocalWeather, localWeatherAssetTags, LOCAL_WEATHER_RELEASE } from '../scripts/local-weather.mjs';
 
 const now = Date.parse('2026-11-27T11:00:00Z');
 const town = { code: '48096', name: 'Zalla' };
@@ -100,12 +100,12 @@ test('ISO-8859-15 source decodes accents and copyright correctly', async () => {
   assert.equal((await response.json()).source.copyright, '© AEMET');
 });
 
-test('static weather panel works as an official link without JavaScript and escapes local names', () => {
+test('static weather panel has plain attribution, no external links or explanatory copy, and escapes local names', () => {
   const html = renderLocalWeather({ code: '48096', name: '<Zalla & entorno>' });
   assert.match(html, /El tiempo en &lt;Zalla &amp; entorno&gt;/);
   assert.match(html, /data-weather-code="48096"/);
-  assert.match(html, /href="https:\/\/www\.aemet\.es\/es\/eltiempo\/prediccion\/municipios\/zalla-entorno-id48096"/);
   assert.match(html, /© AEMET/);
-  assert.doesNotMatch(html, /\d+°C|\d+%|iframe|localStorage/);
-  assert.match(localWeatherAssetTags(), /local-weather\.js\?v=20261127" defer/);
+  assert.match(html, />Reintentar<\/button>/);
+  assert.doesNotMatch(html, /<a\b|href=|https?:\/\/|avisos|nota.legal|capital del municipio|Puede variar|se confirma|Para preparar|\d+°C|\d+%|iframe|localStorage/);
+  assert.ok(localWeatherAssetTags().includes(`local-weather.js?v=${LOCAL_WEATHER_RELEASE}" defer`));
 });

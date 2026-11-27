@@ -33,7 +33,7 @@ assert.equal(new Set(towns.map(t=>t.publicPath)).size,expected.length,'Dos munic
 const recovery=read('recovery-manifest.json');
 assert.equal(recovery.release,'20261127');assert.equal(recovery.municipalities,expected.length);assert.equal(recovery.journeys,expected.length);
 assert.equal(recovery.redirectedMunicipalities,0);assert.equal(recovery.origin,'Bilbao');
-assert.equal(recovery.editorialRelease,'20261127-contexto');
+assert.equal(recovery.editorialRelease,'20261127-limpieza');
 assert.equal(recovery.weatherMunicipalities,towns.length);assert.equal(recovery.newsMunicipalities,towns.length);
 assert.equal(recovery.regionalTdtPages,towns.length+coverage.provinces.length);
 assert.deepEqual(new Set(townNewsLocalities.map(t=>t.code+'|'+t.route)),new Set(towns.map(t=>t.code+'|'+t.publicPath)),'Noticias: inventario distinto al de las fichas canónicas');
@@ -86,6 +86,10 @@ assert.equal(sitemapUrls.length,indexable.size,'Sitemaps incompletos o duplicado
 assert.deepEqual(new Set(sitemapUrls),indexable,'Los sitemaps no coinciden con las URLs canónicas');
 for(const town of towns)assert(indexable.has(DOMAIN+town.publicPath),`Municipio ausente del sitemap: ${town.name}`);
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+for(const [,href] of home.matchAll(/<a\b[^>]*href="([^"]+)"/g)){
+ const url=new URL(decodeHtml(href),DOMAIN);
+ if(url.origin===DOMAIN&&retained.has(url.pathname))assert(!url.hash,'Un enlace de pueblo en portada salta a un apartado: '+href);
+}
 assert(home.includes('id="pais-vasco"'),'Falta la cobertura destacada del País Vasco en portada');
 for(const route of ['/antenas-bizkaia/','/antenas-guipuzcoa/','/antenas-alava/',GETARIA_CANONICAL_PATH,'/antenas-bizkaia/lekeitio'])assert(home.includes(`href="${route}"`),`Falta enlace destacado del País Vasco: ${route}`);
 const stats=home.match(/<section\b[^>]*\bid="zalla-stats"[^>]*>[\s\S]*?<\/section>/)?.[0];
@@ -131,6 +135,11 @@ for(const town of towns){
  assert.equal((html.match(/data-local-weather\s/g)||[]).length,1,'Previsión ausente o repetida: '+town.name);
  assert(html.includes(`data-weather-code="${town.code}"`),'Previsión de otro municipio: '+town.name);
  assert(html.includes('/assets/local-weather.js')&&html.includes('/assets/local-weather.css'),'Faltan recursos meteorológicos: '+town.name);
+ for(const id of ['tiempo','canales-tdt-provincia']){
+  const block=html.match(new RegExp(`<section\\b[^>]*id="${id}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0]||'';
+  assert(block&&!/<a\b[^>]*href="https?:/i.test(block),'Sigue habiendo enlaces externos en '+id+': '+town.name);
+ }
+ assert(!/class="(?:local-area-sources|local-guide-sources)"/.test(html),'Siguen las notas de fuentes geográficas: '+town.name);
  assert.equal((html.match(/id="actualidad-television-local"/g)||[]).length,1,'Noticias ausentes o repetidas: '+town.name);
  assert(html.includes(`data-town-news-code="${town.code}"`)&&html.includes(`data-town-news-release="${TOWN_NEWS_RELEASE}"`),'Noticias de otra localidad: '+town.name);
  const newsBlock=html.match(/<section\b[^>]*id="actualidad-television-local"[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
@@ -142,7 +151,7 @@ for(const town of towns){
  assert(html.includes(`data-local-area-release="${LOCAL_AREA_RELEASE}"`),`Falta la revisión local actual: ${town.name}`);
  assert(html.includes(`data-local-area-code="${town.code}"`),`Referencias de otro municipio: ${town.name}`);
  if(!localArea.postalCodes.length){
-  assert(html.includes('Indica el código postal de la dirección'),`Falta orientación para ubicar una instalación sin referencia postal: ${town.name}`);
+  assert(html.includes('Indica calle, número y código postal'),`Falta orientación para ubicar una instalación sin referencia postal: ${town.name}`);
   assert(!html.includes('class="local-area-postcodes"'),`Se ha publicado una referencia postal no documentada: ${town.name}`);
  }
  for(const item of [...localArea.areas,...localArea.streets])assert(html.includes(esc(item.name)),`Referencia geográfica no visible: ${town.name} / ${item.name}`);

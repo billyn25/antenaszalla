@@ -26,7 +26,10 @@ test('server delivers headlines and crawlable pagination without client renderin
   assert.match(html, /<h3><a href="https:\/\/www\.mundoplus\.tv/);
   assert.match(html, /rel="next" href="\/blog\/pagina\/2\/"/);
   assert.doesNotMatch(html, /Cargando noticias|news\.js|<button/);
-  assert.equal((html.match(/class="news-original"/g) || []).length, 15);
+  assert.equal((html.match(/<h3><a href="https:\/\//g) || []).length, 15);
+  assert.equal((html.match(/class="news-source"/g) || []).length, 15);
+  assert.equal((html.match(/<time datetime=/g) || []).length, 15);
+  assert.doesNotMatch(html, /class="news-original"|Noticias con fecha y fuente|Fuente:/);
   assert.match(response.headers.get('netlify-cdn-cache-control'), /durable/);
 });
 
@@ -123,15 +126,28 @@ test('syndicated attribution survives durable storage and is explicit in server-
   const response = await handle(new Request('https://antenaszalla.com/blog/'));
   const html = await response.text();
   assert.equal(response.status, 200);
-  assert.match(html, /Fuente: Mundoplus · vía Google Noticias/);
-  assert.match(html, /Fuente: SatCesc · vía Google Noticias/);
-  assert.match(html, /Fuente: Mundoplus<\/p>/);
+  assert.match(html, /class="news-source">Mundoplus · vía Google Noticias<\/p>/);
+  assert.match(html, /class="news-source">SatCesc · vía Google Noticias<\/p>/);
+  assert.match(html, /class="news-source">Mundoplus<\/p>/);
   assert.ok(html.includes(`<h3><a href="${google.url}">${google.label}</a></h3>`));
-  assert.ok(html.includes(`<a class="news-original" href="${google.url}">Ver noticia en Google Noticias</a>`));
+  assert.equal(html.split(`href="${google.url}"`).length-1,1,'the source remains clickable without a duplicate link');
   const googleCards = [...html.matchAll(/<article>([\s\S]*?)<\/article>/g)].map(match => match[1]).filter(card => card.includes('news.google.com/rss/articles/'));
   assert.equal(googleCards.length, 2);
   assert.ok(googleCards.every(card => !card.includes('Leer la publicación original')));
   assert.doesNotMatch(html, /news\.js|Cargando noticias/);
+});
+
+test('empty news stays concise and satellite changes retain their date, frequency and source',()=>{
+  const empty=renderBlogHtml(shell,{items:[],satelliteChanges:[]},{now});
+  assert.match(empty,/<p>No hay noticias disponibles por el momento\.<\/p>/);
+  assert.doesNotMatch(empty,/id="cambios-satelite"|No hay avisos|noticias recientes disponibles en esta selección/);
+  const satellite={channel:'Canal de prueba',change:'Cambio de frecuencia',date:'2026-11-12T12:00:00Z',url:'https://es.kingofsat.tv/news19.2E',frequency:'11000',polarization:'H'};
+  const html=renderBlogHtml(shell,{items:[item(1)],satelliteChanges:[satellite]},{now});
+  assert.match(html,/Canal de prueba · Cambio de frecuencia/);
+  assert.match(html,/Astra 19,2° Este · 11000 MHz, polarización horizontal/);
+  assert.match(html,/<time datetime="2026-11-12T12:00:00\.000Z">/);
+  assert.ok(html.includes(`<a href="${satellite.url}">KingOfSat</a>`));
+  assert.doesNotMatch(html,/Los avisos de KingOfSat indican|Comprueba la fecha, el satélite y la fuente|Consultar el listado original/);
 });
 
 test('runtime keeps trusted identity entities and limits copied source text', () => {

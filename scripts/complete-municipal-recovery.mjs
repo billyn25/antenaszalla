@@ -52,7 +52,7 @@ for(const doc of manifest.documents){
  html=html.replace(/<div\b[^>]*class="stars"[^>]*>[\s\S]*?<\/div>/g,'');
  html=html.replace(/<script\b[^>]*data-enquiry-towns[^>]*>[\s\S]*?<\/script>/,
   `<script type="application/json" data-enquiry-towns data-src="${dataUrl}"></script>`);
- html=html.replace(/href="\/assets\/site\.css(?:\?[^"]*)?"/g,'href="/assets/site.css?v=zalla-20261127-contexto"')
+ html=html.replace(/href="\/assets\/site\.css(?:\?[^"]*)?"/g,'href="/assets/site.css?v=zalla-20261127-limpieza"')
   .replace(/src="\/assets\/site\.js(?:\?[^"]*)?"/g,'src="/assets/site.js?v=zalla-20261127"');
  if(['town','province'].includes(doc.type)){
   const context=doc.type==='town'?townsByPath.get(doc.path):{type:'province',name:provincesByPath.get(doc.path)};
@@ -66,7 +66,6 @@ for(const doc of manifest.documents){
  if(doc.type==='town'){
   const town=townsByPath.get(doc.path);
   html=compactTownServiceCards(html,town);
-  html=html.replace('<p class="local-area-note">El diagnóstico y los materiales', '<p class="route-attribution">Datos de rutas: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>. Tiempo de conducción sin tráfico en directo.</p><p class="local-area-note">El diagnóstico y los materiales');
   const contextNav=`<nav class="wrap municipal-context-nav" aria-label="Información práctica en ${esc(displayPlaceName(town.name))}"><a href="#canales-tdt-provincia">Canales y UHD</a><a href="#actualidad-television-local">Noticias de televisión</a><a href="#tiempo">El tiempo en tu pueblo</a></nav>`;
   html=html.replace(/(<aside\b[^>]*data-bilbao-route[^>]*>[\s\S]*?<\/aside>)/,block=>block+contextNav+renderLocalWeather(town));
   html=html.replace('</head>',localWeatherAssetTags()+'</head>');
@@ -90,7 +89,7 @@ if(!mapSaved)throw new Error('No se ha generado el mapa compartido de cobertura'
 fs.appendFileSync(path.join(root,'assets/site.css'),fs.readFileSync('src/recovery.css','utf8'));
 fs.writeFileSync(path.join(root,'recovery-manifest.json'),JSON.stringify({
  release:'20261127',municipalities:towns.length,provinces:coverage.provinces.length,
- editorialRelease:'20261127-contexto',weatherMunicipalities,newsMunicipalities,regionalTdtPages,
+ editorialRelease:'20261127-limpieza',weatherMunicipalities,newsMunicipalities,regionalTdtPages,
  redirectedMunicipalities:coverage.redirected,journeys:towns.length,mapInstances,
  homeHtmlBytesBefore:homeBefore,homeHtmlBytesAfter:homeAfter,
  contactPhone:'+34670042626',origin:'Bilbao'

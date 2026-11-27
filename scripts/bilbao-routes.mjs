@@ -3,7 +3,7 @@ import fs from 'node:fs';
 // Static at build time: visitors and production builds never call the router.
 export const bilbaoRoutes = JSON.parse(fs.readFileSync(new URL('../content/bilbao-routes.json', import.meta.url), 'utf8'));
 export const BILBAO_ORIGIN = Object.freeze({...bilbaoRoutes.origin});
-export const BILBAO_JOURNEY_NOTE = bilbaoRoutes.note;
+export const BILBAO_JOURNEY_NOTE = 'Trayecto aproximado en coche.';
 
 /** Return a verified road journey for a five-digit INE code, or null. */
 export function routeFor(code) {

@@ -15,7 +15,7 @@ export const priorities = [
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 export function editorialSection(item) {
-  return `<section class="section wrap local-technical-editorial" id="comprobaciones-tdt-locales" data-local-editorial-release="${LOCAL_EDITORIAL_RELEASE}"><span class="eyebrow">Diagnóstico de recepción</span><h2>${esc(item.title)}</h2><p>${esc(item.intro)}</p><h3>Qué comprobar antes de la visita</h3><ul>${item.checks.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p>Para una revisión de una comunidad, consulta también la <a href="/servicios/mantenimiento-antenas-comunidades/">guía de antenas comunitarias</a>. Si faltan canales, revisa la <a href="/guias/la-septima-tdt-uhd/">guía de TDT y UHD</a>.</p></section>`;
+  return `<section class="section wrap local-technical-editorial" id="comprobaciones-tdt-locales" data-local-editorial-release="${LOCAL_EDITORIAL_RELEASE}"><span class="eyebrow">Diagnóstico de recepción</span><h2>${esc(item.title)}</h2><p>${esc(item.intro)}</p><h3>Qué comprobar antes de la visita</h3><ul>${item.checks.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p><a href="/servicios/mantenimiento-antenas-comunidades/">Antenas comunitarias</a> · <a href="/guias/la-septima-tdt-uhd/">TDT y UHD</a></p></section>`;
 }
 export function applyLocalEditorial(root = 'dist') {
   const docs = JSON.parse(fs.readFileSync(path.join(root, 'public-seo-manifest.json'), 'utf8')).documents;
@@ -37,8 +37,8 @@ export function applyLocalEditorial(root = 'dist') {
   const homeFile = path.join(root, 'index.html');
   const home = fs.readFileSync(homeFile, 'utf8');
   if (!home.includes('id="mejoras-recepcion-local"')) {
-    const links = applied.map(item => `<li><a href="${esc(item.route)}#comprobaciones-tdt-locales">${esc(item.name)}</a></li>`).join('');
-    const block = `<section class="section wrap" id="mejoras-recepcion-local"><span class="eyebrow">Información para preparar una reparación</span><h2>Comprobaciones de TDT y antenas en Enkarterri y norte de Burgos</h2><p>Consulta qué datos conviene revisar cuando desaparecen canales, aparecen pixelaciones o falla una instalación comunitaria. Las indicaciones se adaptan al tipo de avería; el diagnóstico definitivo requiere comprobar la señal en la instalación.</p><ul>${links}</ul><p><a href="/servicios/reparacion-antenas-tdt/">Guía de averías TDT</a> · <a href="/servicios/mantenimiento-antenas-comunidades/">Antenas de comunidades</a></p></section>`;
+    const links = applied.map(item => `<li><a href="${esc(item.route)}">${esc(item.name)}</a></li>`).join('');
+    const block = `<section class="section wrap" id="mejoras-recepcion-local"><span class="eyebrow">Enkarterri y norte de Burgos</span><h2>Servicio de antenas en tu pueblo</h2><ul>${links}</ul><p><a href="/servicios/reparacion-antenas-tdt/">Guía de averías TDT</a> · <a href="/servicios/mantenimiento-antenas-comunidades/">Antenas de comunidades</a></p></section>`;
     if (!home.includes('</main>')) throw new Error('Falta main en portada');
     fs.writeFileSync(homeFile, home.replace('</main>', block + '</main>'));
   }

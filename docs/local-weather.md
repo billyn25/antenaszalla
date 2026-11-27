@@ -3,6 +3,8 @@
 El bloque muestra previsión de AEMET para la capital del municipio durante el día
 de la consulta y los dos siguientes, cuando la fuente facilita datos vigentes.
 No muestra observaciones de temperatura actual ni utiliza valores de reserva.
+La interfaz simplificada corresponde a la revisión editorial `20261127-limpieza`
+y a los recursos meteorológicos `20261127-2`.
 
 ## Fuente oficial y reutilización
 
@@ -14,8 +16,10 @@ Consulta realizada el 27 de noviembre de 2026:
 - [Nota legal de AEMET](https://www.aemet.es/es/nota_legal): autoriza la
   reutilización comercial y no comercial, exige conservar el sentido de los
   datos, citar la fuente y mencionar la fecha de actualización presente en el
-  documento. El bloque mantiene `© AEMET`, un enlace a esas condiciones y la
-  fecha de elaboración original. No implica patrocinio o colaboración.
+  documento. Al mostrar una previsión válida, el bloque presenta
+  `© AEMET · fecha de elaboración` como texto, sin enlaces. Las condiciones y las
+  URLs de consulta se conservan en esta documentación técnica. No implica
+  patrocinio o colaboración.
 - [Predicción municipal y explicación de los horarios](https://www.aemet.es/es/eltiempo/prediccion/municipios/):
   los intervalos de seis horas o más utilizan UTC. La interfaz convierte los
   límites de los tramos parciales a `Europe/Madrid`, con sus cambios de hora.
@@ -43,24 +47,27 @@ copyLocalWeatherAssets(root); // una vez por build
 
 // Cada ficha tiene un código INE de cinco dígitos y un nombre.
 html = html.replace('</head>', localWeatherAssetTags() + '</head>');
-html = html.replace(/(<section\b[^>]*\bid="contacto"[^>]*>)/,
-  renderLocalWeather(town) + '$1');
+html = html.replace(/(<aside\b[^>]*data-bilbao-route[^>]*>[\s\S]*?<\/aside>)/,
+  block => block + renderLocalWeather(town));
 ```
 
-`renderLocalWeather(town)` acepta `{code, name}`. Puede situarse después del
-desplazamiento o antes del contacto. Produce una sección `#tiempo`, con un enlace
-oficial y atribución presentes incluso sin JavaScript.
+`renderLocalWeather(town)` acepta `{code, name}`. La integración final lo sitúa
+después del resumen de desplazamiento y de la navegación contextual. Produce una
+sección `#tiempo` con el título municipal y el estado «Cargando previsión…». Al
+recibir datos vigentes se muestran las tarjetas y la atribución con fecha en
+texto. El bloque no contiene enlaces externos.
 
 `copyLocalWeatherAssets(root)` copia `src/local-weather.js` y
 `src/local-weather.css` a `assets/`. `localWeatherAssetTags()` produce las etiquetas
-CSS y JavaScript diferido con versión `20261127`.
+CSS y JavaScript diferido con versión `20261127-2`.
 
 `netlify/functions/local-weather.mjs` declara su propia ruta
 `/api/tiempo?code=48096`, por lo que no necesita añadir redirecciones ni modificar
 `netlify.toml`. El inventario de municipios se importa como JSON estático y queda
 incluido por el empaquetador de funciones. El servidor de preview estático no
-ejecuta funciones Netlify: en él se verá el enlace de reserva salvo que se sirva
-también el endpoint.
+ejecuta funciones Netlify: si no se sirve también el endpoint, la consulta
+mostrará «Previsión no disponible.» y el botón «Reintentar». Las pruebas de
+navegador utilizan respuestas controladas que no se escriben en producción.
 
 ## Funcionamiento y límites
 
@@ -79,7 +86,8 @@ también el endpoint.
   municipios. Hay un máximo de 256 entradas y ocho consultas simultáneas por
   instancia; las consultas coincidentes comparten la misma petición.
 - Un fallo se conserva durante 60 segundos para evitar reintentos continuos.
-  La interfaz mantiene el enlace oficial y permite volver a consultar.
+  La interfaz muestra «Previsión no disponible.» y el botón «Reintentar», sin
+  valores antiguos ni enlaces de sustitución.
 - Una previsión con más de 36 horas desde la elaboración se descarta, al igual
   que una fecha futura incompatible. No se rellenan días o cifras ausentes.
   Los días pasados se excluyen según la fecha de `Europe/Madrid`.
@@ -98,11 +106,13 @@ Documentación del CDN:
 ## Comprobaciones
 
 ```sh
-node --test tests/local-weather.test.mjs
+node --test tests/local-weather.test.mjs tests/local-weather-client.test.mjs
 node --check src/local-weather.js
 ```
 
 Las pruebas verifican la separación por municipio, coalescencia y vencimiento de
 caché, valores cero frente a campos ausentes, límites de tiempo/tamaño, rechazo
-de datos antiguos o futuros, XML incorrecto/DTD, codificación y enlace estático.
+de datos antiguos o futuros, XML incorrecto/DTD y codificación. Los controles del
+cliente comprueban los estados breves, el reintento, la fecha de atribución y la
+ausencia de enlaces externos en el bloque.
 Las cifras de prueba son fixtures y no se publican como previsión.

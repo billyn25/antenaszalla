@@ -10,6 +10,8 @@ const server=http.createServer((req,res)=>{
   let file=path.resolve(root,'.'+pathname);
   if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
   if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+  // Match Netlify's extensionless municipal routes when exercising real links.
+  if(!path.extname(file)&&fs.existsSync(file+'.html')&&fs.statSync(file+'.html').isFile())file+='.html';
   const exists=fs.existsSync(file)&&fs.statSync(file).isFile();if(!exists)file=path.join(root,'404.html');
   res.writeHead(exists?200:404,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','X-Robots-Tag':'noindex, nofollow'});fs.createReadStream(file).pipe(res);
  }catch{res.writeHead(400);res.end('Solicitud incorrecta');}

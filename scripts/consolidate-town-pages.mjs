@@ -59,7 +59,7 @@ function coverageSection(town){
 function nearbyNavigation(town){
  const province=esc(displayPlaceName(town.province));
  const provinceRoute='/'+town.publicPath.split('/').filter(Boolean)[0]+'/';
- return `<nav class="other-towns" data-contextual-town-links aria-label="Otras localidades de ${province}">${nearbyLinks.get(town.code).map(t=>`<a href="${esc(t.publicPath)}"><span>Antenista en ${esc(displayPlaceName(t.name))}</span><small>${esc(formatJourney(routeFor(t.code)))} desde Bilbao</small></a>`).join('')}</nav><p class="nearby-province-link">Pueblos ordenados por proximidad geográfica. Los kilómetros y tiempos indicados corresponden al trayecto desde Bilbao.<br><a href="${esc(provinceRoute)}">Ver todos los municipios de ${province}</a></p>`;
+ return `<nav class="other-towns" data-contextual-town-links aria-label="Otras localidades de ${province}">${nearbyLinks.get(town.code).map(t=>`<a href="${esc(t.publicPath)}"><span>Antenista en ${esc(displayPlaceName(t.name))}</span><small>${esc(formatJourney(routeFor(t.code)))} desde Bilbao</small></a>`).join('')}</nav><p class="nearby-province-link"><a href="${esc(provinceRoute)}">Ver todos los municipios de ${province}</a></p>`;
 }
 function updateHomeCounts(html){
  const block=html.match(/<section\b[^>]*\bid="zalla-stats"[^>]*>[\s\S]*?<\/section>/)?.[0];
@@ -69,7 +69,7 @@ function updateHomeCounts(html){
  const provinces=new Set(towns.map(t=>t.province)).size;
  const updated=block
   .replace(localCounter,`<article><strong>${retained.length.toLocaleString('es-ES')}</strong><span>Localidades con página propia</span></article>`)
-  .replace(/<p>[\s\S]*?<\/p>/,`<p>Consulta ${towns.length.toLocaleString('es-ES')} municipios de ${provinces} provincias. Cada pueblo dispone de su propia ficha, con servicios, recorrido desde Bilbao y localidades cercanas.</p>`);
+  .replace(/<p>[\s\S]*?<\/p>/,`<p>Antenas, porteros y videoporteros en ${towns.length.toLocaleString('es-ES')} municipios de ${provinces} provincias.</p>`);
  return html.replace(block,()=>updated);
 }
 function updateHomeBasqueCoverage(html){
@@ -82,7 +82,7 @@ function updateHomeBasqueCoverage(html){
  ];
  const basqueRoutes=new Set(choices.map(p=>p.route));
  const others=manifest.documents.filter(d=>d.type==='province'&&!basqueRoutes.has(d.path));
- const region=`<div class="basque-coverage" id="pais-vasco" aria-labelledby="pais-vasco-title"><h3 id="pais-vasco-title">País Vasco: Bizkaia, Gipuzkoa y Álava</h3><p>Consulta la instalación o avería en tu municipio. Las fichas reúnen indicaciones para viviendas y comunidades, y los índices provinciales permiten encontrar el resto de localidades.</p><div class="featured-province-grid basque-coverage-grid">${choices.map(province=>`<article class="featured-province"><h4>${esc(province.name)}</h4><nav class="featured-towns" aria-label="Localidades destacadas de ${esc(province.name)}">${province.codes.map(code=>{
+ const region=`<div class="basque-coverage" id="pais-vasco" aria-labelledby="pais-vasco-title"><h3 id="pais-vasco-title">País Vasco: Bizkaia, Gipuzkoa y Álava</h3><div class="featured-province-grid basque-coverage-grid">${choices.map(province=>`<article class="featured-province"><h4>${esc(province.name)}</h4><nav class="featured-towns" aria-label="Localidades destacadas de ${esc(province.name)}">${province.codes.map(code=>{
   const town=retained.find(t=>t.code===code);
   if(!town)throw new Error('Falta una ficha destacada del País Vasco: '+code);
   return `<a href="${esc(town.publicPath)}">${esc(displayPlaceName(town.name))}</a>`;
@@ -92,7 +92,7 @@ function updateHomeBasqueCoverage(html){
   if(!name)throw new Error('Provincia sin municipios: '+province.path);
   return `<a class="province-card" href="${esc(province.path)}"><strong>Antenista en ${esc(displayPlaceName(name))}</strong><span>Antenas · Porteros automáticos · Videoporteros</span><span class="arrow" aria-hidden="true">→</span></a>`;
  }).join('')}</div>`;
- return html.replace(block,()=>`<section class="section soft" id="zonas"><div class="wrap"><span class="eyebrow">Servicio por pueblos</span><h2>Encuentra un antenista en tu pueblo</h2><p class="section-lead">Elige tu provincia y localidad para consultar antenas TDT, parabólicas, porteros o videoporteros. Indica la dirección de la instalación para concretar disponibilidad, desplazamiento y condiciones de atención.</p>${region}${remaining}</div></section>`);
+ return html.replace(block,()=>`<section class="section soft" id="zonas"><div class="wrap"><span class="eyebrow">Servicio por pueblos</span><h2>Encuentra un antenista en tu pueblo</h2><p class="section-lead">Consulta los servicios y el trayecto desde Bilbao a tu localidad.</p>${region}${remaining}</div></section>`);
 }
 const docs=manifest.documents.filter(d=>d.type!=='town'||selected.has(d.path));
 for(const doc of docs){
@@ -109,7 +109,7 @@ for(const doc of docs){
   const existing=/<nav\b(?=[^>]*\bclass="[^"]*\bother-towns\b[^"]*")[^>]*>[\s\S]*?<\/nav>/;
   if(existing.test(html))html=html.replace(existing,()=>nav);
   else{
-   const section=`<section class="section nearby-localities" id="localidades-relacionadas" aria-labelledby="localidades-relacionadas-title"><div class="wrap"><span class="eyebrow">Consulta por localidad</span><h2 id="localidades-relacionadas-title">Más localidades de ${esc(displayPlaceName(town.province))}</h2><p>Consulta otras localidades de la provincia, ordenadas por cercanía a ${esc(displayPlaceName(town.name))}.</p>${nav}</div></section>`;
+   const section=`<section class="section nearby-localities" id="localidades-relacionadas" aria-labelledby="localidades-relacionadas-title"><div class="wrap"><h2 id="localidades-relacionadas-title">Localidades cercanas a ${esc(displayPlaceName(town.name))}</h2>${nav}</div></section>`;
    html=html.replace(/(<section\b[^>]*\bid="contacto"[^>]*>)/,opening=>section+opening);
   }
   if(!html.includes('data-contextual-town-links'))throw new Error('No se pudo insertar navegación local en '+town.name);
@@ -124,7 +124,7 @@ for(const doc of docs){
    if(!local)throw new Error(`Municipio sin ficha propia en ${doc.path}: ${href}`);
    return open+body.replace(/ →(?=<\/a>)/,'')+`<span class="town-journey">${esc(formatJourney(routeFor(local.code)))}</span>`+close;
   });
-  html=html.replace(/(<label class="search-label" for="town-search">)/,`<p class="province-travel-note"><strong>Desplazamientos desde Bilbao.</strong> Cada pueblo muestra los kilómetros por carretera y el tiempo aproximado en coche hasta su núcleo de referencia. El tráfico, la dirección exacta y la disponibilidad pueden variar; concretamos la visita al contactar.</p>$1`);
+  html=html.replace(/(<label class="search-label" for="town-search">)/,`<p class="province-travel-note">Kilómetros y tiempo aproximado en coche desde Bilbao.</p>$1`);
  }
  if(doc.path==='/')html=updateHomeBasqueCoverage(updateHomeCounts(html));
  fs.writeFileSync(file,html);

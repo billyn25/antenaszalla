@@ -2,7 +2,7 @@ import localityRows from '../content/town-news-localities.json' with {type:'json
 import {normaliseNews} from './news-data.mjs';
 import {topicFor} from './news-sources.mjs';
 
-export const TOWN_NEWS_RELEASE='20261127-all-municipalities';
+export const TOWN_NEWS_RELEASE='20261127-limpieza';
 export const TOWN_NEWS_PATTERN='^/antenas-(?:alava|bizkaia|burgos|cantabria|guipuzcoa|la-rioja|leon|navarra|palencia|segovia|valladolid)/[a-z0-9_-]+/?$';
 const provinces={
   '01':['alava','Álava'],'48':['bizkaia','Bizkaia'],'09':['burgos','Burgos'],
@@ -78,7 +78,7 @@ export function selectTownNews(data,pathname,count=3,{now=Date.now()}={}){
   }
   return chosen.map(item=>({
     href:item.url,title:item.label,iso:item.date,date:dateFormat.format(new Date(item.date)),
-    source:`Fuente: ${item.publisher}${item.via==='Google Noticias'?' · vía Google Noticias':''}`,
+    source:`${item.publisher}${item.via==='Google Noticias'?' · vía Google Noticias':''}`,
     type:item.type
   }));
 }
@@ -88,7 +88,7 @@ export function insertTownNews(html,pathname,articles,{mode='current'}={}){
   const town=townForNewsPath(pathname);
   if(!town||!html.includes('</main>'))return html;
   const cards=articles.slice(0,3).map(item=>`<li><article><p class="town-news-type">${escape(item.type)}</p><h3><a href="${escape(item.href)}">${escape(item.title)}</a></h3><p class="town-news-meta"><time datetime="${escape(item.iso)}">${escape(item.date)}</time></p><p class="town-news-source">${escape(item.source)}</p></article></li>`).join('');
-  const block=`<section class="section wrap town-news" id="actualidad-television-local" data-town-news-release="${TOWN_NEWS_RELEASE}" data-town-news-code="${town.code}" data-town-news-mode="${mode==='reserve'?'reserve':'current'}">${start}<span class="eyebrow">TDT · Canales · Satélite</span><h2>Actualidad de televisión</h2><p>Noticias generales de televisión con fecha y fuente original.</p>${cards?`<ul class="town-news-grid">${cards}</ul>`:''}<p class="town-news-links"><a href="/blog/">Todas las noticias de televisión</a><a href="/servicios/reparacion-antenas-tdt/">Guía de averías TDT</a></p>${end}</section>`;
+  const block=`<section class="section wrap town-news" id="actualidad-television-local" data-town-news-release="${TOWN_NEWS_RELEASE}" data-town-news-code="${town.code}" data-town-news-mode="${mode==='reserve'?'reserve':'current'}">${start}<span class="eyebrow">TDT · Canales · Satélite</span><h2>Actualidad de televisión</h2>${cards?`<ul class="town-news-grid">${cards}</ul>`:''}<p class="town-news-links"><a href="/blog/">Todas las noticias de televisión</a><a href="/servicios/reparacion-antenas-tdt/">Guía de averías TDT</a></p>${end}</section>`;
   let updated;
   const section=/<section\b[^>]*\bid="actualidad-television-local"[^>]*>[\s\S]*?<\/section>/;
   if(html.includes(start)||html.includes(end)){

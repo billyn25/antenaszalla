@@ -6,7 +6,7 @@ import {displayPlaceName} from './seo-metadata.mjs';
 import {replaceSection} from './reduce-town-boilerplate.mjs';
 import {routeFor,formatJourney,mapsRouteUrl,BILBAO_JOURNEY_NOTE} from './bilbao-routes.mjs';
 
-export const LOCAL_AREA_RELEASE='20261127-bilbao';
+export const LOCAL_AREA_RELEASE='20261127-limpieza';
 export const LOCAL_AREA_SOURCE=postalData.source;
 const key=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[^a-z0-9]/g,'');
 const postalByCode=new Map(postalData.profiles.map(profile=>[profile.code,profile]));
@@ -59,20 +59,19 @@ export function routeFromBilbao(town){
 export function journeySummary(town){
   const route=routeFor(town.code);
   if(!route)throw new Error('Falta recorrido por carretera: '+town.name);
-  return `<aside class="wrap journey-summary" aria-label="Desplazamiento desde Bilbao" data-bilbao-route="${esc(town.code)}"><div><span class="journey-origin">Desde Bilbao · recorrido en coche</span><strong>${esc(formatJourney(route))}</strong><span class="journey-caveat">Tiempo orientativo de conducción. La hora de visita se confirma al contactar.</span></div><a href="#preparar-visita-local">Ver desplazamiento y preparar la visita</a></aside>`;
+  return `<aside class="wrap journey-summary" aria-label="Desplazamiento desde Bilbao" data-bilbao-route="${esc(town.code)}"><div><span class="journey-origin">Desde Bilbao</span><strong>${esc(formatJourney(route))}</strong><span class="journey-caveat">${esc(BILBAO_JOURNEY_NOTE)}</span></div><a href="#preparar-visita-local">Ver ruta</a></aside>`;
 }
 
 export function localAreaSection(town){
   const area=localAreaFor(town),name=esc(area.name);
-  const areas=area.areas.length?`<article class="local-area-card"><h3>Barrios, núcleos y zonas de referencia</h3><p>Si la instalación está en alguno de estos lugares, añade su nombre al aviso:</p><ul class="local-area-places">${area.areas.map(place=>`<li>${esc(place.name)}</li>`).join('')}</ul></article>`:'';
-  const postal=area.postalCodes.length?`<h3>Códigos postales de referencia</h3><dl class="local-area-postcodes">${area.postalCodes.map(entry=>`<div><dt>${esc(entry.code)}</dt><dd>${esc(entry.scope)}</dd></div>`).join('')}</dl><p class="local-area-note">Cada código corresponde a la referencia indicada. Confirma el de tu calle y número al preparar la visita.</p>`:`<h3>Ubicar la instalación</h3><p>Indica el código postal de la dirección, junto con la calle y el número. Si es una vivienda aislada, añade el núcleo o una ubicación en el mapa.</p>`;
+  const areas=area.areas.length?`<article class="local-area-card"><h3>Barrios y núcleos</h3><ul class="local-area-places">${area.areas.map(place=>`<li>${esc(place.name)}</li>`).join('')}</ul></article>`:'';
+  const postal=area.postalCodes.length?`<h3>Calles y códigos postales</h3><dl class="local-area-postcodes">${area.postalCodes.map(entry=>`<div><dt>${esc(entry.code)}</dt><dd>${esc(entry.scope)}</dd></div>`).join('')}</dl>`:`<h3>Dirección de la instalación</h3><p>Indica calle, número y código postal o envíanos la ubicación por WhatsApp.</p>`;
   const additionalStreets=area.streets.filter(street=>!area.postalCodes.some(entry=>entry.scope.includes(street.name)));
-  const streets=additionalStreets.length?`<div class="local-area-streets"><h4>Otras referencias del callejero</h4><ul>${additionalStreets.map(street=>`<li><strong>${esc(street.name)}</strong>${street.context?`<span>${esc(street.context)}</span>`:''}</li>`).join('')}</ul></div>`:'';
-  const sourceDetails=area.sources.length?`<details class="local-area-sources"><summary>Consultar las fuentes geográficas</summary><p>Referencias locales consultadas el ${esc(area.reviewed.split('-').reverse().join('/'))}.</p><ul>${area.sources.map(source=>`<li><a href="${esc(sourceUrl(source.url))}" target="_blank" rel="noopener noreferrer">${esc(source.label)} ↗</a></li>`).join('')}</ul></details>`:'';
+  const streets=additionalStreets.length?`<div class="local-area-streets"><h4>Más calles</h4><ul>${additionalStreets.map(street=>`<li><strong>${esc(street.name)}</strong>${street.context?`<span>${esc(street.context)}</span>`:''}</li>`).join('')}</ul></div>`:'';
   const journey=routeFor(area.code);
   if(!journey)throw new Error('Falta recorrido por carretera: '+town.name);
-  const route=`<h3>${journey.sameMunicipality?'Desplazamientos dentro de Bilbao':`Desplazamiento desde Bilbao a ${name}`}</h3><p class="journey-total">${esc(formatJourney(journey))}</p><p>${esc(BILBAO_JOURNEY_NOTE)}</p><p>Facilita la dirección exacta y, en una comunidad, quién dará acceso al portal y a los equipos comunes. Confirmamos el horario y las condiciones del desplazamiento antes de la visita.</p><a class="local-area-route" href="${esc(routeFromBilbao(town))}" target="_blank" rel="noopener noreferrer">Consultar ruta y tráfico desde Bilbao</a>`;
-  return `<section class="section soft local-area-coverage" id="preparar-visita-local" data-local-area-release="${LOCAL_AREA_RELEASE}" data-local-area-code="${esc(area.code)}"><div class="wrap"><span class="eyebrow">Ubicar la visita</span><h2>${area.areas.length?'Barrios, calles y códigos postales':area.postalCodes.length?'Calles y códigos postales':'Ubicación y desplazamiento'} en ${name}</h2><p class="section-lead">Para consultar una instalación o avería en ${name}, facilita calle, portal y código postal. En viviendas fuera del casco, indica también el barrio o núcleo.</p><div class="local-area-grid${areas?' has-areas':''}">${areas}<article class="local-area-card">${postal}${streets}</article></div><div class="local-area-travel">${route}<p class="local-area-note">El diagnóstico y los materiales se concretan según la instalación y el trabajo que necesites.</p></div>${sourceDetails}</div></section>`;
+  const route=`<h3>${journey.sameMunicipality?'Desplazamientos dentro de Bilbao':`Desplazamiento desde Bilbao a ${name}`}</h3><p class="journey-total">${esc(formatJourney(journey))}</p><a class="local-area-route" href="${esc(routeFromBilbao(town))}" target="_blank" rel="noopener noreferrer">Ver ruta en Google Maps</a><p class="local-area-note route-attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></p>`;
+  return `<section class="section soft local-area-coverage" id="preparar-visita-local" data-local-area-release="${LOCAL_AREA_RELEASE}" data-local-area-code="${esc(area.code)}"><div class="wrap"><h2>${area.areas.length?'Barrios, calles y códigos postales':area.postalCodes.length?'Calles y códigos postales':'Ubicación y desplazamiento'} en ${name}</h2><div class="local-area-grid${areas?' has-areas':''}">${areas}<article class="local-area-card">${postal}${streets}</article></div><div class="local-area-travel">${route}</div></div></section>`;
 }
 
 export function enhanceLocalArea(html,town){

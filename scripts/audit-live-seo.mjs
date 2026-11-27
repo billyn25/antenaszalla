@@ -38,6 +38,7 @@ async function text200(url) {
 // Check the mobile header and exact interface assets, including cached deployments.
 const mobileHome = await text200(DOMAIN+'/');
 if (!mobileHome.includes('aria-controls="site-navigation"')) throw new Error('Mobile menu is not public yet');
+if(/href="\/antenas-[^"/]+\/[^"/#]+#[^"]+"/.test(mobileHome))throw new Error('Los enlaces de pueblos de portada aún saltan a apartados interiores');
 for (const asset of ['site.css','site.js','zallatel-content.css','town-finder.js']) {
   const published=await text200(DOMAIN+'/assets/'+asset);
   const additions=asset==='site.css'
@@ -65,7 +66,7 @@ const localManifest=JSON.parse(await text200(DOMAIN+'/local-pages-manifest.json'
 validateBilbaoRoutes(localManifest);
 if(coverage.release!==COVERAGE_RELEASE||coverage.policy.mode!=='all-municipalities'||coverage.total!==2007||coverage.retained!==2007||coverage.redirected!==0||manifest.towns!==2007||localManifest.length!==2007)throw new Error('The complete municipality recovery is not public yet');
 if(recovery.release!=='20261127'||recovery.municipalities!==2007||recovery.journeys!==2007||recovery.redirectedMunicipalities!==0||recovery.origin!=='Bilbao')throw new Error('The journey and interface recovery release is not public yet');
-if(recovery.editorialRelease!=='20261127-contexto'||recovery.weatherMunicipalities!==2007||recovery.newsMunicipalities!==2007||recovery.regionalTdtPages!==2018)throw new Error('La ampliación editorial, las noticias y el tiempo no están publicados todavía');
+if(recovery.editorialRelease!=='20261127-limpieza'||recovery.weatherMunicipalities!==2007||recovery.newsMunicipalities!==2007||recovery.regionalTdtPages!==2018)throw new Error('La limpieza visual de noticias, canales y tiempo no está publicada todavía');
 const municipalByPath=new Map(localManifest.map(town=>[town.publicPath,town]));
 if(municipalByPath.size!==2007||new Set(localManifest.map(town=>town.code)).size!==2007||coverage.assignments.length!==2007)throw new Error('Municipalities or canonical paths are missing or duplicated');
 for(const row of coverage.assignments){
@@ -145,6 +146,11 @@ const municipalChecks=allTowns?localManifest:townSamples;
 const queue=[...new Set([...reported,...extra,...municipalChecks.map(town=>DOMAIN+town.publicPath),...localGuidePaths].map(url=>url.startsWith('/')?DOMAIN+url:url).concat([DOMAIN+'/antenas-guipuzcoa/guetaria',DOMAIN+'/antenas-gipuzkoa/getaria']))];
 const checkedTownPaths=new Set();
 function verifyTownRecovery(html,town){
+  for(const id of ['tiempo','canales-tdt-provincia']){
+    const block=html.match(new RegExp(`<section\\b[^>]*id="${id}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0]||'';
+    if(!block||/<a\b[^>]*href="https?:/i.test(block))throw new Error('La limpieza de enlaces no está publicada en '+id+': '+town.name);
+  }
+  if(/class="(?:local-area-sources|local-guide-sources)"/.test(html))throw new Error('Siguen las notas de fuentes geográficas: '+town.name);
   if(!html.includes(`data-tdt-region="${tdtRegionalData.provinceRegions[town.province]}"`)||!html.includes(`data-tdt-reviewed="${TDT_REGIONAL_RELEASE}"`))throw new Error('Falta la referencia contrastada de canales: '+town.name);
   if(!html.includes(`data-weather-code="${town.code}"`)||!html.includes('/assets/local-weather.js'))throw new Error('Falta la previsión de la localidad: '+town.name);
   if(!html.includes(`data-town-news-code="${town.code}"`)||!html.includes(`data-town-news-release="${TOWN_NEWS_RELEASE}"`))throw new Error('Faltan noticias en el HTML municipal: '+town.name);

@@ -27,7 +27,7 @@ try {
       const forecast=Array.from({length:3},(_,i)=>({date:new Date(Date.parse(today+'T12:00:00Z')+i*86400000).toISOString().slice(0,10),minC:10,maxC:17,periods:[{period:'00-24',sky:'Intervalos nubosos',rainProbability:20,windKmh:10,windDirection:'NO'}]}));
       await page.route('**/api/tiempo?code=*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({available:true,code:town.code,issuedAt:new Date(now).toISOString(),validUntil:new Date(now+1200000).toISOString(),source:{url:`https://www.aemet.es/es/eltiempo/prediccion/municipios/municipio-id${town.code}`},forecast})}));
     }
-    const response=await page.goto(base+'/'+doc.file,{waitUntil:'networkidle'});assert.equal(response.status(),200);
+    const response=await page.goto(base+doc.path,{waitUntil:'networkidle'});assert.equal(response.status(),200);
     const privacy=page.getByRole('button',{name:'Entendido',exact:true});if(await privacy.isVisible())await privacy.click();
     assert.equal(await page.locator(name==='tdt-guide'?`main[data-tdt-guide-release="${TDT_GUIDE_RELEASE}"]`:'main[data-zallatel-flow="20261023"]').count(),1);
     const problems=await page.evaluate(()=>{
@@ -116,6 +116,14 @@ try {
     const target=page.locator(name==='tdt-guide'?'.tdt-guide-table':'.zallatel-family-heading,.zallatel-directory-family>h2,.service-layout h2').first();
     await target.scrollIntoViewIfNeeded();
     await page.screenshot({path:`qa/content-flow/${name}-${width}.png`});
+    if(name==='home'&&[390,1440].includes(width)){
+      // The final municipality list must open the town itself from the top.
+      await page.locator('#mejoras-recepcion-local a[href="/antenas-bizkaia/sopuerta"]').click();
+      await page.waitForURL(base+'/antenas-bizkaia/sopuerta',{waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator('h1').innerText(),'Antenista en Sopuerta');
+      assert.equal(new URL(page.url()).hash,'');
+      assert(await page.evaluate(()=>scrollY<50),'Sopuerta must open at the top of its own page');
+    }
     await page.close();
   }
   console.log('CONTENT FLOW BROWSER OK: 11 representative pages; 320, 390, 768, 1440 px, guides at 700 px and desktop header at 1181 px; compact hero, readable brand, community links, single guide contact, search, gallery and no overflow.');

@@ -66,18 +66,17 @@
     const status = panel.querySelector('[data-weather-status]');
     const days = panel.querySelector('[data-weather-days]');
     const issued = panel.querySelector('[data-weather-issued]');
-    const source = panel.querySelector('[data-weather-source]');
     const refresh = panel.querySelector('[data-weather-refresh]');
     let busy = false, expiryTimer, expiresAt = 0;
     function unavailable() {
       days.replaceChildren(); days.hidden = true; issued.hidden = true;
-      status.hidden = false; status.textContent = 'No hemos podido obtener una previsión actualizada. Puedes consultarla directamente en AEMET.';
+      status.hidden = false; status.textContent = 'Previsión no disponible.';
       refresh.hidden = false;
     }
     async function load() {
       if (busy || !/^\d{5}$/.test(code)) return;
       busy = true; refresh.disabled = true; clearTimeout(expiryTimer);
-      status.hidden = false; status.textContent = 'Consultando la previsión de AEMET…';
+      status.hidden = false; status.textContent = 'Cargando previsión…';
       const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 10000);
       try {
         const response = await fetch(`/api/tiempo?code=${code}`, { signal: controller.signal, credentials: 'omit', headers: { Accept: 'application/json' } });
@@ -94,12 +93,8 @@
         days.replaceChildren(fragment); days.hidden = false;
         const issueDate = String(data.issuedAt || '').slice(0, 10);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(issueDate)) throw new Error('Fecha no disponible');
-        issued.textContent = `Previsión elaborada por AEMET el ${plainDate.format(new Date(`${issueDate}T12:00:00Z`))}. Horas de los tramos en horario peninsular.`;
+        issued.textContent = `© AEMET · ${plainDate.format(new Date(`${issueDate}T12:00:00Z`))}`;
         issued.hidden = false; status.hidden = true; refresh.hidden = true;
-        try {
-          const url = new URL(data.source.url);
-          if (url.protocol === 'https:' && url.hostname === 'www.aemet.es' && !url.username && !url.password && !url.port && url.pathname.endsWith(`-id${code}`)) source.href = url.href;
-        } catch { /* The initial official link remains available. */ }
         expiryTimer = setTimeout(() => {
           // An open tab never leaves an old forecast looking current.
           unavailable();

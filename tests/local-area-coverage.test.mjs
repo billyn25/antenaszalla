@@ -54,7 +54,7 @@ test('local coverage keeps the business identity and phone count intact and neve
   assert.equal(enhanceLocalArea(updated,town),updated);
   assert.equal((enhanceLocalArea(updated.replace(LOCAL_AREA_RELEASE,'older-release'),town).match(/data-bilbao-route=/g)||[]).length,1,'A version upgrade must reuse the existing journey summary');
   assert(localAreaSection(town).includes(formatJourney(routeFor(town.code))),'Use the verified road distance and driving time');
-  assert(updated.includes('La hora de visita se confirma al contactar'),'Driving duration must not become an arrival promise');
+  assert(updated.includes('Trayecto aproximado en coche.'),'Driving duration must remain an estimate');
   const url=new URL(routeFromBilbao(town));
   assert.equal(url.hostname,'www.google.com');
   assert.equal(url.pathname,'/maps/dir/');
