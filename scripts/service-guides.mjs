@@ -15,18 +15,35 @@ for(const profile of localProfiles.profiles){
   const preferred=profile.preferredServices||[];
   if(new Set(preferred).size!==preferred.length||preferred.some(id=>!byId.has(id)))throw new Error('Servicios prioritarios inválidos en '+profile.name);
 }
-const wa = (g,town) => 'https://wa.me/34670042626?text='+encodeURIComponent(`Hola, necesito consultar ${g.label.toLowerCase()}${town?` en ${town.name}, ${town.province}`:''}. ¿Podéis indicarme disponibilidad y condiciones para revisar la instalación?`);
-const actions = (g,town) => `<div class="actions"><a class="btn call" href="tel:${TEL}">Llamar para consultar</a><a class="btn wa" href="${esc(wa(g,town))}">Consultar por WhatsApp</a></div>`;
+const enquiryFields={
+  tdt:['Canales que fallan','Una toma, toda la vivienda o varios vecinos'],
+  porteros:['Falla llamada, audio o apertura','Marca visible y viviendas afectadas'],
+  videoporteros:['Reparación o instalación nueva','Monitores, viviendas y entradas del edificio'],
+  parabolicas:['Recepción o satélite que necesito','Instalación nueva o avería'],
+  'tdt-satelite':['Recepción TDT actual','Receptor SAT-TDT existente, si lo hay'],
+  starlink:['Modelo del kit, si lo tengo','Ubicación prevista y recorrido del cable'],
+  amplificacion:['Canales y tomas afectados','Vivienda o comunidad'],
+  'cobertura-movil-servicio':['Operador y modelo del router','Internet, wifi interior o llamadas'],
+  tomas:['Tomas que fallan o quiero añadir','Vivienda o comunidad'],
+  mantenimiento:['Número de viviendas y accesos','Avería o renovación que queremos consultar']
+};
+export const serviceEnquiryUrl = (g,town) => {
+  const location=town?`${town.name}, ${town.province}`:'';
+  const lines=[`Hola, quiero consultar ${g.label.toLowerCase()}.`,`Localidad y dirección: ${location}`,...enquiryFields[g.id].map(field=>`${field}: `),'¿Podéis indicarme disponibilidad y condiciones?'];
+  return 'https://wa.me/34670042626?text='+encodeURIComponent(lines.join('\n'));
+};
+const wa=serviceEnquiryUrl;
+const actions = (g,town) => `<div class="actions"><a class="btn wa" href="${esc(wa(g,town))}">Dejar mensaje por WhatsApp</a><a class="btn call" href="tel:${TEL}">Llamar al técnico</a></div>`;
 const paragraphs = rows => rows.map(([heading,text])=>`<section><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`).join('');
 const schema = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g,'\\u003c')}</script>`;
 
 export function selectedGuidesForTown(town,count=3) {
   const profile=localProfiles.profiles.find(p=>p.code===String(town.code||town.municipioId||'')||(p.name===town.name&&p.province===town.province));
   const preferred=profile?.preferredServices||[];
-  const ordered=guides
-    .map(g=>({g,score:createHash('sha256').update(`zallatel-town-services-v2|${town.province}|${town.name}|${g.id}`).digest('hex')}))
-    .sort((a,b)=>a.score.localeCompare(b.score))
-    .map(x=>x.g);
+  // Local priorities come from a reviewed profile. Otherwise keep the main
+  // services visible; a hash of a place name is not evidence of local needs.
+  const main=['tdt','porteros','videoporteros'];
+  const ordered=[...main.map(id=>byId.get(id)),...guides.filter(g=>!main.includes(g.id))];
   return [...preferred.map(id=>byId.get(id)),...ordered.filter(g=>!preferred.includes(g.id))].slice(0,count);
 }
 
@@ -115,7 +132,7 @@ export function buildServiceGuides(root='dist') {
   const write=(route,html)=>{const file=path.join(root,route.slice(1),'index.html');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);};
   for(const g of guides) {
     const {title,description}=serviceSeoMetadata(g);
-    const content=`<section class="service-hero"><div class="wrap"><span class="eyebrow">Instalación, diagnóstico y reparación</span><h1>${esc(g.name)}</h1><p>${esc(g.intro)}</p></div></section><div class="wrap service-layout"><article><section><h2>Qué ocurre y qué información ayuda</h2><div class="service-symptoms">${g.symptoms.map(([symptom,advice])=>`<div><h3>${esc(symptom)}</h3><p>${esc(advice)}</p></div>`).join('')}</div></section>${paragraphs(g.checks)}<section class="service-budget" id="presupuesto"><h2>Qué concretar en el presupuesto</h2><p>${esc(g.budget)}</p></section><section class="service-faq"><h2>Preguntas sobre ${esc(g.label.toLowerCase())}</h2>${g.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>${related(g)}${g.sources.length?`<section class="service-sources"><h2>Información técnica para ampliar la consulta</h2><p>Referencias de fabricantes y organismos sobre los equipos o sistemas descritos.</p>${g.sources.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</section>`:''}</article><aside><div class="service-intake"><h2>Prepara tu consulta</h2><p>Indica el pueblo y estos datos:</p><ul>${g.intake.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="service-consultation-link" href="#contacto">Ir a la consulta →</a></div></aside></div><div class="wrap">${coverage(provinces)}<section class="service-contact" id="contacto"><h2>Consulta tu instalación</h2><p>Cuéntanos el servicio que necesitas y tu localidad. El alcance y las condiciones se acuerdan para cada instalación.</p>${actions(g)}</section></div>`;
+    const content=`<section class="service-hero"><div class="wrap"><span class="eyebrow">Instalación, diagnóstico y reparación</span><h1>${esc(g.name)}</h1><p>${esc(g.intro)}</p></div></section><div class="wrap service-layout"><article><section><h2>Qué ocurre y qué información ayuda</h2><div class="service-symptoms">${g.symptoms.map(([symptom,advice])=>`<div><h3>${esc(symptom)}</h3><p>${esc(advice)}</p></div>`).join('')}</div></section>${paragraphs(g.checks)}<section class="service-budget" id="presupuesto"><h2>Qué concretar en el presupuesto</h2><p>${esc(g.budget)}</p></section><section class="service-faq"><h2>Preguntas sobre ${esc(g.label.toLowerCase())}</h2>${g.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>${related(g)}${g.sources.length?`<section class="service-sources"><h2>Información técnica para ampliar la consulta</h2><p>Referencias de fabricantes y organismos sobre los equipos o sistemas descritos.</p>${g.sources.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</section>`:''}</article><aside><div class="service-intake"><h2>Prepara tu consulta</h2><p>Indica el pueblo y estos datos:</p><ul>${g.intake.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="service-consultation-link" href="#contacto">Ir a la consulta →</a></div></aside></div><div class="wrap">${coverage(provinces)}<section class="service-contact" id="contacto"><h2>Consulta tu instalación</h2><p>Cuéntanos el servicio que necesitas y tu localidad. El alcance y las condiciones se acuerdan para cada instalación.</p><p class="service-whatsapp-note"><strong>Preferimos que dejes un mensaje por WhatsApp.</strong> Incluye el pueblo, el problema y una foto del equipo si la tienes; te responderemos en cuanto podamos atender la consulta.</p>${actions(g)}</section></div>`;
     write(guideRoute(g),wrap(guideRoute(g),title,description,content,g));
   }
   const catalogueMetadata=serviceIndexSeoMetadata();
@@ -137,7 +154,7 @@ export function buildServiceGuides(root='dist') {
     fs.writeFileSync(file,html);
   }
   fs.writeFileSync(path.join(root,'assets/service-guides.css'),SERVICE_CSS);
-  console.log(`SERVICIOS LOCALES OK: ${townCount} pueblos con 3 fichas completas variables y acceso a ${guides.length} guías; catálogo estructurado completo y presupuesto local.`);
+  console.log(`SERVICIOS LOCALES OK: ${townCount} pueblos con 3 diagnósticos prioritarios y acceso a ${guides.length} guías; catálogo estructurado completo y presupuesto local.`);
 }
 
 export const SERVICE_CSS=`
@@ -152,7 +169,7 @@ export const SERVICE_CSS=`
 .service-budget,.service-intake{padding:24px;background:var(--soft);border:1px solid var(--line);border-radius:10px}.service-budget p{margin-bottom:0}.service-intake h2{font-size:23px}.service-intake li{margin-bottom:14px;line-height:1.7}.service-intake ul{padding-left:20px}.service-intake .btn{width:100%;font-size:14px}.service-consultation-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .service-faq details{border-top:1px solid var(--line);padding:15px 0}.service-faq summary{cursor:pointer;font-weight:750;min-height:44px}.service-faq details p{color:var(--muted)}
 .service-related>div,.service-coverage>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-related a,.service-coverage a{display:flex;align-items:center;min-height:48px;padding:12px 15px;border:1px solid var(--line);border-radius:7px;font-weight:700;overflow-wrap:anywhere}.service-sources a{display:block;min-height:44px;padding:8px 0;overflow-wrap:anywhere;font-size:14px}.service-sources p{font-size:14px;color:var(--muted)}
-.service-coverage,.service-contact{padding-block:32px;border-top:1px solid var(--line)}.service-coverage p{max-width:850px;color:var(--muted)}.service-contact .actions{margin-top:20px}.service-catalogue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-block:32px}.service-catalogue article{padding:25px;border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:10px;min-width:0}.service-catalogue h2{font-size:24px}.service-catalogue p{color:var(--muted)}.service-catalogue article>a{display:block;padding-block:10px;font-weight:750}
+.service-coverage,.service-contact{padding-block:32px;border-top:1px solid var(--line)}.service-coverage p{max-width:850px;color:var(--muted)}.service-contact .actions{margin-top:20px}.service-contact .service-whatsapp-note{padding:18px 20px;border-left:4px solid #16884b;background:#eaf7ef;border-radius:0 8px 8px 0;color:#174a2c}.service-whatsapp-note strong{display:block;margin-bottom:5px}.service-catalogue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-block:32px}.service-catalogue article{padding:25px;border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:10px;min-width:0}.service-catalogue h2{font-size:24px}.service-catalogue p{color:var(--muted)}.service-catalogue article>a{display:block;padding-block:10px;font-weight:750}
 @media(max-width:900px){.service-layout{grid-template-columns:minmax(0,1fr);gap:12px}.service-intake{margin-bottom:20px}.local-visit-checklist{grid-template-columns:1fr;gap:8px}}
 @media(max-width:600px){.service-hero{padding:28px 0}.service-layout{padding-block:26px}.service-catalogue,.service-related>div,.service-coverage>div{grid-template-columns:minmax(0,1fr)}.service-catalogue article{padding:20px}.service-layout .service-budget,.service-intake{padding:20px}.service-page .actions .btn{flex:1 1 170px;min-width:0;padding:13px}.town-service-menu strong{font-size:18px}.town-service-menu a{font-size:12px;padding:9px 10px}}
 `;

@@ -50,7 +50,7 @@ test('marca local Antenas Zalla, con identidad local Zalla', () => {
 });
 test('prioridad a pueblos en portada y navegación, sin destacar capitales', () => {
  const p=pages.find(p=>p.type==='home'), h=renderPage(p), m=localMetadata(p,site);
- assert.equal(m.heading,'Antenas, porteros y videoporteros desde Zalla');
+ assert.equal(m.heading,'Instalación y reparación de antenas, porteros y videoporteros');
  assert.equal(m.title,'Antenas Zalla | Antenas, porteros y videoporteros');
  assert.ok(m.description.startsWith('Antenas Zalla: instalación y reparación'));
  assert.ok(m.description.includes(site.phone));

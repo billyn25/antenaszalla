@@ -21,7 +21,7 @@
         group.hidden = matches === 0;
       }
       count.textContent = visible
-        ? `${visible} localidades en esta selección`
+        ? `${visible} ${visible === 1 ? 'localidad' : 'localidades'} en esta selección`
         : 'Sin coincidencias en esta selección. Consulta por teléfono tu localidad.';
     };
     input.addEventListener('input', filter);
@@ -82,7 +82,7 @@
  if(!panel)return;
  const get=s=>panel.querySelector('[data-enquiry-'+s+']');
  const province=get('province'),town=get('town'),search=get('search'),problem=get('problem'),detail=get('detail'),hint=get('hint'),whatsapp=get('wa'),route=get('route'),count=get('count');
- const towns=JSON.parse(get('towns').textContent);
+ const initialize=towns=>{
  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim();
  const update=()=>{
   const selected=town.options[town.selectedIndex];
@@ -108,4 +108,17 @@
  search.addEventListener('input',filter);
  panel.addEventListener('input',update);panel.addEventListener('change',update);
  update();panel.hidden=false;
+ };
+ const source=get('towns');
+ if(source.dataset?.src){
+  globalThis.zallaTownDirectoryPromise ||= fetch('/assets/municipios-consulta.json?v=20261127',{credentials:'omit'}).then(response=>{
+   if(!response.ok)throw new Error('No se ha podido cargar el listado');
+   return response.json();
+  }).catch(error=>{globalThis.zallaTownDirectoryPromise=null;throw error;});
+  globalThis.zallaTownDirectoryPromise.then(initialize).catch(()=>{
+   const initial=Array.from(town.options).map(option=>({name:option.value,province:province.value,route:option.dataset.route}));
+   initialize(initial);province.disabled=true;
+   count.textContent='Puedes consultar estos municipios o abrir otra provincia en el directorio de esta página.';
+  });
+ }else initialize(JSON.parse(source.textContent));
 })();

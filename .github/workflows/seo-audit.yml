@@ -62,6 +62,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Download the exact package verified by the production job
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: seo-build-review
       - name: Check deployed redirects, canonicals and sitemaps
         run: |
           for attempt in 1 2 3 4 5 6; do

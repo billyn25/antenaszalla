@@ -96,7 +96,7 @@ export function finalizePublicSeo(root = path.resolve(process.env.PRODUCTION_ROO
       ({title,description,heading}=homeSeoMetadata());
       html = html.replace(/<p\b[^>]*id="identidad-zalla"[^>]*>[\s\S]*?<\/p>/, '');
       if (!html.includes('id="antenas-zalla-enkarterri"')) {
-        const names = ['Zalla','Balmaseda','Güeñes','Sopuerta','Gordexola','Galdames','Artzentales','Karrantza Harana/Valle de Carranza','Trucios-Turtzioz','Lanestosa','Muskiz','Abanto y Ciérvana-Abanto Zierbena','Ortuella','Valle de Trápaga-Trapagaran','Barakaldo','Getxo','Portugalete','Santurtzi','Durango','Gernika-Lumo','Mungia','Amorebieta-Etxano','Basauri','Bermeo','Eibar','Elgoibar','Bergara','Beasain','Tolosa','Zarautz','Amurrio','Artziniega','Lerma','Medina de Pomar','Salas de los Infantes','Haro'];
+        const names = ['Zalla','Balmaseda','Güeñes','Sopuerta','Gordexola','Galdames','Artzentales','Karrantza Harana/Valle de Carranza','Trucios-Turtzioz','Lanestosa','Muskiz','Abanto y Ciérvana-Abanto Zierbena','Ortuella','Valle de Trápaga-Trapagaran','Barakaldo','Getxo','Portugalete','Santurtzi','Durango','Gernika-Lumo','Mungia','Amorebieta-Etxano','Basauri','Bermeo','Eibar','Elgoibar','Bergara','Beasain','Tolosa','Zarautz','Amurrio','Artziniega','Aranda de Duero','Burgos','Laredo','Nájera','Estella-Lizarra','Cantalejo','Lerma','Medina de Pomar','Salas de los Infantes','Haro'];
         const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
         const links = names.map(name => towns.find(t => normalize(t.name) === normalize(name))).filter(Boolean);
         if (links.length) {

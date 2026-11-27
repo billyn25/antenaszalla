@@ -1,5 +1,10 @@
 # Cobertura municipal de Antenas Zalla — 13 de noviembre de 2026
 
+> **Documento histórico: política sustituida el 27 de noviembre de 2026.** La selección y las agrupaciones descritas a continuación corresponden al cambio del 13 de noviembre. La versión vigente conserva **2.007 fichas municipales propias**, sin redirecciones entre municipios, y genera **2.032 URLs indexables en 12 sitemaps**. Consulta la [recuperación completa del 27 de noviembre](recuperacion-2026-11-27.md).
+
+Se conserva el contenido histórico de este documento para explicar aquella decisión y sus cifras. Las reglas de población mínima, separación de 25 km y asignación a otra localidad ya no se aplican. `docs/cobertura-municipal.csv` refleja ahora el inventario vigente; su versión del 13 de noviembre permanece en el historial de Git.
+
+
 Se mantienen las 228 fichas de la selección anterior y se recuperan 26 localidades del País Vasco: 254 páginas municipales para los 2.007 municipios del inventario histórico en 11 provincias. Los otros 1.753 municipios mantienen cobertura agrupada y redirección directa a su ficha correspondiente. El sitemap final contiene 279 URLs indexables: 254 fichas municipales, 11 índices provinciales y 14 páginas generales y guías, incluida La Séptima y TDT UHD.
 
 ## Selección

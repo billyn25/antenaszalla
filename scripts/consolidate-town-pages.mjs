@@ -6,6 +6,7 @@ import {selectCoverage,policy,distanceKm,COVERAGE_CSS,COVERAGE_RELEASE,GETARIA_C
 import {NEARBY_TOWN_LINKS_CSS} from './nearby-town-links.mjs';
 import {enhanceLocalArea,localAreaFor,LOCAL_AREA_CSS,LOCAL_AREA_RELEASE} from './local-area-coverage.mjs';
 import {displayPlaceName} from './seo-metadata.mjs';
+import {routeFor,formatJourney,validateBilbaoRoutes} from './bilbao-routes.mjs';
 const root=path.resolve(process.env.PRODUCTION_ROOT||'dist');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 if(fs.existsSync(path.join(root,'coverage-manifest.json')))throw new Error('La consolidación requiere un build completo sin consolidar.');
@@ -22,6 +23,7 @@ const towns=all.map(t=>{
  return {...t,...g,name:t.name,province:t.province,protected:t.name==='Zalla',publicPath:t.publicPath||publicPath(t.path)};
 });
 const {retained,assignments}=selectCoverage(towns);
+validateBilbaoRoutes(retained);
 const selected=new Set(retained.map(t=>t.publicPath));
 // Start with the five closest retained pages in each province. Add a link only
 // where needed to give every retained locality an incoming contextual link.
@@ -57,7 +59,7 @@ function coverageSection(town){
 function nearbyNavigation(town){
  const province=esc(displayPlaceName(town.province));
  const provinceRoute='/'+town.publicPath.split('/').filter(Boolean)[0]+'/';
- return `<nav class="other-towns" data-contextual-town-links aria-label="Otras localidades de ${province}">${nearbyLinks.get(town.code).map(t=>`<a href="${esc(t.publicPath)}">Antenista en ${esc(displayPlaceName(t.name))}</a>`).join('')}</nav><p class="nearby-province-link"><a href="${esc(provinceRoute)}">Ver todos los municipios de ${province} →</a></p>`;
+ return `<nav class="other-towns" data-contextual-town-links aria-label="Otras localidades de ${province}">${nearbyLinks.get(town.code).map(t=>`<a href="${esc(t.publicPath)}"><span>Antenista en ${esc(displayPlaceName(t.name))}</span><small>${esc(formatJourney(routeFor(t.code)))} desde Bilbao</small></a>`).join('')}</nav><p class="nearby-province-link">Pueblos ordenados por proximidad geográfica. Los kilómetros y tiempos indicados corresponden al trayecto desde Bilbao.<br><a href="${esc(provinceRoute)}">Ver todos los municipios de ${province}</a></p>`;
 }
 function updateHomeCounts(html){
  const block=html.match(/<section\b[^>]*\bid="zalla-stats"[^>]*>[\s\S]*?<\/section>/)?.[0];
@@ -67,7 +69,7 @@ function updateHomeCounts(html){
  const provinces=new Set(towns.map(t=>t.province)).size;
  const updated=block
   .replace(localCounter,`<article><strong>${retained.length.toLocaleString('es-ES')}</strong><span>Localidades con página propia</span></article>`)
-  .replace(/<p>[\s\S]*?<\/p>/,`<p>Consulta ${towns.length.toLocaleString('es-ES')} municipios de ${provinces} provincias. Las localidades con página propia reúnen también la atención a municipios cercanos.</p>`);
+  .replace(/<p>[\s\S]*?<\/p>/,`<p>Consulta ${towns.length.toLocaleString('es-ES')} municipios de ${provinces} provincias. Cada pueblo dispone de su propia ficha, con servicios, recorrido desde Bilbao y localidades cercanas.</p>`);
  return html.replace(block,()=>updated);
 }
 function updateHomeBasqueCoverage(html){
@@ -114,6 +116,16 @@ for(const doc of docs){
   html=html.replace(/(<section\b[^>]*\bid="contacto"[^>]*>)/,coverageSection(town)+'$1');
   if(assignments.some(a=>a.hub.code===town.code&&a.town.code!==town.code)&&!html.includes('id="cobertura-cercana"'))throw new Error('No se pudo insertar cobertura en '+town.name);
  }
+ if(doc.type==='province'){
+  const provinceTowns=new Map(retained.filter(t=>t.publicPath.startsWith(doc.path)).map(t=>[t.publicPath,t]));
+  html=html.replace(/(<li\b[^>]*\bdata-town="[^"]*"[^>]*>)([\s\S]*?)(<\/li>)/g,(_,open,body,close)=>{
+   const href=body.match(/href="([^"]+)"/)?.[1];
+   const local=provinceTowns.get(href);
+   if(!local)throw new Error(`Municipio sin ficha propia en ${doc.path}: ${href}`);
+   return open+body.replace(/ →(?=<\/a>)/,'')+`<span class="town-journey">${esc(formatJourney(routeFor(local.code)))}</span>`+close;
+  });
+  html=html.replace(/(<label class="search-label" for="town-search">)/,`<p class="province-travel-note"><strong>Desplazamientos desde Bilbao.</strong> Cada pueblo muestra los kilómetros por carretera y el tiempo aproximado en coche hasta su núcleo de referencia. El tráfico, la dirección exacta y la disponibilidad pueden variar; concretamos la visita al contactar.</p>$1`);
+ }
  if(doc.path==='/')html=updateHomeBasqueCoverage(updateHomeCounts(html));
  fs.writeFileSync(file,html);
 }
@@ -156,4 +168,4 @@ fs.appendFileSync(path.join(root,'assets/site.css'),COVERAGE_CSS);
 fs.appendFileSync(path.join(root,'assets/site.css'),NEARBY_TOWN_LINKS_CSS);
 fs.appendFileSync(path.join(root,'assets/site.css'),LOCAL_AREA_CSS);
 execFileSync(process.execPath,['scripts/prepare-production-assets.mjs'],{env:{...process.env,CONFIRM_PRODUCTION_PREP:'1',PRODUCTION_ROOT:root},stdio:'inherit'});
-console.log(`CONSOLIDACIÓN OK: ${retained.length} páginas municipales, ${retired.length} municipios agrupados, ${towns.length} cubiertos.`);
+console.log(`COBERTURA COMPLETA OK: ${retained.length} páginas municipales propias, ${retired.length} municipios redirigidos a otro pueblo, ${towns.length} rutas desde Bilbao.`);

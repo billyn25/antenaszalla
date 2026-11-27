@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import {spawn} from 'node:child_process';
 import {chromium} from 'playwright';
 import {TDT_GUIDE_ROUTE,TDT_GUIDE_RELEASE} from '../scripts/tdt-update-guide.mjs';
+import {BILBAO_ORIGIN} from '../scripts/bilbao-routes.mjs';
+import {localAreaFor} from '../scripts/local-area-coverage.mjs';
 
 const server=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,PORT:'4178'},stdio:'pipe'});
 const browser=await chromium.launch();
@@ -11,7 +13,9 @@ fs.mkdirSync('qa/content-flow',{recursive:true});
 try {
   for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
   const manifest=JSON.parse(fs.readFileSync('dist/public-seo-manifest.json'));
-  const cases=[['home','/'],['province','/antenas-burgos/'],['town','/antenas-burgos/lerma'],['sopuerta','/antenas-bizkaia/sopuerta'],['guide','/servicios/reparacion-antenas-tdt/'],['communities','/servicios/mantenimiento-antenas-comunidades/'],['directory','/servicios/'],['getaria','/antenas-guipuzcoa/getaria'],['lekeitio','/antenas-bizkaia/lekeitio'],['tdt-guide',TDT_GUIDE_ROUTE]];
+  const towns=JSON.parse(fs.readFileSync('dist/local-pages-manifest.json'));
+  const byPath=new Map(towns.map(town=>[town.publicPath,town]));
+  const cases=[['home','/'],['province','/antenas-burgos/'],['town','/antenas-burgos/lerma'],['sopuerta','/antenas-bizkaia/sopuerta'],['restored','/antenas-bizkaia/amoroto'],['guide','/servicios/reparacion-antenas-tdt/'],['communities','/servicios/mantenimiento-antenas-comunidades/'],['directory','/servicios/'],['getaria','/antenas-guipuzcoa/getaria'],['lekeitio','/antenas-bizkaia/lekeitio'],['tdt-guide',TDT_GUIDE_ROUTE]];
   for(const [name,url] of cases)for(const width of ['guide','communities','tdt-guide'].includes(name)?[320,390,700,768,1440]:name==='home'?[320,390,768,1181,1440]:[320,390,768,1440]) {
     const page=await browser.newPage({viewport:{width,height:900}});
     const doc=manifest.documents.find(d=>d.path===url);assert.ok(doc,url);
@@ -54,14 +58,14 @@ try {
     if(doc.type==='town'){
       assert.equal(await page.locator('.town-service-detail').count(),3);
       assert.equal(await page.locator('[data-local-area-code]').count(),1);
-      assert.ok(await page.locator('.local-area-postcodes dt').count());
-      await page.locator('.local-area-shortcut a').click();
+      assert.equal(await page.locator('.local-area-postcodes dt').count(),localAreaFor(byPath.get(doc.path)).postalCodes.length);
+      await page.locator('.journey-summary a').click();
       assert.equal(new URL(page.url()).hash,'#preparar-visita-local');
       const directions=await page.locator('.local-area-route').getAttribute('href');
       const route=new URL(directions);
       assert.equal(route.origin,'https://www.google.com');
       assert.equal(route.searchParams.get('travelmode'),'driving');
-      assert.equal(route.searchParams.get('origin'),'Zalla, Bizkaia, España');
+      assert.equal(route.searchParams.get('origin'),`${BILBAO_ORIGIN.lat},${BILBAO_ORIGIN.lon}`);
     }
     if(name!=='tdt-guide'){
       assert.equal(await page.locator('#guia-septima-uhd').count(),1);
@@ -80,6 +84,11 @@ try {
       assert.equal(await page.locator('[data-town]:visible').count(),1);
     }
     if(name==='home'){
+      await page.locator('[data-town-finder] input').fill('amoroto');
+      await page.locator('[data-town-results] a').first().waitFor({state:'visible'});
+      assert.equal(await page.locator('[data-town-results] a').count(),1);
+      assert.equal(await page.locator('[data-town-results] a').first().getAttribute('href'),'/antenas-bizkaia/amoroto');
+      await page.locator('[data-town-finder] input').fill('');
       await page.locator('.gallery-open').first().click();
       assert.equal(await page.locator('#gallery-lightbox').evaluate(n=>n.open),true);
       await page.keyboard.press('Escape');
@@ -90,5 +99,5 @@ try {
     await page.screenshot({path:`qa/content-flow/${name}-${width}.png`});
     await page.close();
   }
-  console.log('CONTENT FLOW BROWSER OK: 10 representative pages; 320, 390, 768, 1440 px, guides at 700 px and desktop header at 1181 px; compact hero, readable brand, community links, single guide contact, search, gallery and no overflow.');
+  console.log('CONTENT FLOW BROWSER OK: 11 representative pages; 320, 390, 768, 1440 px, guides at 700 px and desktop header at 1181 px; compact hero, readable brand, community links, single guide contact, search, gallery and no overflow.');
 }finally{await browser.close();server.kill();}

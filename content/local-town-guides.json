@@ -387,7 +387,7 @@
       "province": "Burgos",
       "preferredServices": ["tdt", "parabolicas", "porteros"],
       "heading": "TDT en Valle de Mena: localidad, toma y canal afectado",
-      "intro": "Para organizar una visita desde Zalla al Valle de Mena, indica la localidad concreta: Villasana de Mena, El Berrón, Bortedo, Siones o la que corresponda. También necesitamos saber si utilizas antena terrestre, parabólica o ambos sistemas. El nombre del valle por sí solo no permite decidir la orientación ni el equipo necesario.",
+      "intro": "Para organizar una visita desde Bilbao al Valle de Mena, indica la localidad concreta: Villasana de Mena, El Berrón, Bortedo, Siones o la que corresponda. También necesitamos saber si utilizas antena terrestre, parabólica o ambos sistemas. El nombre del valle por sí solo no permite decidir la orientación ni el equipo necesario.",
       "checks": [
         ["Faltan canales que antes se recibían", "Anota dos canales que funcionan y dos que faltan. Si buscas una cadena autonómica, indica su nombre: que se reciba en otro municipio no confirma la recepción de tu dirección. Conviene guardar estos datos antes de borrar la lista del televisor.", "Contrastar la cobertura prevista para la dirección con la calidad de señal medida en la instalación."],
         ["La parabólica y la TDT llegan a la misma toma", "Explica qué receptor utilizas y en qué conexión aparece el fallo. Si solo falla satélite, interesa distinguirlo de la recepción terrestre antes de sustituir el amplificador o tocar la orientación de la antena.", "Seguir cada señal hasta su entrada y comprobar los elementos que comparten el recorrido."]
@@ -417,7 +417,7 @@
       "province": "Burgos",
       "preferredServices": ["tdt", "tomas", "porteros"],
       "heading": "Televisión y porteros en Villarcayo: concretar la instalación antes de la visita",
-      "intro": "Indica si la instalación está en Villarcayo o en una pedanía como Cigüenza, Villalaín, Incinillas o Torme. Una dirección completa permite organizar la visita desde Zalla. Para preparar las pruebas, diferencia si se trata de una vivienda, un portal compartido o una instalación con varios accesos.",
+      "intro": "Indica si la instalación está en Villarcayo o en una pedanía como Cigüenza, Villalaín, Incinillas o Torme. Una dirección completa permite organizar la visita desde Bilbao. Para preparar las pruebas, diferencia si se trata de una vivienda, un portal compartido o una instalación con varios accesos.",
       "checks": [
         ["Una toma funciona y otra habitación no", "Anota qué televisor y cable has utilizado en cada punto, sin desmontar tomas. Si puedes conectar el mismo equipo con el mismo latiguillo en dos habitaciones, explica el resultado: aporta más información que cambiar varios elementos a la vez.", "Localizar la pérdida en el reparto, el cable o la toma antes de añadir amplificación."],
         ["El portero abre desde algunas viviendas", "Distingue si los vecinos afectados pueden llamar y hablar, y si el problema aparece en una placa o en todas. La combinación de funciones que siguen trabajando ayuda a identificar el recorrido que debe revisarse.", "Comprobar el sistema común y los terminales afectados con pruebas coordinadas desde el portal."]
@@ -537,7 +537,7 @@
       "province": "Burgos",
       "preferredServices": ["mantenimiento", "videoporteros", "amplificacion"],
       "heading": "Comunidades en Burgos: preparar una revisión que incluya cabecera, viviendas y portal",
-      "intro": "Para una comunidad en Burgos, identifica dirección, portal y número de viviendas afectadas. Si el aviso corresponde a un núcleo del municipio como Castañares, Cortes, Villafría o Villatoro, indícalo también. La visita se organiza desde Zalla y debe prever acceso tanto a los equipos comunes como a los puntos donde se reproduce la avería.",
+      "intro": "Para una comunidad en Burgos, identifica dirección, portal y número de viviendas afectadas. Si el aviso corresponde a un núcleo del municipio como Castañares, Cortes, Villafría o Villatoro, indícalo también. La visita se organiza desde Bilbao y debe prever acceso tanto a los equipos comunes como a los puntos donde se reproduce la avería.",
       "checks": [
         ["La televisión falla en parte del edificio", "Un listado por plantas o portales ayuda a reconocer si el fallo es general o sigue una rama del reparto. Conviene recoger síntomas concretos: canales afectados, pixelaciones, tomas sin señal o diferencias entre viviendas.", "Contrastar cabecera, distribución y muestras de tomas para delimitar la intervención."],
         ["La comunidad valora reparar o renovar el acceso", "Reúne marca de la placa, número de terminales y funciones que fallan. Si se solicita videoportero, concreta si se mantiene parte del cableado y qué prestaciones se esperan de los monitores.", "Comparar el alcance de la reparación con una renovación compatible, detallando material y pruebas."]

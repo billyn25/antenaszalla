@@ -19,14 +19,10 @@ test('entrada por averías y dos servicios satelitales distintos, con foto y tar
   assert(h.includes('no incluye automáticamente el suministro ni la cuota'));
  }
 });
-test('Starlink sigue en catálogo y tiene consulta local cuando resulta seleccionado',()=>{
+test('Starlink sigue en catálogo y tiene consulta local cuando el perfil revisado lo prioriza',()=>{
  const base=pages.find(p=>p.type==='town');
- let p;
- for(let i=0;i<200;i++){
-  const candidate={...base,name:`Pueblo Starlink ${i}`,province:'Burgos',path:`/Antenas-Burgos/pueblo-starlink-${i}.html`};
-  if(selectedGuidesForTown(candidate).some(g=>g.id==='starlink')){p=candidate;break;}
- }
- assert(p,'Debe existir una combinación local que seleccione Starlink');
+ const p={...base,code:'09124',name:'Espinosa de los Monteros',province:'Burgos',path:'/Antenas-Burgos/espinosa-de-los-monteros.html'};
+ assert(selectedGuidesForTown(p).some(g=>g.id==='starlink'));
  const h=enhanceTown(renderPage(p),p);
  assert.equal(guides.length,10);
  assert(h.includes('/servicios/montaje-antenas-starlink/'));

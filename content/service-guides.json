@@ -8,15 +8,15 @@
     "symptoms": [
       [
         "Falla un televisor",
-        "Comunica si otros televisores de la vivienda reciben bien y si el problema empezó tras mover algún equipo."
+        "Comprueba que el televisor está en TV/TDT, revisa el latiguillo de antena y compara otra toma o televisor que funcionen. Al avisar, indica qué prueba cambia el resultado."
       ],
       [
         "Fallan varios vecinos",
-        "Indica qué viviendas están afectadas y quién puede facilitar el acceso a la instalación común."
+        "Pregunta si faltan los mismos canales a otros vecinos y desde cuándo. Indica si falla todo el edificio, un portal o una zona de viviendas; ayuda a elegir dónde medir primero."
       ],
       [
         "Solo faltan algunos canales",
-        "Anota los canales y si el fallo es continuo o aparece en determinadas horas. No implica por sí solo una antena rota."
+        "Anota dos o tres canales que fallan y alguno que se ve bien. Aclara si la imagen se pixela, aparece «sin señal» o el canal ya no figura en la lista, y si el fallo es continuo o intermitente."
       ]
     ],
     "checks": [
@@ -26,7 +26,7 @@
       ],
       [
         "Una búsqueda de canales no repara la instalación",
-        "Resintonizar puede actualizar la lista del televisor, pero no recupera una señal que llega mal. Si el fallo persiste, anota el mensaje y evita repetir búsquedas sin comprobar la recepción."
+        "Resintonizar actualiza la lista del televisor, pero no corrige una señal deficiente. Si antes se veía bien y la imagen empieza a pixelarse, conviene anotar primero los canales afectados y comparar otra toma. Si el televisor está en una entrada HDMI, cambia a TV/TDT para comprobar la recepción de antena."
       ],
       [
         "Interferencias: una consulta específica",
@@ -38,7 +38,7 @@
       "Si ocurre en una toma, en varias o también a otros vecinos.",
       "Tipo de inmueble y persona que puede coordinar los accesos."
     ],
-    "budget": "Pide que se diferencien desplazamiento, diagnóstico y reparación. Si se propone cambiar material, concreta qué elemento, por qué y qué pruebas de recepción se harán al terminar. El precio depende del acceso, la instalación y el alcance real del trabajo; no basta con contar televisores.",
+    "budget": "El presupuesto debe distinguir desplazamiento, diagnóstico, mano de obra y material. Para comparar una reparación con una instalación nueva, identifica qué se sustituye, qué se aprovecha y si se incluyen mástil, fijaciones, alimentación, cableado y ajuste en las tomas acordadas. La propuesta se concreta después de conocer el acceso y el estado de la instalación.",
     "faq": [
       [
         "¿Tengo que cambiar toda la antena?",
@@ -82,11 +82,11 @@
       ],
       [
         "No se escucha",
-        "Describe en qué sentido falla el audio: desde la calle hacia la vivienda, al contrario o en ambos."
+        "Aclara si desde la calle no te oyen, si tú no escuchas a quien llama o si falta audio en ambos sentidos. Comprueba si les sucede también a los vecinos y si la llamada y la apertura funcionan."
       ],
       [
         "No abre la puerta",
-        "Aclara si sucede desde todos los telefonillos. El problema puede requerir revisar también alimentación y apertura."
+        "Indica si al pulsar se oye actuar el abrepuertas y si ocurre desde todos los telefonillos. Comparamos la orden de apertura, la alimentación y el funcionamiento de la puerta para delimitar el fallo."
       ]
     ],
     "checks": [
@@ -108,7 +108,7 @@
       "Marca o referencia visible y si afecta a otros vecinos.",
       "Si buscas reparar el equipo actual o renovar la instalación."
     ],
-    "budget": "Concreta si incluye solo el telefonillo o también placa, alimentación, cableado y apertura. En una comunidad, acuerda quién autoriza el trabajo y facilita el acceso. Pide prueba de llamada, conversación y apertura después de la intervención; no des por incluida una conversión a vídeo.",
+    "budget": "La propuesta debe identificar el sistema y el alcance: telefonillo, placa, grupo fónico, alimentación, cableado o apertura. Si hay dos opciones, reparación y renovación deben detallar los equipos incluidos y las adaptaciones. En una comunidad se coordina el acceso a las viviendas necesarias y se comprueban llamada, conversación y apertura al terminar.",
     "faq": [
       [
         "¿Cualquier telefonillo universal sirve?",
@@ -147,7 +147,7 @@
     "symptoms": [
       [
         "Llama pero no hay imagen",
-        "Explica si el audio funciona y si ocurre con una placa de calle o con todas."
+        "Indica si la pantalla permanece apagada, se enciende sin imagen o muestra una imagen defectuosa. Comprueba si audio y apertura funcionan y si sucede a otros vecinos o solo al llamar desde una entrada."
       ],
       [
         "Falla solo un monitor",
@@ -165,7 +165,7 @@
       ],
       [
         "Imagen, sonido y apertura se prueban por separado",
-        "Se comprueba qué funciones fallan y desde qué acceso se producen. En edificios con varias entradas importa distinguir la placa principal de las secundarias y verificar el funcionamiento desde cada punto incluido en el trabajo."
+        "Se comprueba qué funciones fallan y desde qué acceso se producen. En edificios con varias entradas importa distinguir la placa principal de las secundarias. Al renovar, acordamos la relación de viviendas, monitores y accesos y probamos llamada, audio, imagen y apertura desde los puntos incluidos."
       ],
       [
         "Funciones conectadas y uso cotidiano",
@@ -177,7 +177,7 @@
       "Qué falla: vídeo, audio, llamada, apertura o conexión al móvil.",
       "Si es una vivienda individual, una sustitución interior o una renovación comunitaria."
     ],
-    "budget": "Diferencia monitor, placa con cámara, alimentación, adaptaciones y puesta en marcha. Una renovación debe detallar los equipos que se conservan y las pruebas desde los accesos acordados. Si incluye conexión al móvil, pregunta por configuración, cuenta del fabricante y posibles servicios adicionales antes de decidir.",
+    "budget": "Diferencia placa con cámara, número y modelo de monitores, alimentación, adaptaciones del cableado, mano de obra y puesta en marcha. La propuesta debe indicar qué equipos se conservan, cómo se coordina el acceso a las viviendas y qué pruebas se harán. Si incluye conexión al móvil, concreta configuración, cuenta del fabricante y posibles servicios adicionales.",
     "faq": [
       [
         "¿Se puede aprovechar el cableado?",
@@ -660,11 +660,11 @@
       ],
       [
         "Presidente o administrador: preparar una sola relación de avisos",
-        "Designa una persona de contacto y reúne los síntomas por vivienda o portal, sin limitarte a indicar que la antena o el portero no funcionan. Facilita la dirección, las entradas del edificio y la documentación disponible de intervenciones anteriores. Al concertar la visita se acuerdan el acceso a las zonas comunes y las viviendas necesarias para contrastar el fallo. Para una renovación, se coordina también la entrada a las viviendas en las que deban sustituirse terminales."
+        "Prepara una relación breve por vivienda o portal: función que falla, cuándo sucede y si coincide con otros vecinos. Designa un contacto y facilita municipio, dirección y acceso a las zonas comunes. Para una avería de TV, añade canales afectados; para un portero, indica el sentido del fallo de audio y si llamada o apertura siguen funcionando. En una renovación, el número de viviendas y entradas permite preparar la propuesta y coordinar después el acceso para cambiar terminales."
       ],
       [
         "Comprobar el resultado en los puntos afectados",
-        "Al concretar la intervención, pide que se indiquen las comprobaciones de cierre. En televisión interesa contrastar los canales afectados en los puntos acordados; en porteros y videoporteros, llamada, conversación, imagen y apertura desde los accesos incluidos. Conserva la relación de equipos sustituidos, lo que se ha aprovechado y las observaciones pendientes. Esto permite preparar una futura consulta con información útil, especialmente cuando una incidencia es intermitente."
+        "En televisión se contrastan los canales afectados en las tomas acordadas. En porteros y videoporteros se prueban llamada, conversación, imagen y apertura desde cada acceso incluido. Solicita la relación de material sustituido, equipos aprovechados y puntos pendientes. Si el fallo era intermitente, conserva los horarios y síntomas del aviso para poder comparar el resultado."
       ],
       [
         "Mantenimiento con un alcance que la comunidad pueda revisar",
@@ -675,10 +675,10 @@
       "Municipio, dirección, portales y número aproximado de viviendas.",
       "Persona de contacto de la comunidad y acceso a las zonas comunes.",
       "Viviendas afectadas, canales o funciones que fallan y cuándo sucede.",
-      "Marca visible, fotos exteriores y trabajos anteriores si se conocen.",
+      "Fotos de la placa de calle, telefonillo o monitor y marca visible; una foto de conjunto ayuda a reconocer la instalación.",
       "Si se busca reparar, revisar la instalación o comparar una renovación."
     ],
-    "budget": "Pide una propuesta que separe diagnóstico, desplazamiento, mano de obra, materiales e impuestos, e identifique los elementos comunes y las actuaciones en viviendas. Si se comparan reparación y renovación, deben constar los equipos incluidos, lo que se conserva, las adaptaciones, la puesta en marcha y las pruebas previstas. Acuerda quién coordina y autoriza la intervención. En mantenimiento, concreta periodicidad, condiciones de asistencia y exclusiones; materiales, recambios y plazos de respuesta solo se incluyen cuando así se ha acordado.",
+    "budget": "Para que la comunidad pueda comparar propuestas, el presupuesto debe separar diagnóstico y desplazamiento, mano de obra, equipos e impuestos. En una renovación identifica número de viviendas y accesos, modelos de placa y terminal, cableado aprovechado o sustituido, adaptaciones, retirada de equipos, configuración y pruebas. Acuerda quién coordina la intervención y cómo se programan las viviendas. Si se solicita mantenimiento periódico, concreta equipos incluidos, revisiones y condiciones de asistencia.",
     "faq": [
       [
         "¿Hay que cambiar la antena si varios vecinos no ven la televisión?",

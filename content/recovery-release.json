@@ -1,0 +1,6 @@
+{
+  "date": "2026-11-27",
+  "description": "Recuperación de todas las fichas municipales, recorridos por carretera desde Bilbao, navegación local y guías de servicios revisadas.",
+  "paths": ["/", "/servicios/"],
+  "prefixes": ["/antenas-", "/servicios/"]
+}

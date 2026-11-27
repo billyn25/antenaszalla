@@ -4,8 +4,9 @@ import burgosData from '../content/local-area-burgos.json' with {type:'json'};
 import {escapeHtml as esc} from './public-seo.mjs';
 import {displayPlaceName} from './seo-metadata.mjs';
 import {replaceSection} from './reduce-town-boilerplate.mjs';
+import {routeFor,formatJourney,mapsRouteUrl,BILBAO_JOURNEY_NOTE} from './bilbao-routes.mjs';
 
-export const LOCAL_AREA_RELEASE='20261113-local-1';
+export const LOCAL_AREA_RELEASE='20261127-bilbao';
 export const LOCAL_AREA_SOURCE=postalData.source;
 const key=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[^a-z0-9]/g,'');
 const postalByCode=new Map(postalData.profiles.map(profile=>[profile.code,profile]));
@@ -51,12 +52,14 @@ export function localAreaFor(town){
   return {code,name,province:town.province,areas,streets,postalCodes,sources,reference,hasEditorial:!!editorial,hasPostal:!!postal,reviewed:editorial?.reviewed||postal?.reviewed||postalData.reviewed};
 }
 
-export function routeFromZalla(town){
-  const destination=Number.isFinite(town.lat)&&Number.isFinite(town.lon)
-    ? `${town.lat},${town.lon}`
-    : `${displayPlaceName(town.name)}, ${town.province}, España`;
-  const params=new URLSearchParams({api:'1',origin:'Zalla, Bizkaia, España',destination,travelmode:'driving'});
-  return `https://www.google.com/maps/dir/?${params}`;
+export function routeFromBilbao(town){
+  return mapsRouteUrl(town);
+}
+
+export function journeySummary(town){
+  const route=routeFor(town.code);
+  if(!route)throw new Error('Falta recorrido por carretera: '+town.name);
+  return `<aside class="wrap journey-summary" aria-label="Desplazamiento desde Bilbao" data-bilbao-route="${esc(town.code)}"><div><span class="journey-origin">Desde Bilbao · recorrido en coche</span><strong>${esc(formatJourney(route))}</strong><span class="journey-caveat">Tiempo orientativo de conducción. La hora de visita se confirma al contactar.</span></div><a href="#preparar-visita-local">Ver desplazamiento y preparar la visita</a></aside>`;
 }
 
 export function localAreaSection(town){
@@ -66,22 +69,22 @@ export function localAreaSection(town){
   const additionalStreets=area.streets.filter(street=>!area.postalCodes.some(entry=>entry.scope.includes(street.name)));
   const streets=additionalStreets.length?`<div class="local-area-streets"><h4>Otras referencias del callejero</h4><ul>${additionalStreets.map(street=>`<li><strong>${esc(street.name)}</strong>${street.context?`<span>${esc(street.context)}</span>`:''}</li>`).join('')}</ul></div>`:'';
   const sourceDetails=area.sources.length?`<details class="local-area-sources"><summary>Consultar las fuentes geográficas</summary><p>Referencias locales consultadas el ${esc(area.reviewed.split('-').reverse().join('/'))}.</p><ul>${area.sources.map(source=>`<li><a href="${esc(sourceUrl(source.url))}" target="_blank" rel="noopener noreferrer">${esc(source.label)} ↗</a></li>`).join('')}</ul></details>`:'';
-  const isZalla=area.code==='48096';
-  const route=isZalla
-    ? `<h3>Visitas dentro de Zalla</h3><p>Indica el barrio y la dirección completa para concretar el desplazamiento. En una comunidad, añade quién facilitará el acceso al portal y a los equipos comunes.</p>`
-    : `<h3>Desplazamiento desde Zalla a ${name}</h3><p>Consulta el recorrido hasta el municipio y añade la dirección de la instalación para ver los kilómetros por carretera. Al preparar el aviso concretamos desplazamiento, disponibilidad y acceso al inmueble.</p><a class="local-area-route" href="${esc(routeFromZalla(town))}" target="_blank" rel="noopener noreferrer">Ver ruta y kilómetros desde Zalla <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>`;
-  return `<section class="section soft local-area-coverage" id="preparar-visita-local" data-local-area-release="${LOCAL_AREA_RELEASE}" data-local-area-code="${esc(area.code)}"><div class="wrap"><span class="eyebrow">Ubicar la visita</span><h2>${area.areas.length?'Barrios, calles y códigos postales':'Calles y códigos postales'} en ${name}</h2><p class="section-lead">Para consultar una instalación o avería en ${name}, facilita calle, portal y código postal. En viviendas fuera del casco, indica también el barrio o núcleo.</p><div class="local-area-grid${areas?' has-areas':''}">${areas}<article class="local-area-card">${postal}${streets}</article></div><div class="local-area-travel">${route}<p class="local-area-note">El diagnóstico y los materiales se concretan según la instalación y el trabajo que necesites.</p></div>${sourceDetails}</div></section>`;
+  const journey=routeFor(area.code);
+  if(!journey)throw new Error('Falta recorrido por carretera: '+town.name);
+  const route=`<h3>${journey.sameMunicipality?'Desplazamientos dentro de Bilbao':`Desplazamiento desde Bilbao a ${name}`}</h3><p class="journey-total">${esc(formatJourney(journey))}</p><p>${esc(BILBAO_JOURNEY_NOTE)}</p><p>Facilita la dirección exacta y, en una comunidad, quién dará acceso al portal y a los equipos comunes. Confirmamos el horario y las condiciones del desplazamiento antes de la visita.</p><a class="local-area-route" href="${esc(routeFromBilbao(town))}" target="_blank" rel="noopener noreferrer">Consultar ruta y tráfico desde Bilbao</a>`;
+  return `<section class="section soft local-area-coverage" id="preparar-visita-local" data-local-area-release="${LOCAL_AREA_RELEASE}" data-local-area-code="${esc(area.code)}"><div class="wrap"><span class="eyebrow">Ubicar la visita</span><h2>${area.areas.length?'Barrios, calles y códigos postales':area.postalCodes.length?'Calles y códigos postales':'Ubicación y desplazamiento'} en ${name}</h2><p class="section-lead">Para consultar una instalación o avería en ${name}, facilita calle, portal y código postal. En viviendas fuera del casco, indica también el barrio o núcleo.</p><div class="local-area-grid${areas?' has-areas':''}">${areas}<article class="local-area-card">${postal}${streets}</article></div><div class="local-area-travel">${route}<p class="local-area-note">El diagnóstico y los materiales se concretan según la instalación y el trabajo que necesites.</p></div>${sourceDetails}</div></section>`;
 }
 
 export function enhanceLocalArea(html,town){
   if(html.includes(`data-local-area-release="${LOCAL_AREA_RELEASE}"`))return html;
   if(!/<section\b[^>]*\bid="preparar-visita-local"/.test(html))throw new Error('Falta la preparación de visita en '+town.name);
   const updated=replaceSection(html,'preparar-visita-local',()=>localAreaSection(town))
-    .replace(/<div class="wrap local-area-shortcut">[\s\S]*?<\/div>/g,'');
+    .replace(/<div class="wrap local-area-shortcut">[\s\S]*?<\/div>/g,'')
+    .replace(/<aside\b[^>]*data-bilbao-route[^>]*>[\s\S]*?<\/aside>/g,'');
   // One shortcut near the start keeps the useful address information reachable
   // without making the mobile hero taller or duplicating the section.
   return updated.replace(/(<section\b[^>]*\bid="diagnostico-averias"[^>]*>)/,
-    `<div class="wrap local-area-shortcut"><a href="#preparar-visita-local">Calles, barrios y desplazamiento en ${esc(displayPlaceName(town.name))} →</a></div>$1`);
+    journeySummary(town)+'$1');
 }
 
 export const LOCAL_AREA_CSS=`

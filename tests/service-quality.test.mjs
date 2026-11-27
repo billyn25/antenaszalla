@@ -15,6 +15,12 @@ test('Getaria and Lekeitio highlight TDT and access diagnostics while preserving
     assert.equal(new Set(all.map(g=>g.id)).size,guides.length);
   }
 });
+test('towns without reviewed local priorities keep the main services instead of a name-based selection',()=>{
+  for(const town of [{name:'Localidad de prueba',province:'Burgos'},{name:'Otra localidad',province:'León'}]){
+    assert.deepEqual(selectedGuidesForTown(town).map(g=>g.id),['tdt','porteros','videoporteros']);
+    assert.equal(new Set(selectedGuidesForTown(town,guides.length).map(g=>g.id)).size,guides.length);
+  }
+});
 test('local service expansion keeps URLs and contact while making the enquiry specific',()=>{
   const p={...pages.find(p=>p.type==='town'),name:'Pueblo & Valle',province:'Álava',path:'/Antenas-Alava/pueblo-valle.html'};
   const before=renderPage(p),html=enhanceTown(before,p);

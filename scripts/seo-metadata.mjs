@@ -70,7 +70,7 @@ export function homeSeoMetadata() {
   return {
     title: `${SEO_BRAND} | Antenas, porteros y videoporteros`,
     description: `${SEO_BRAND}: instalación y reparación de antenas TDT, parabólicas, porteros y videoporteros. Urgencias 24 h. Consulta tu localidad: ${SEO_PHONE}.`,
-    heading: 'Antenas, porteros y videoporteros desde Zalla'
+    heading: 'Instalación y reparación de antenas, porteros y videoporteros'
   };
 }
 

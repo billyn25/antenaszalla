@@ -7,6 +7,15 @@ if (process.env.CONFIRM_PRODUCTION_PREP !== '1') {
 
 const root = path.resolve(process.env.PRODUCTION_ROOT || 'dist');
 const domain = 'https://antenaszalla.com';
+// A release date records an actual content revision; it never changes just
+// because Netlify rebuilds the same pages or refreshes syndicated headlines.
+const contentRelease=JSON.parse(fs.readFileSync(new URL('../content/recovery-release.json',import.meta.url),'utf8'));
+if(!/^\d{4}-\d{2}-\d{2}$/.test(contentRelease.date))throw new Error('Fecha de revisión editorial no válida');
+const lastModified=url=>{
+ const pathname=new URL(url).pathname;
+ return contentRelease.paths.includes(pathname)||contentRelease.prefixes.some(prefix=>pathname.startsWith(prefix))
+  ? `<lastmod>${contentRelease.date}</lastmod>`:'';
+};
 
 if (!fs.existsSync(root)) throw new Error(`No existe el directorio a preparar: ${root}`);
 
@@ -73,7 +82,7 @@ const orderedGroups = [...groups.entries()].sort(([a],[b]) => {
 for (const [key, groupUrls] of orderedGroups) {
   if (!groupUrls.length) continue;
   const filename = `sitemap-${key}.xml`;
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${groupUrls.map(url => `  <url><loc>${escXml(url)}</loc></url>`).join('\n')}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${groupUrls.map(url => `  <url><loc>${escXml(url)}</loc>${lastModified(url)}</url>`).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(sitemapsDir, filename), xml);
   childSitemaps.push(`${domain}/sitemaps/${filename}`);
 }

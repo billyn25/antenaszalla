@@ -5,12 +5,13 @@ import postalData from '../content/local-postal-references.json' with {type:'jso
 import basqueData from '../content/local-area-basque.json' with {type:'json'};
 import burgosData from '../content/local-area-burgos.json' with {type:'json'};
 import {selectCoverage} from '../scripts/municipal-coverage.mjs';
-import {localAreaFor,localAreaSection,enhanceLocalArea,routeFromZalla} from '../scripts/local-area-coverage.mjs';
+import {localAreaFor,localAreaSection,enhanceLocalArea,routeFromBilbao,LOCAL_AREA_RELEASE} from '../scripts/local-area-coverage.mjs';
+import {routeFor,formatJourney,BILBAO_ORIGIN,validateBilbaoRoutes} from '../scripts/bilbao-routes.mjs';
 
 const geographyByCode=new Map(geography.municipalities.map(town=>[town.code,town]));
 const retained=selectCoverage(geography.municipalities.map(town=>({...town,province:town.code.slice(0,2),protected:town.code==='48096'}))).retained;
 
-test('each retained town has a sourced postal reference attached to an exact municipality code',()=>{
+test('known postal references stay attached to their municipality and unknown references are never invented',()=>{
   for(const dataset of [postalData,basqueData,burgosData]){
     assert.equal(new Set(dataset.profiles.map(profile=>profile.code)).size,dataset.profiles.length);
     for(const profile of dataset.profiles){
@@ -26,9 +27,11 @@ test('each retained town has a sourced postal reference attached to an exact mun
   }
   for(const town of retained){
     const area=localAreaFor(town);
-    assert(area.postalCodes.length,`No postal reference for ${town.name}`);
-    assert(area.sources.length,`No source for ${town.name}`);
+    const known=[postalData,basqueData,burgosData].some(dataset=>dataset.profiles.some(p=>p.code===town.code));
+    if(known){assert(area.postalCodes.length,`Lost postal reference for ${town.name}`);assert(area.sources.length,`No source for ${town.name}`);}
+    else assert.deepEqual(area.postalCodes,[],`Invented postal reference for ${town.name}`);
   }
+  assert.equal(validateBilbaoRoutes(retained).total,2007);
 });
 
 test('CartoCiudad references cannot silently use the neighbouring municipality returned by reverse geocoding',()=>{
@@ -49,13 +52,17 @@ test('local coverage keeps the business identity and phone count intact and neve
   assert.equal((updated.match(/href="tel:/g)||[]).length,1);
   assert.equal((updated.match(/id="preparar-visita-local"/g)||[]).length,1);
   assert.equal(enhanceLocalArea(updated,town),updated);
-  assert.equal((enhanceLocalArea(updated.replace('20261113-local-1','older-release'),town).match(/class="wrap local-area-shortcut"/g)||[]).length,1,'A version upgrade must reuse the existing shortcut');
-  assert(!/\d+\s*(?:km|kilómetros|minutos)/.test(localAreaSection(town)),'Do not invent a road distance or an arrival promise');
-  const url=new URL(routeFromZalla(town));
+  assert.equal((enhanceLocalArea(updated.replace(LOCAL_AREA_RELEASE,'older-release'),town).match(/data-bilbao-route=/g)||[]).length,1,'A version upgrade must reuse the existing journey summary');
+  assert(localAreaSection(town).includes(formatJourney(routeFor(town.code))),'Use the verified road distance and driving time');
+  assert(updated.includes('La hora de visita se confirma al contactar'),'Driving duration must not become an arrival promise');
+  const url=new URL(routeFromBilbao(town));
   assert.equal(url.hostname,'www.google.com');
   assert.equal(url.pathname,'/maps/dir/');
-  assert.equal(url.searchParams.get('origin'),'Zalla, Bizkaia, España');
+  assert.equal(url.searchParams.get('origin'),`${BILBAO_ORIGIN.lat},${BILBAO_ORIGIN.lon}`);
   assert.equal(url.searchParams.get('destination'),`${town.lat},${town.lon}`);
   assert.equal(url.searchParams.get('travelmode'),'driving');
-  assert(!localAreaSection({...geographyByCode.get('48096'),province:'Bizkaia'}).includes('Ver ruta y kilómetros desde Zalla'),'Do not offer a zero-length Zalla-to-Zalla journey');
+  assert(localAreaSection({...geographyByCode.get('48096'),province:'Bizkaia'}).includes('Desplazamiento desde Bilbao a Zalla'));
+  const bilbao=localAreaSection({...geographyByCode.get('48020'),province:'Bizkaia'});
+  assert(bilbao.includes('Desplazamiento urbano según barrio'));
+  assert(!bilbao.includes('0 km · 0 min'),'A local journey is not a zero-minute arrival');
 });
