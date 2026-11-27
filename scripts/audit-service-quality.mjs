@@ -18,6 +18,7 @@ for(const town of towns) {
   contactCounts.push({calls,whatsapp});
   const selected=selectedGuidesForTown(town);
   assert.equal((html.match(/data-service-guide=/g)||[]).length,10,town.name+': fichas completas');
+  assert.equal((html.match(/data-municipal-summary="20261127"/g)||[]).length,10,town.name+': resúmenes útiles sin repetir las guías completas');
   assert.equal((html.match(/class="town-service-detail"/g)||[]).length,3,town.name+': diagnóstico');
   assert(html.includes('id="preparar-visita-local"'),town.name+': condiciones');
   assert(html.includes('id="servicios-en-tu-pueblo"'),town.name+': navegación');

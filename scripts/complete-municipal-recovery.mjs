@@ -3,12 +3,17 @@ import path from 'node:path';
 import {escapeHtml as esc} from './public-seo.mjs';
 import {displayPlaceName} from './seo-metadata.mjs';
 import {routeFor,formatJourney,validateBilbaoRoutes} from './bilbao-routes.mjs';
+import {compactTownServiceCards} from './service-guides.mjs';
+import {regionalTdtSection} from './town-reception.mjs';
+import {renderLocalWeather,copyLocalWeatherAssets,localWeatherAssetTags} from './local-weather.mjs';
 
 const root=path.resolve(process.env.PRODUCTION_ROOT||'dist');
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
 const manifest=read('public-seo-manifest.json');
 const towns=read('local-pages-manifest.json');
 const coverage=read('coverage-manifest.json');
+const townsByPath=new Map(towns.map(town=>[town.publicPath,town]));
+const provincesByPath=new Map(towns.map(town=>[town.publicPath.slice(0,town.publicPath.lastIndexOf('/')+1),town.province]));
 validateBilbaoRoutes(towns);
 if(towns.length!==coverage.total||coverage.redirected!==0)throw new Error('La recuperación debe conservar la ficha de cada municipio');
 
@@ -20,10 +25,12 @@ const directory=towns.map(t=>({
 }));
 fs.writeFileSync(path.join(root,'assets/municipios-consulta.json'),JSON.stringify(directory)+'\n');
 fs.copyFileSync('src/town-finder.js',path.join(root,'assets/town-finder.js'));
+copyLocalWeatherAssets(root);
 
 const mapPattern=/<svg\b[^>]*\bclass="zalla-spain-map"[\s\S]*?<\/svg>/;
 let mapSaved=false;
 let homeBefore=0,homeAfter=0,mapInstances=0;
+let weatherMunicipalities=0,newsMunicipalities=0,regionalTdtPages=0;
 const mapStyles=`.coverage-inactive{fill:#1b394b;stroke:#608093;stroke-width:.7;stroke-linejoin:round}.coverage-active{fill:url(#zalla-province-fill);stroke:#caf0ff;stroke-width:1.2;stroke-linejoin:round}.coverage-map-indices circle{fill:#09293e;stroke:#a5e3ff;stroke-width:.8}.coverage-map-indices text{fill:#fff;font-family:Arial,sans-serif;font-size:8px;font-weight:700;text-anchor:middle}.coverage-island-box{fill:none;stroke:#7ba2b044;stroke-width:1;stroke-dasharray:4 5}.coverage-island-label{fill:#81a0b1;font:12px Arial,sans-serif}.coverage-map-signature{fill:#7399ae;font:12px Arial,sans-serif;letter-spacing:2px;text-anchor:end}.coverage-signature-rule{stroke:#6cc7ef;stroke-width:2;transform:translateX(-64px)}`;
 
 for(const doc of manifest.documents){
@@ -45,10 +52,27 @@ for(const doc of manifest.documents){
  html=html.replace(/<div\b[^>]*class="stars"[^>]*>[\s\S]*?<\/div>/g,'');
  html=html.replace(/<script\b[^>]*data-enquiry-towns[^>]*>[\s\S]*?<\/script>/,
   `<script type="application/json" data-enquiry-towns data-src="${dataUrl}"></script>`);
- html=html.replace(/href="\/assets\/site\.css(?:\?[^"]*)?"/g,'href="/assets/site.css?v=zalla-20261127"')
+ html=html.replace(/href="\/assets\/site\.css(?:\?[^"]*)?"/g,'href="/assets/site.css?v=zalla-20261127-contexto"')
   .replace(/src="\/assets\/site\.js(?:\?[^"]*)?"/g,'src="/assets/site.js?v=zalla-20261127"');
+ if(['town','province'].includes(doc.type)){
+  const context=doc.type==='town'?townsByPath.get(doc.path):{type:'province',name:provincesByPath.get(doc.path)};
+  const regional=regionalTdtSection(context);
+  if(!regional||!html.match(/<section\b[^>]*\bid="servicios"[^>]*>/))throw new Error('Falta ubicación para los canales regionales: '+doc.path);
+  html=html.replace(/<section\b[^>]*\bid="servicios"[^>]*>/,opening=>regional+opening);
+  if(!html.includes('/assets/town-reception.css'))html=html.replace('</head>','<link rel="stylesheet" href="/assets/town-reception.css?v=20261127-regional"></head>');
+  else html=html.replace(/href="\/assets\/town-reception\.css(?:\?[^"]*)?"/g,'href="/assets/town-reception.css?v=20261127-regional"');
+  regionalTdtPages++;
+ }
  if(doc.type==='town'){
+  const town=townsByPath.get(doc.path);
+  html=compactTownServiceCards(html,town);
   html=html.replace('<p class="local-area-note">El diagnóstico y los materiales', '<p class="route-attribution">Datos de rutas: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>. Tiempo de conducción sin tráfico en directo.</p><p class="local-area-note">El diagnóstico y los materiales');
+  const contextNav=`<nav class="wrap municipal-context-nav" aria-label="Información práctica en ${esc(displayPlaceName(town.name))}"><a href="#canales-tdt-provincia">Canales y UHD</a><a href="#actualidad-television-local">Noticias de televisión</a><a href="#tiempo">El tiempo en tu pueblo</a></nav>`;
+  html=html.replace(/(<aside\b[^>]*data-bilbao-route[^>]*>[\s\S]*?<\/aside>)/,block=>block+contextNav+renderLocalWeather(town));
+  html=html.replace('</head>',localWeatherAssetTags()+'</head>');
+  if(!html.includes('data-weather-code="'+town.code+'"'))throw new Error('Falta previsión municipal: '+town.name);
+  if(!html.includes('id="actualidad-television-local"'))throw new Error('Faltan noticias municipales: '+town.name);
+  weatherMunicipalities++;newsMunicipalities++;
  }
  if(!['legal','error'].includes(doc.type)){
   html=html.replace(/(<section\b[^>]*\bid="contacto"[^>]*>)([\s\S]*?)(<\/section>)/,(_,open,body,close)=>
@@ -66,6 +90,7 @@ if(!mapSaved)throw new Error('No se ha generado el mapa compartido de cobertura'
 fs.appendFileSync(path.join(root,'assets/site.css'),fs.readFileSync('src/recovery.css','utf8'));
 fs.writeFileSync(path.join(root,'recovery-manifest.json'),JSON.stringify({
  release:'20261127',municipalities:towns.length,provinces:coverage.provinces.length,
+ editorialRelease:'20261127-contexto',weatherMunicipalities,newsMunicipalities,regionalTdtPages,
  redirectedMunicipalities:coverage.redirected,journeys:towns.length,mapInstances,
  homeHtmlBytesBefore:homeBefore,homeHtmlBytesAfter:homeAfter,
  contactPhone:'+34670042626',origin:'Bilbao'

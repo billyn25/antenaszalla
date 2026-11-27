@@ -1,0 +1,144 @@
+{
+  "reviewed": "2026-11-27",
+  "reviewedLabel": "27 de noviembre de 2026",
+  "coverageUrl": "https://television.digital.gob.es/television-digital/tdt/consulta-la-cobertura-tdt-de-tu-localidad",
+  "guidePath": "/guias/la-septima-tdt-uhd/",
+  "national": [
+    {"network": "RGE1", "channels": ["La 1", "La 2", "Clan", "24 horas", "Teledeporte"], "format": "HD · DVB-T"},
+    {"network": "RGE2", "channels": ["La 1 UHD", "La 2 UHD", "Antena 3 UHD", "Telecinco UHD"], "format": "UHD · DVB-T2"},
+    {"network": "MPE1", "channels": ["Squirrel", "Squirrel Dos", "DMAX", "Veo 7"], "format": "HD · DVB-T"},
+    {"network": "MPE2", "channels": ["Antena 3", "laSexta", "Neox", "Nova", "Atreseries"], "format": "HD · DVB-T"},
+    {"network": "MPE3", "channels": ["Telecinco", "Cuatro", "FDF", "Divinity", "Be Mad"], "format": "HD · DVB-T"},
+    {"network": "MPE4", "channels": ["Boing", "Energy", "Mega", "TRECE"], "format": "HD · DVB-T"},
+    {"network": "MPE5", "channels": ["Real Madrid TV", "TEN", "DKISS", "La Séptima"], "format": "HD · DVB-T"}
+  ],
+  "nationalSources": ["ministerio", "boe", "rtve"],
+  "provinceRegions": {
+    "Álava": "euskadi",
+    "Bizkaia": "euskadi",
+    "Gipuzkoa": "euskadi",
+    "Navarra": "navarra",
+    "Cantabria": "cantabria",
+    "La Rioja": "la-rioja",
+    "Burgos": "castilla-y-leon",
+    "León": "castilla-y-leon",
+    "Palencia": "castilla-y-leon",
+    "Segovia": "castilla-y-leon",
+    "Valladolid": "castilla-y-leon"
+  },
+  "regions": {
+    "euskadi": {
+      "name": "Euskadi",
+      "channels": ["ETB1", "ETB2", "ETB1 ON", "ETB2 ON"],
+      "note": "ETB1 ON y ETB2 ON sustituyen a ETB3 y ETB4 desde marzo de 2026. ETB1 ON tiene una programación específica para TDT; no es idéntica a su señal por internet.",
+      "sources": ["eitb-on", "eitb-tdt"]
+    },
+    "navarra": {
+      "name": "Navarra",
+      "channels": ["Navarra Televisión", "Navarra Televisión 2", "ETB1", "ETB2"],
+      "note": "ETB1 ON sustituye a ETB3 en las demarcaciones locales navarras donde se difundía ese servicio; su recepción se consulta por zona. NASERTIC también gestiona redes de teledistribución por cable, por lo que conviene identificar el sistema de la vivienda.",
+      "sources": ["navarra-tv", "eitb-hd", "eitb-on", "nasertic"]
+    },
+    "cantabria": {
+      "name": "Cantabria",
+      "channels": ["Popular TV Cantabria"],
+      "note": "Popular TV es una referencia regional. La oferta local depende de la demarcación y del emisor: esta relación no garantiza que todos los servicios se reciban en cada vivienda.",
+      "sources": ["popular-tv"]
+    },
+    "la-rioja": {
+      "name": "La Rioja",
+      "channels": ["TVR", "La 7 Rioja"],
+      "note": "La 7 Rioja es un canal autonómico distinto de La Séptima estatal. La recepción debe contrastarse con la red que da servicio a la dirección, incluidas las extensiones de cobertura en zonas rurales.",
+      "sources": ["rioja"]
+    },
+    "castilla-y-leon": {
+      "name": "Castilla y León",
+      "channels": ["La 7", "La 8"],
+      "note": "La 7 ofrece programación regional y La 8 incorpora desconexiones territoriales. La 7 de Castilla y León y La Séptima estatal son canales distintos.",
+      "editions": {
+        "Burgos": "La 8 Burgos",
+        "León": "La 8 León y La 8 Bierzo, según la zona",
+        "Palencia": "La 8 Palencia",
+        "Segovia": "La 8 Segovia",
+        "Valladolid": "La 8 Valladolid"
+      },
+      "sources": ["cyltv"]
+    }
+  },
+  "sources": {
+    "ministerio": {
+      "label": "Ministerio: canales y cobertura",
+      "url": "https://television.digital.gob.es/television-digital/tdt/consulta-la-cobertura-tdt-de-tu-localidad",
+      "evidence": "La infografía Organización de los canales de TDT muestra los siete múltiples nacionales, sus cadenas y DVB-T/DVB-T2. La consulta advierte de que la cobertura es teórica, por código postal.",
+      "imageUrl": "https://television.digital.gob.es/television-digital/tdt/consulta-la-cobertura-tdt-de-tu-localidad/_jcr_content/root/container/containerSpace/vertical_menu/vertical-menu-container/image.coreimg.jpeg/1793779694126/canales-tdt.jpeg"
+    },
+    "boe": {
+      "label": "BOE: distribución desde noviembre",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-16750",
+      "published": "2026-07-31",
+      "evidence": "La resolución fija la reorganización del RGE1 el 3 de noviembre y la del RGE2, MPE2, MPE3 y MPE5 el 5 de noviembre de 2026. RGE2 emite UHD con DVB-T2."
+    },
+    "rtve": {
+      "label": "RTVE: La 1 UHD y La 2 UHD",
+      "url": "https://www.rtve.es/rtve/20261005/rtve-prepara-nueva-etapa-tdt-2-ultra-alta-definicion-rne-accesible/17254282.shtml",
+      "published": "2026-10-05",
+      "evidence": "Confirma La 2 UHD, además de La 1 UHD, y el servicio RNE Accesible. La tabla de esta página enumera televisión, no radio."
+    },
+    "septima": {
+      "label": "La Séptima: sintonización",
+      "url": "https://laseptima.com/como-sintonizar-la-septima-encuentra-el-nuevo-canal-y-ponlo-en-el-7-de-tu-television/",
+      "published": "2026-11-03",
+      "evidence": "La cadena comunica su llegada el 5 de noviembre y recomienda una búsqueda automática si no aparece. El 7 del mando es una preferencia, no una frecuencia UHF."
+    },
+    "ministerio-cambios": {
+      "label": "Ministerio: cambios y requisitos UHD",
+      "url": "https://television.digital.gob.es/atencion-a-la-ciudadania/notas-prensa/tdt/guia-facil-para-la-resintonizacion-de-la-tdt--todos-los-cambios-",
+      "published": "2026-10-05",
+      "evidence": "La Séptima HD y DKISS en MPE5; Atreseries en MPE2; Be Mad en MPE3. La pantalla 4K, la recepción DVB-T2 y la decodificación HEVC son requisitos distintos. Una resintonización ordinaria no exige sustituir antena ni modificar la instalación comunitaria."
+    },
+    "eitb-on": {
+      "label": "EITB: nombres actuales de sus canales",
+      "url": "https://www.eitb.eus/es/grupo-eitb/detalle/10179457/etb1-y-etb2-culminan-su-adaptacion-al-entorno-digital-y-lanzan-sus-versiones-digitales-etb1-on-y-etb2-on/",
+      "published": "2026-03-16",
+      "evidence": "ETB1 y ETB2 continúan. ETB1 ON y ETB2 ON reemplazan a ETB3 y ETB4; la programación de ETB1 ON alcanza las cinco demarcaciones locales navarras donde se ofrecía ETB3."
+    },
+    "eitb-tdt": {
+      "label": "EITB: programación específica en TDT",
+      "url": "https://www.eitb.eus/es/grupo-eitb/detalle/10183400/etb1-on-ofrecera-12-horas-ininterrumpidas-de-programacion-infantil-en-euskera-en-su-emision-por-tdt/",
+      "published": "2026-04-07",
+      "evidence": "ETB1 ON tiene una señal TDT con programación infantil de 07:00 a 19:00 y una señal por internet con programación diferente en esa franja."
+    },
+    "eitb-hd": {
+      "label": "EITB: ETB1 y ETB2 en Navarra",
+      "url": "https://www.eitb.eus/es/grupo-eitb/detalle/9412838/todos-canales-de-eitb-en-tdt-seran-retransmitidos-solo-en-alta-definicion-hd-a-partir-del-8-de-febrero/",
+      "published": "2024-02-01",
+      "evidence": "Identifica ETB1 y ETB2 en Navarra y su migración a HD. Los nombres ETB3/ETB4 de esta noticia histórica se actualizan con la fuente EITB de marzo de 2026."
+    },
+    "navarra-tv": {
+      "label": "Gobierno de Navarra: dos programas de Navarra TV",
+      "url": "https://www.navarra.es/documents/48192/50364032/NotificacionAcuerdos_Traslado%2B3211%2B%281%29.pdf/0645c371-bb9d-c4bd-6c0a-fb21dbbe7241?t=1750933457280",
+      "published": "2025-06-11",
+      "evidence": "El acuerdo identifica dos programas de TDT autonómica bajo la marca Navarra TV. No acredita cobertura en todas las direcciones."
+    },
+    "nasertic": {
+      "label": "NASERTIC: redes de televisión en Navarra",
+      "url": "https://www.nasertic.es/es/servicios/difusion-de-tdt",
+      "evidence": "Describe redes de difusión terrestre y teledistribución por cable en Navarra; no se asigna una única frecuencia a la provincia."
+    },
+    "popular-tv": {
+      "label": "Popular TV Cantabria: cadena regional",
+      "url": "https://populartvcantabria.com/",
+      "evidence": "La web de la cadena acredita identidad y programación regional. No se extrae de ella una garantía de cobertura ni una frecuencia para toda Cantabria."
+    },
+    "rioja": {
+      "label": "Gobierno de La Rioja: TVR y La 7 Rioja",
+      "url": "https://actualidad.larioja.org/noticia?n=not-el-gobierno-de-la-rioja-destinara-6-4-millones-de-euros-a-asegurar-el-acceso-a-la-television-d1",
+      "evidence": "El Gobierno de La Rioja identifica TVR y La 7 Rioja entre los canales autonómicos de su servicio de extensión de cobertura rural."
+    },
+    "cyltv": {
+      "label": "CyLTV: La 7 y ediciones de La 8",
+      "url": "https://www2.cyltv.es/informacioncorporativa",
+      "evidence": "Identifica La 7 regional y La 8 con desconexiones territoriales, incluidas las delegaciones de Burgos, León, Bierzo, Palencia, Segovia y Valladolid. No acredita qué edición llega a una vivienda concreta."
+    }
+  }
+}

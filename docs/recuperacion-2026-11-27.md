@@ -14,6 +14,9 @@ La recuperación se implementa sobre `rapid-base-zalla`, la rama de producción 
 | URLs indexables totales | 2.032 |
 | Sitemaps | 12 |
 | Recorridos desde Bilbao | 2.007 |
+| Fichas con noticias fechadas en el HTML inicial | 2.007 |
+| Fichas con previsión municipal de AEMET | 2.007 |
+| Páginas municipales y provinciales con canales contrastados | 2.018 |
 | Enlaces contextuales entre localidades | 10.042 |
 | Fichas con referencias postales documentadas | 261 |
 
@@ -58,13 +61,49 @@ Las prioridades de servicios proceden de perfiles locales revisados. Cuando no e
 
 Las referencias de calles, núcleos y códigos postales se mantienen donde están documentadas. Para los demás municipios se solicita la dirección precisa. Las fotografías y trabajos existentes mantienen su contexto; esta recuperación no atribuye una instalación nueva a cada municipio.
 
+Las fichas municipales conservan las diez tarjetas de servicio, con un resumen breve y su enlace a la guía completa. Se retiran las rotaciones de síntomas, marcas y explicaciones que solo dependían del nombre del municipio. Los apartados de recepción describen qué comprobar y qué información enviar, sin presentar como incidencia local algo que no se ha documentado. Los textos de SAT-TDT y Starlink distinguen televisión e internet y conservan sus condiciones de acceso e instalación.
+
 El contacto conserva `670 042 626` y destaca la preferencia por dejar un mensaje en WhatsApp. Las guías preparan un borrador editable con campos adecuados al servicio; el visitante completa y envía su consulta.
+
+## Canales reales por provincia, La Séptima y UHD
+
+`content/tdt-regional.json` recoge la oferta nacional y regional contrastada el 27 de noviembre de 2026, con fuentes oficiales y notas de alcance. La sección `#canales-tdt-provincia` aparece en las 2.007 fichas y en los once directorios provinciales. Un acceso directo junto al recorrido desde Bilbao permite llegar a ella.
+
+La tabla nacional distingue los siete múltiples: RGE1, RGE2 y MPE1 a MPE5. La Séptima figura en MPE5 en HD; RGE2 reúne La 1 UHD, La 2 UHD, Antena 3 UHD y Telecinco UHD con transmisión DVB-T2. La tabla se apoya en la [información de cobertura del Ministerio](https://television.digital.gob.es/television-digital/tdt/consulta-la-cobertura-tdt-de-tu-localidad), su [guía de resintonización](https://television.digital.gob.es/atencion-a-la-ciudadania/notas-prensa/tdt/guia-facil-para-la-resintonizacion-de-la-tdt--todos-los-cambios-) y la [resolución de reorganización publicada en el BOE](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-16750).
+
+La referencia regional diferencia Euskadi, Navarra, Castilla y León, Cantabria y La Rioja. En Euskadi se identifican ETB1, ETB2, ETB1 ON y ETB2 ON según la reorganización de EITB de marzo de 2026. Para Navarra se explica el alcance de ETB1 ON en las demarcaciones documentadas. Las ediciones provinciales de La 8 y el caso León/Bierzo se distinguen de La 7 de Castilla y León; La 7 Rioja no se confunde con La Séptima nacional.
+
+La recepción exacta depende del centro emisor, la demarcación y la dirección. Por ello no se asigna una frecuencia UHF única a toda una provincia ni se promete recibir todos los canales en cada domicilio. Se enlaza la consulta oficial por código postal. La guía de La Séptima/UHD permanece accesible desde las fichas.
+
+## Previsión municipal de AEMET
+
+La sección `#tiempo` utiliza el código INE de cada municipio. La ficha estática incluye el enlace oficial, la atribución y una explicación de la previsión. Cuando el bloque se aproxima a la pantalla, el cliente solicita `/api/tiempo?code=…` y muestra hasta tres días con temperatura, cielo, lluvia y viento, siempre que AEMET proporcione esos valores.
+
+La función de Netlify consulta el XML público municipal de AEMET y solo admite los 2.007 códigos del inventario. Verifica identidad, fechas, tamaño y estructura. La caché dura como máximo veinte minutos y se rechazan previsiones de más de treinta y seis horas. La interfaz retira los datos al caducar y conserva un enlace a la fuente ante una indisponibilidad. No genera valores de sustitución.
+
+Los intervalos de predicción se muestran en horario peninsular y se conserva la fecha de elaboración de la fuente. Se aclara que la previsión corresponde a la capital del municipio. Los porcentajes de intervalos parciales no se presentan como probabilidad de todo el día. El bloque no necesita geolocalización del visitante, cookies ni un iframe externo.
+
+La implementación, fuentes y comprobaciones están descritas en [Previsión municipal de AEMET](local-weather.md). Las consultas reales previas al despliegue comprobaron Zalla, León y Vitoria-Gasteiz, incluido el cero inicial de su código `01059`.
+
+## Noticias automáticas en los 2.007 municipios
+
+La cobertura de noticias pasa de quince localidades prioritarias al inventario completo. Cada ficha recibe una sección `#actualidad-television-local` con hasta tres titulares de televisión y enlaces a las publicaciones originales. Las fechas se conservan y los textos identifican las tarjetas como noticias generales. No se atribuyen los cambios nacionales de televisión a sucesos ocurridos en el municipio.
+
+El blog mantiene su colección máxima de 45 noticias y su paginación de 15. `refresh-blog` intenta actualizar la colección compartida cada cuatro horas; la renovación al visitar el blog también se mantiene. Las noticias nuevas dependen de las publicaciones disponibles en las fuentes. `town-news-feed` ofrece una versión JSON compacta de esa misma colección de Netlify Blobs, con caché de cinco minutos, sin abrir otra recogida de noticias. Cada transformación municipal necesita una sola consulta a ese endpoint, en lugar de descargar las páginas del blog.
+
+La selección combina el municipio, la URL de cada noticia, la fecha relativa de publicación y la diversidad de temas y medios. Se mantiene estable con la misma colección y puede renovarse cuando entran titulares nuevos. Los ámbitos regionales reconocidos filtran noticias que no corresponden al territorio; las referencias de ETB/EITB admiten también Navarra, sin afirmar que exista cobertura en cada dirección.
+
+`content/town-news-localities.json` identifica las 2.007 rutas canónicas y sus códigos INE. Una expresión regular declara las once provincias en la función edge; la búsqueda exacta posterior impide aplicar la transformación a nombres inventados, otros tipos de página o una combinación incorrecta de provincia y municipio. Esta declaración utiliza las opciones documentadas de Netlify para [expresiones regulares y métodos](https://docs.netlify.com/build/edge-functions/declarations/) y [continuación de la respuesta ante un error](https://docs.netlify.com/build/edge-functions/optional-configuration/).
+
+La construcción incorpora una reserva fechada en las 2.007 fichas, la hoja `assets/town-news.css` y `town-news-manifest.json`. Los marcadores quedan dentro de la sección para mantener la compatibilidad con el ordenamiento editorial. El edge sustituye exclusivamente ese bloque; un error conserva el cuerpo original completo. No se cambia la fecha editorial de los sitemaps por renovar los titulares.
+
+Las pruebas de `town-news`, `town-news-feed` y `town-news-build` verifican el inventario completo, los límites y la variedad de selección, las fuentes y fechas admitidas, la preservación de trabajos y metadatos, los errores de consulta y el paso por la organización editorial existente. Las pruebas del blog, la caché, la función programada y la sindicación siguen comprobando el comportamiento compartido.
 
 ## Carga de página
 
 El mapa de cobertura se guarda en `assets/cobertura-provincias.svg` y se reutiliza mediante una imagen con dimensiones explícitas y carga diferida. Los enlaces provinciales permanecen junto al mapa. El directorio municipal se comparte en `assets/municipios-consulta.json`; el formulario de portada y el buscador lo cargan cuando corresponde.
 
-En el paquete comprobado, el HTML de portada pasa de **340.536 a 108.561 bytes** después de la externalización y del resto de ajustes finales. Son tamaños del HTML sin comprimir; no constituyen una medición de Core Web Vitals. Se retiran las estrellas decorativas para evitar que se interpreten como valoraciones de clientes.
+En el paquete comprobado, el HTML de portada pasa de **340.536 a 108.570 bytes** después de la externalización y del resto de ajustes finales. Son tamaños del HTML sin comprimir; no constituyen una medición de Core Web Vitals. Se retiran las estrellas decorativas para evitar que se interpreten como valoraciones de clientes.
 
 ## Inventario CSV
 

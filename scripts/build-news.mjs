@@ -4,6 +4,7 @@ import { DOMAIN, PHONE, TEL } from './public-seo.mjs';
 import backup from '../netlify/functions/novedades-tdt-backup.json' with { type: 'json' };
 import { BLOG_TITLE, BLOG_DESCRIPTION, BLOG_CSS, escapeHtml, renderBlogHtml } from '../src/blog-render.mjs';
 import { pageSize } from '../src/news-sources.mjs';
+import { writeTownNewsFallbacks } from './build-town-news.mjs';
 
 const root = path.resolve(process.env.PRODUCTION_ROOT || 'dist');
 const homeFile = path.join(root, 'index.html');
@@ -27,4 +28,5 @@ fs.mkdirSync(path.join(root, 'assets'), { recursive: true });
 fs.writeFileSync(path.join(root, 'blog/index.html'), page);
 fs.writeFileSync(path.join(root, 'assets/blog.css'), BLOG_CSS);
 fs.writeFileSync(homeFile, home);
-console.log('BLOG PREPARADO: HTML de reserva con noticias fechadas; publicación automática y paginación a cargo de la función del blog.');
+const newsTowns = writeTownNewsFallbacks(root, backup);
+console.log(`BLOG PREPARADO: reserva fechada en el blog y ${newsTowns} fichas; colección compartida, selección por localidad y paginación del blog conservadas.`);

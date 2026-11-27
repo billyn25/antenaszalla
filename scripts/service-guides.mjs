@@ -33,6 +33,35 @@ export const serviceEnquiryUrl = (g,town) => {
   return 'https://wa.me/34670042626?text='+encodeURIComponent(lines.join('\n'));
 };
 const wa=serviceEnquiryUrl;
+const municipalSummaries={
+  tdt:'Revisión de cortes, pixelaciones y canales ausentes. Medimos la señal y comprobamos antena, alimentación y tomas antes de proponer una reparación.',
+  porteros:'Diagnóstico de llamada, conversación y apertura. Identificamos el sistema instalado para reparar la avería o elegir un telefonillo compatible.',
+  videoporteros:'Reparación de imagen, audio o apertura y renovación del sistema. Comprobamos compatibilidad de placa, monitores, alimentación y cableado del edificio.',
+  parabolicas:'Orientación y revisión de la recepción por satélite. Comprobamos fijación, LNB y cableado cuando la imagen falla o desaparece la señal.',
+  'tdt-satelite':'Valoración de SAT-TDT para televisión cuando corresponda según cobertura y condiciones del sistema. Se confirman receptor, elegibilidad y activación antes del montaje.',
+  starlink:'Montaje físico del kit de internet: ubicación, soporte y recorrido del cable. Modelo, materiales y acceso se acuerdan antes de la instalación.',
+  amplificacion:'Revisión de fuente, central y reparto comunitario. Ajustamos los niveles según las mediciones y comprobamos la señal que llega a las tomas.',
+  'cobertura-movil-servicio':'Estudio de recepción exterior para un router con SIM y antena compatible. La cobertura móvil y la distribución wifi interior se valoran por separado.',
+  tomas:'Reparación o ampliación de puntos de televisión. Revisamos cable, conectores y reparto para localizar pérdidas y preparar las nuevas tomas.',
+  mantenimiento:'Consulta para comunidades sobre antena colectiva, porteros y videoporteros. Se concretan viviendas afectadas, acceso a equipos comunes y alcance de la intervención.'
+};
+
+// A town page answers the local enquiry. Detailed diagnostics remain in their
+// dedicated guides, rather than repeating the whole catalogue in every town.
+export function compactTownServiceCards(html,town){
+  const selected=new Set(selectedGuidesForTown(town).map(g=>g.id));
+  let count=0;
+  const result=html.replace(/<article class="service-card" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g,(block,id,body)=>{
+    const guide=byId.get(id);
+    if(!guide)return block;
+    count++;
+    const number=body.match(/<span class="zallatel-service-number"[^>]*>[\s\S]*?<\/span>/)?.[0]||'';
+    const detail=selected.has(id)?`<details class="town-service-detail"><summary>Datos para la consulta</summary><p>${enquiryFields[id].map(esc).join('. ')}.</p></details>`:'';
+    return `<article class="service-card" id="${id}" data-service-guide="${id}" data-municipal-summary="20261127">${number}<h4>${esc(guide.label)}</h4><p>${esc(municipalSummaries[id])}</p>${detail}<a class="service-detail-link" href="${guideRoute(guide)}">Ver diagnóstico y opciones →</a></article>`;
+  });
+  if(count!==guides.length)throw new Error('Catálogo municipal incompleto: '+town.name);
+  return result;
+}
 const actions = (g,town) => `<div class="actions"><a class="btn wa" href="${esc(wa(g,town))}">Dejar mensaje por WhatsApp</a><a class="btn call" href="tel:${TEL}">Llamar al técnico</a></div>`;
 const paragraphs = rows => rows.map(([heading,text])=>`<section><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`).join('');
 const schema = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g,'\\u003c')}</script>`;

@@ -6,6 +6,8 @@ import {distanceKm,PRIORITY_MUNICIPALITY_CODES,GETARIA_ALIASES,GETARIA_CANONICAL
 import {displayPlaceName} from './seo-metadata.mjs';
 import {localAreaFor,LOCAL_AREA_RELEASE,routeFromBilbao} from './local-area-coverage.mjs';
 import {routeFor,formatJourney,validateBilbaoRoutes,BILBAO_JOURNEY_NOTE} from './bilbao-routes.mjs';
+import {tdtRegionalData,TDT_REGIONAL_RELEASE,RECEPTION_CSS} from './town-reception.mjs';
+import {townNewsLocalities,TOWN_NEWS_RELEASE,TOWN_NEWS_CSS} from '../src/town-news.mjs';
 const root=path.resolve(process.env.PRODUCTION_ROOT||'dist');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const coverage=read('coverage-manifest.json'),manifest=read('public-seo-manifest.json'),towns=read('local-pages-manifest.json');
@@ -31,6 +33,13 @@ assert.equal(new Set(towns.map(t=>t.publicPath)).size,expected.length,'Dos munic
 const recovery=read('recovery-manifest.json');
 assert.equal(recovery.release,'20261127');assert.equal(recovery.municipalities,expected.length);assert.equal(recovery.journeys,expected.length);
 assert.equal(recovery.redirectedMunicipalities,0);assert.equal(recovery.origin,'Bilbao');
+assert.equal(recovery.editorialRelease,'20261127-contexto');
+assert.equal(recovery.weatherMunicipalities,towns.length);assert.equal(recovery.newsMunicipalities,towns.length);
+assert.equal(recovery.regionalTdtPages,towns.length+coverage.provinces.length);
+assert.deepEqual(new Set(townNewsLocalities.map(t=>t.code+'|'+t.route)),new Set(towns.map(t=>t.code+'|'+t.publicPath)),'Noticias: inventario distinto al de las fichas canónicas');
+for(const asset of ['local-weather.js','local-weather.css'])assert.equal(fs.readFileSync(path.join(root,'assets',asset),'utf8'),fs.readFileSync(path.join('src',asset),'utf8'),'Recurso meteorológico incorrecto: '+asset);
+assert.equal(fs.readFileSync(path.join(root,'assets/town-reception.css'),'utf8'),RECEPTION_CSS);
+assert.equal(fs.readFileSync(path.join(root,'assets/town-news.css'),'utf8'),TOWN_NEWS_CSS);
 const retained=new Map(towns.map(t=>[t.publicPath,t]));
 const redirects=new Map(manifest.redirects.map(r=>[r.from,r.to]));
 // Netlify normalizes the trailing slash before matching even a forced redirect.
@@ -117,6 +126,17 @@ const provinceLinks=new Map();
 let contextualLinkCount=0;
 for(const town of towns){
  const html=htmls.get(town.publicPath);
+ assert.equal((html.match(/id="canales-tdt-provincia"/g)||[]).length,1,'Canales ausentes o repetidos: '+town.name);
+ assert(html.includes(`data-tdt-region="${tdtRegionalData.provinceRegions[town.province]}"`)&&html.includes(`data-tdt-reviewed="${TDT_REGIONAL_RELEASE}"`),'Canales de otra región: '+town.name);
+ assert.equal((html.match(/data-local-weather\s/g)||[]).length,1,'Previsión ausente o repetida: '+town.name);
+ assert(html.includes(`data-weather-code="${town.code}"`),'Previsión de otro municipio: '+town.name);
+ assert(html.includes('/assets/local-weather.js')&&html.includes('/assets/local-weather.css'),'Faltan recursos meteorológicos: '+town.name);
+ assert.equal((html.match(/id="actualidad-television-local"/g)||[]).length,1,'Noticias ausentes o repetidas: '+town.name);
+ assert(html.includes(`data-town-news-code="${town.code}"`)&&html.includes(`data-town-news-release="${TOWN_NEWS_RELEASE}"`),'Noticias de otra localidad: '+town.name);
+ const newsBlock=html.match(/<section\b[^>]*id="actualidad-television-local"[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
+ const datedNews=(newsBlock.match(/<time datetime="/g)||[]).length;
+ assert(datedNews>=1&&datedNews<=3,'La reserva de noticias debe conservar hasta tres titulares reales fechados: '+town.name);
+ for(const id of ['canales-tdt-provincia','actualidad-television-local','tiempo'])assert(html.includes(`href="#${id}"`),'Falta acceso a información práctica: '+town.name);
  const localArea=localAreaFor(town);
  assert.equal((html.match(/data-local-area-code=/g)||[]).length,1,`Bloque de dirección duplicado o ausente: ${town.name}`);
  assert(html.includes(`data-local-area-release="${LOCAL_AREA_RELEASE}"`),`Falta la revisión local actual: ${town.name}`);
@@ -164,6 +184,7 @@ for(const town of towns){
  assert(html.includes(`href="${provinceRoute}"`),`Falta el enlace al índice provincial: ${town.name}`);
  if(!provinceLinks.has(provinceRoute)){
   const provinceHtml=fs.readFileSync(path.join(root,docs.get(provinceRoute).file),'utf8');
+  assert(provinceHtml.includes(`data-tdt-region="${tdtRegionalData.provinceRegions[town.province]}"`),'Referencia de canales incorrecta en '+town.province);
   const directoryRows=[...provinceHtml.matchAll(/<li\b[^>]*data-town="[^"]*"[^>]*>([\s\S]*?)<\/li>/g)];
   const expectedTowns=towns.filter(t=>t.province===town.province);
   assert.equal(directoryRows.length,expectedTowns.length,`Directorio provincial incompleto: ${town.province}`);

@@ -19,6 +19,14 @@ try {
   for(const [name,url] of cases)for(const width of ['guide','communities','tdt-guide'].includes(name)?[320,390,700,768,1440]:name==='home'?[320,390,768,1181,1440]:[320,390,768,1440]) {
     const page=await browser.newPage({viewport:{width,height:900}});
     const doc=manifest.documents.find(d=>d.path===url);assert.ok(doc,url);
+    if(doc.type==='town'){
+      // Browser-only fixture checks the responsive forecast without depending
+      // on AEMET availability. It is never written to the production output.
+      const town=byPath.get(doc.path),now=Date.now();
+      const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+      const forecast=Array.from({length:3},(_,i)=>({date:new Date(Date.parse(today+'T12:00:00Z')+i*86400000).toISOString().slice(0,10),minC:10,maxC:17,periods:[{period:'00-24',sky:'Intervalos nubosos',rainProbability:20,windKmh:10,windDirection:'NO'}]}));
+      await page.route('**/api/tiempo?code=*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({available:true,code:town.code,issuedAt:new Date(now).toISOString(),validUntil:new Date(now+1200000).toISOString(),source:{url:`https://www.aemet.es/es/eltiempo/prediccion/municipios/municipio-id${town.code}`},forecast})}));
+    }
     const response=await page.goto(base+'/'+doc.file,{waitUntil:'networkidle'});assert.equal(response.status(),200);
     const privacy=page.getByRole('button',{name:'Entendido',exact:true});if(await privacy.isVisible())await privacy.click();
     assert.equal(await page.locator(name==='tdt-guide'?`main[data-tdt-guide-release="${TDT_GUIDE_RELEASE}"]`:'main[data-zallatel-flow="20261023"]').count(),1);
@@ -66,6 +74,17 @@ try {
       assert.equal(route.origin,'https://www.google.com');
       assert.equal(route.searchParams.get('travelmode'),'driving');
       assert.equal(route.searchParams.get('origin'),`${BILBAO_ORIGIN.lat},${BILBAO_ORIGIN.lon}`);
+      await page.locator('.municipal-context-nav a[href="#tiempo"]').click();
+      await page.locator('[data-weather-days]').waitFor({state:'visible'});
+      assert.equal(await page.locator('.local-weather-day').count(),3);
+      assert.equal(await page.locator('[data-weather-code]').getAttribute('data-weather-code'),byPath.get(doc.path).code);
+      assert(await page.locator('[data-weather-issued]').innerText());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${name} ${width}: weather overflow`);
+      if(name==='restored'&&width===390)await page.screenshot({path:'qa/content-flow/weather-390.png'});
+      await page.locator('.municipal-context-nav a[href="#canales-tdt-provincia"]').click();
+      assert.equal(await page.locator('.regional-tdt-table tbody tr').count(),7);
+      assert.equal(await page.locator('#actualidad-television-local').count(),1);
+      const newsCount=await page.locator('#actualidad-television-local time').count();assert(newsCount>=1&&newsCount<=3);
     }
     if(name!=='tdt-guide'){
       assert.equal(await page.locator('#guia-septima-uhd').count(),1);

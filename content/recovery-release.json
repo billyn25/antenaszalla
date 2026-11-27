@@ -1,6 +1,6 @@
 {
   "date": "2026-11-27",
-  "description": "Recuperación de todas las fichas municipales, recorridos por carretera desde Bilbao, navegación local y guías de servicios revisadas.",
+  "description": "Recuperación de todas las fichas municipales, recorridos desde Bilbao, canales y múltiplex contrastados por provincia, noticias automáticas, previsión AEMET y resúmenes de servicios sin repetición de las guías.",
   "paths": ["/", "/servicios/"],
   "prefixes": ["/antenas-", "/servicios/"]
 }

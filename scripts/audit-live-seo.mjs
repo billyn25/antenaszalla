@@ -13,14 +13,20 @@ import { BURGOS_COVERAGE_CSS } from './burgos-coverage.mjs';
 import { LOCAL_AREA_CSS,LOCAL_AREA_RELEASE,localAreaFor,routeFromBilbao } from './local-area-coverage.mjs';
 import { routeFor,formatJourney,validateBilbaoRoutes,BILBAO_JOURNEY_NOTE } from './bilbao-routes.mjs';
 import { displayPlaceName } from './seo-metadata.mjs';
+import {tdtRegionalData,TDT_REGIONAL_RELEASE,RECEPTION_CSS} from './town-reception.mjs';
+import {TOWN_NEWS_RELEASE,TOWN_NEWS_CSS} from '../src/town-news.mjs';
 
 const root=path.resolve(process.env.PRODUCTION_ROOT||'dist');
 const allTowns=process.argv.includes('--all-towns');
 const recoveryCss=fs.readFileSync(new URL('../src/recovery.css',import.meta.url),'utf8');
 
 async function request(url) {
-  const response = await fetch(url, {redirect:'manual', signal:AbortSignal.timeout(15000), headers:{'user-agent':'AntenasZalla-SEO-Check/1.0'}});
-  return response;
+  let lastError;
+  for(let attempt=0;attempt<2;attempt++){
+    try{return await fetch(url, {redirect:'manual', signal:AbortSignal.timeout(15000), headers:{'user-agent':'AntenasZalla-SEO-Check/1.0'}});}
+    catch(error){lastError=error;if(attempt===0)await new Promise(resolve=>setTimeout(resolve,300));}
+  }
+  throw new Error('No se pudo verificar por HTTP: '+url,{cause:lastError});
 }
 async function text200(url) {
   const response = await request(url);
@@ -40,6 +46,9 @@ for (const asset of ['site.css','site.js','zallatel-content.css','town-finder.js
   const expected=fs.readFileSync(new URL('../src/'+asset,import.meta.url),'utf8')+additions;
   if (published!==expected) throw new Error(`Interface asset is not current: ${asset}`);
 }
+for(const asset of ['local-weather.js','local-weather.css'])assert.equal(await text200(DOMAIN+'/assets/'+asset),fs.readFileSync(new URL('../src/'+asset,import.meta.url),'utf8'),'El recurso meteorológico publicado no coincide: '+asset);
+assert.equal(await text200(DOMAIN+'/assets/town-reception.css'),RECEPTION_CSS,'La presentación de canales no está actualizada');
+assert.equal(await text200(DOMAIN+'/assets/town-news.css'),TOWN_NEWS_CSS,'La presentación de noticias no está actualizada');
 // Verify this content release, rather than accepting a healthy but older deployment.
 const serviceIndex = await text200(DOMAIN+'/servicios/');
 if (!serviceIndex.includes(`data-service-release="${SERVICE_RELEASE}"`)) throw new Error('The service content release is not public yet');
@@ -56,6 +65,7 @@ const localManifest=JSON.parse(await text200(DOMAIN+'/local-pages-manifest.json'
 validateBilbaoRoutes(localManifest);
 if(coverage.release!==COVERAGE_RELEASE||coverage.policy.mode!=='all-municipalities'||coverage.total!==2007||coverage.retained!==2007||coverage.redirected!==0||manifest.towns!==2007||localManifest.length!==2007)throw new Error('The complete municipality recovery is not public yet');
 if(recovery.release!=='20261127'||recovery.municipalities!==2007||recovery.journeys!==2007||recovery.redirectedMunicipalities!==0||recovery.origin!=='Bilbao')throw new Error('The journey and interface recovery release is not public yet');
+if(recovery.editorialRelease!=='20261127-contexto'||recovery.weatherMunicipalities!==2007||recovery.newsMunicipalities!==2007||recovery.regionalTdtPages!==2018)throw new Error('La ampliación editorial, las noticias y el tiempo no están publicados todavía');
 const municipalByPath=new Map(localManifest.map(town=>[town.publicPath,town]));
 if(municipalByPath.size!==2007||new Set(localManifest.map(town=>town.code)).size!==2007||coverage.assignments.length!==2007)throw new Error('Municipalities or canonical paths are missing or duplicated');
 for(const row of coverage.assignments){
@@ -135,6 +145,10 @@ const municipalChecks=allTowns?localManifest:townSamples;
 const queue=[...new Set([...reported,...extra,...municipalChecks.map(town=>DOMAIN+town.publicPath),...localGuidePaths].map(url=>url.startsWith('/')?DOMAIN+url:url).concat([DOMAIN+'/antenas-guipuzcoa/guetaria',DOMAIN+'/antenas-gipuzkoa/getaria']))];
 const checkedTownPaths=new Set();
 function verifyTownRecovery(html,town){
+  if(!html.includes(`data-tdt-region="${tdtRegionalData.provinceRegions[town.province]}"`)||!html.includes(`data-tdt-reviewed="${TDT_REGIONAL_RELEASE}"`))throw new Error('Falta la referencia contrastada de canales: '+town.name);
+  if(!html.includes(`data-weather-code="${town.code}"`)||!html.includes('/assets/local-weather.js'))throw new Error('Falta la previsión de la localidad: '+town.name);
+  if(!html.includes(`data-town-news-code="${town.code}"`)||!html.includes(`data-town-news-release="${TOWN_NEWS_RELEASE}"`))throw new Error('Faltan noticias en el HTML municipal: '+town.name);
+  if((html.match(/data-municipal-summary="20261127"/g)||[]).length!==10)throw new Error('El catálogo municipal aún repite las guías completas: '+town.name);
   if((html.match(/data-service-guide=/g)||[]).length!==10||!html.includes('data-zallatel-flow="20261023"')||!html.includes('id="preparar-visita-local"')||!html.includes(`data-service-release="${SERVICE_RELEASE}"`))throw new Error(`Municipal service release missing: ${town.name}`);
   if(!html.includes(`data-local-area-release="${LOCAL_AREA_RELEASE}"`))throw new Error(`Local visit preparation missing: ${town.name}`);
   if(!html.includes(`data-tdt-guide-release="${TDT_GUIDE_RELEASE}"`)||!html.includes(`href="${TDT_GUIDE_ROUTE}"`))throw new Error(`Municipal UHD guide link missing: ${town.name}`);
