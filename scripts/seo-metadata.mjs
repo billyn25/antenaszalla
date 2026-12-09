@@ -68,9 +68,9 @@ export function provinceSeoMetadata(provinceName) {
 
 export function homeSeoMetadata() {
   return {
-    title: `${SEO_BRAND} | Antenas, porteros y videoporteros`,
+    title: `${SEO_BRAND} | Antenista en Zalla y otras localidades`,
     description: `${SEO_BRAND}: instalación y reparación de antenas TDT, parabólicas, porteros y videoporteros. Urgencias 24 h. Consulta tu localidad: ${SEO_PHONE}.`,
-    heading: 'Instalación y reparación de antenas, porteros y videoporteros'
+    heading: 'Instalación y reparación de antenas, porteros y videoporteros en Zalla'
   };
 }
 

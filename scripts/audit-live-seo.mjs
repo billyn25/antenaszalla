@@ -109,7 +109,7 @@ const localSeo=JSON.parse(fs.readFileSync(path.join(root,'public-seo-manifest.js
 assert.deepEqual(manifest.redirects,localSeo.redirects,'Published redirect manifest differs from the verified build');
 for(const town of localManifest)if(redirects.has(town.publicPath))throw new Error(`Canonical town URL is still redirected: ${town.name}`);
 const expected = new Set(manifest.documents.filter(d=>d.indexable).map(d=>DOMAIN+d.path));
-if(expected.size!==2032)throw new Error('The canonical indexable inventory must contain 2032 URLs');
+if(expected.size!==2035)throw new Error('The canonical indexable inventory must contain 2035 URLs');
 for(const town of localManifest)if(!expected.has(DOMAIN+town.publicPath))throw new Error(`A municipality is excluded from the indexable inventory: ${town.name}`);
 const index = await text200(DOMAIN+'/sitemap.xml');
 const children = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);

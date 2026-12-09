@@ -13,6 +13,7 @@ const contentRelease=JSON.parse(fs.readFileSync(new URL('../content/recovery-rel
 if(!/^\d{4}-\d{2}-\d{2}$/.test(contentRelease.date))throw new Error('Fecha de revisión editorial no válida');
 const lastModified=url=>{
  const pathname=new URL(url).pathname;
+ if (['/','/blog/','/guias/por-que-no-veo-tdt-uhd/','/guias/nuevos-canales-uhd-astra-tv/','/guias/canal-24-horas-canal-sur-astra/'].includes(pathname)) return '<lastmod>2026-12-09</lastmod>';
  return contentRelease.paths.includes(pathname)||contentRelease.prefixes.some(prefix=>pathname.startsWith(prefix))
   ? `<lastmod>${contentRelease.date}</lastmod>`:'';
 };

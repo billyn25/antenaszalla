@@ -72,7 +72,7 @@ for(const row of coverage.assignments){
  assert(html.includes(`rel="canonical" href="${DOMAIN+row.original}"`),`Canonical de otro municipio: ${row.name}`);
 }
 const indexable=new Set(manifest.documents.filter(doc=>doc.indexable).map(doc=>DOMAIN+doc.path));
-assert.equal(indexable.size,2032,'Inventario de URLs indexables incompleto');
+assert.equal(indexable.size,2035,'Inventario de URLs indexables incompleto');
 const sitemapIndex=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const children=[...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>decodeHtml(m[1]));
 assert.equal(children.length,12,'Debe haber un sitemap general y once provinciales');
