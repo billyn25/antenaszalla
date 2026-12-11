@@ -1,0 +1,23 @@
+[
+  {
+    "id": "2026-12-11-movistar-astra-motogp-champions",
+    "slug": "movistar-astra-motogp-champions-diciembre-2026",
+    "title": "Movistar Plus+ en Astra: baja de DAZN MotoGP y vuelta de seis canales de fútbol",
+    "summary": "Los cambios registrados el 11 de diciembre en Astra 19,2° Este afectan a la oferta de pago, no a la TDT. Consulta las frecuencias y qué revisar si falta un canal.",
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "category": "Satélite",
+    "provinces": [],
+    "status": "Cambio observado en el satélite; sin comunicado oficial localizado",
+    "announcement": "10 de diciembre de 2026 (Mundoplus); registro de emisiones el 11 de diciembre (KingOfSat).",
+    "sections": [
+      {"heading": "Qué canales cambian", "paragraphs": ["DAZN MotoGP deja el dial 71 tras terminar el campeonato de 2026. No se ha anunciado una fecha de regreso. Movistar Plus+ vuelve a ofrecer los canales adicionales M+ Liga de Campeones 14 a 19, en definición estándar (SD), en los diales 170 a 175. Son señales destinadas a competiciones europeas con partidos simultáneos.", "KingOfSat registra la retirada de DAZN MotoGP y la presencia de las seis señales por Astra. Los cambios no corresponden a la televisión digital terrestre ni suponen un cambio de posición orbital."]},
+      {"heading": "Frecuencias registradas en Astra 19,2° Este", "paragraphs": ["Las señales adicionales de fútbol utilizan DVB-S, polarización vertical, symbol rate 22.000 kS/s y FEC 5/6. Su acceso está codificado y requiere un servicio compatible y autorizado. El canal de motociclismo ha cesado en la frecuencia indicada; el registro de su baja no especifica un nuevo destino."], "table": {"headers": ["Canal", "Frecuencia (MHz)", "Polarización", "Symbol rate", "Situación"], "rows": [["DAZN MotoGP", "11.097", "V", "No publicado en el registro de baja", "Retirado"], ["M+ Liga de Campeones 14", "10.876,50", "V", "22.000", "Activo"], ["M+ Liga de Campeones 15–19", "11.126,50", "V", "22.000", "Activos"]]}},
+      {"heading": "Qué hacer en viviendas y comunidades", "paragraphs": ["Si el único canal que ha desaparecido es DAZN MotoGP, no es necesario mover la parabólica ni cambiar el LNB. Comprueba primero la oferta disponible en el receptor de la plataforma. La búsqueda de canales de TDT no recuperará una señal de satélite.", "En una cabecera colectiva que procesa servicios concretos, conviene comprobar la programación y las frecuencias de entrada antes de modificarla. Si se distribuye la banda satélite a las tomas, verifica si el receptor recibe los transpondedores correspondientes; el acceso a los canales de pago depende del equipo y de la suscripción. Si también fallan otros canales, procede a medir la señal y comprobar conexiones y distribución."]}
+    ],
+    "sources": [
+      {"name": "Mundoplus — noticia del 10 de diciembre", "url": "https://www.mundoplus.tv/tv-digital/movistar-plus-se-despide-de-dazn-motogp-y-recupera-seis-canales-de-futbol/"},
+      {"name": "KingOfSat — cambios de emisiones del 11 de diciembre", "url": "https://en.kingofsat.net/news.php"}
+    ]
+  }
+]

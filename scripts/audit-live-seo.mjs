@@ -1,3 +1,4 @@
+import {editorialNews,newsRoute} from './editorial-news.mjs';
 // Public HTTP verification. Does not submit indexing requests or modify Search Console.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -109,7 +110,8 @@ const localSeo=JSON.parse(fs.readFileSync(path.join(root,'public-seo-manifest.js
 assert.deepEqual(manifest.redirects,localSeo.redirects,'Published redirect manifest differs from the verified build');
 for(const town of localManifest)if(redirects.has(town.publicPath))throw new Error(`Canonical town URL is still redirected: ${town.name}`);
 const expected = new Set(manifest.documents.filter(d=>d.indexable).map(d=>DOMAIN+d.path));
-if(expected.size!==2035)throw new Error('The canonical indexable inventory must contain 2035 URLs');
+if(expected.size!==2035+editorialNews.length)throw new Error('The canonical indexable inventory differs from the expected articles and existing pages');
+for(const a of editorialNews){const route=newsRoute(a);if(!expected.has(DOMAIN+route)||!blog.includes(`href="${route}"`)||!(await text200(DOMAIN+route)).includes(`rel="canonical" href="${DOMAIN+route}"`))throw new Error('Editorial news is not published: '+route);}
 for(const town of localManifest)if(!expected.has(DOMAIN+town.publicPath))throw new Error(`A municipality is excluded from the indexable inventory: ${town.name}`);
 const index = await text200(DOMAIN+'/sitemap.xml');
 const children = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);

@@ -1,3 +1,4 @@
+import {editorialNews,newsRoute} from './editorial-news.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -13,6 +14,9 @@ const contentRelease=JSON.parse(fs.readFileSync(new URL('../content/recovery-rel
 if(!/^\d{4}-\d{2}-\d{2}$/.test(contentRelease.date))throw new Error('Fecha de revisión editorial no válida');
 const lastModified=url=>{
  const pathname=new URL(url).pathname;
+ const news=editorialNews.find(a=>newsRoute(a)===pathname);
+ if(news)return `<lastmod>${news.updated}</lastmod>`;
+ if (['/','/blog/'].includes(pathname)&&editorialNews.length)return `<lastmod>${editorialNews[0].updated}</lastmod>`;
  if (['/','/blog/','/guias/por-que-no-veo-tdt-uhd/','/guias/nuevos-canales-uhd-astra-tv/','/guias/canal-24-horas-canal-sur-astra/'].includes(pathname)) return '<lastmod>2026-12-09</lastmod>';
  return contentRelease.paths.includes(pathname)||contentRelease.prefixes.some(prefix=>pathname.startsWith(prefix))
   ? `<lastmod>${contentRelease.date}</lastmod>`:'';
