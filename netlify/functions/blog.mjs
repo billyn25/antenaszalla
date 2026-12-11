@@ -60,7 +60,22 @@ export function createBlogHandler({ template = loadTemplate, towns = loadTowns, 
   };
 }
 
-export default createBlogHandler();
+// The public blog now serves an editorial guide catalogue, never syndicated headlines.
+export function createEditorialBlogHandler({template=loadTemplate}={}){
+  return async function handle(request){
+    const route=new URL(request.url).pathname;
+    const headers={...RESPONSE_HEADERS,'X-Antenas-Zalla-Blog-Release':'own-guides-20261211'};
+    if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{...headers,Allow:'GET, HEAD'}});
+    if(route==='/blog'||/^\/blog\/pagina\/[1-9]\d{0,2}\/?$/.test(route))return new Response(null,{status:301,headers:{...headers,Location:BLOG_DOMAIN+'/blog/'}});
+    if(route!=='/blog/')return new Response(null,{status:404,headers:{...headers,'X-Robots-Tag':'noindex'}});
+    try{
+      const html=await template();
+      if(!html.includes('data-own-guides-release')||html.includes('<!-- BLOG_CONTENT_START -->'))throw new Error('Catálogo editorial no disponible');
+      return new Response(request.method==='HEAD'?null:html,{headers});
+    }catch{return new Response(request.method==='HEAD'?null:ERROR_HTML,{status:503,headers:{...headers,'Netlify-CDN-Cache-Control':'no-store','X-Robots-Tag':'noindex'}});}
+  };
+}
+export default createEditorialBlogHandler();
 export const config = {
   path: ['/blog', '/blog/', '/blog/pagina/*'],
   preferStatic: false

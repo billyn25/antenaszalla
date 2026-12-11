@@ -142,7 +142,7 @@ export function finalizePublicSeo(root = path.resolve(process.env.PRODUCTION_ROO
     if (!legal && !errorPage) html = simplifyContacts(html);
     html=html.replace(/href="\/assets\/site\.css(?:\?[^"]*)?"/g,'href="/assets/site.css?v=zalla-20261113-local"');
     doc.html = html;
-    report.push({path:doc.path,file:doc.file,indexable:!legal&&!errorPage,type:town?'town':doc.path==='/'?'home':doc.path.startsWith('/servicios/')?'service':(doc.path.startsWith('/guias/')||doc.path.startsWith('/blog/noticias/'))?'guide':doc.path==='/blog/'?'blog':doc.path.endsWith('/')?'province':legal?'legal':'error',title});
+    report.push({path:doc.path,file:doc.file,indexable:!legal&&!errorPage,type:town?'town':doc.path==='/'?'home':doc.path.startsWith('/servicios/')?'service':(doc.path.startsWith('/guias/')||doc.path.startsWith('/blog/noticias/')||doc.path.startsWith('/blog/guias/'))?'guide':doc.path==='/blog/'?'blog':doc.path.endsWith('/')?'province':legal?'legal':'error',title});
   }
   fs.mkdirSync(path.join(root,'assets'),{recursive:true});
   fs.writeFileSync(path.join(root,'assets/town-reception.css'),RECEPTION_CSS);

@@ -1,4 +1,4 @@
-import {editorialNews,newsRoute} from './editorial-news.mjs';
+import {editorialNews,newsRoute,guidesForLocality,OWN_GUIDES_RELEASE} from './editorial-news.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -142,11 +142,13 @@ for(const town of towns){
   assert(block&&!/<a\b[^>]*href="https?:/i.test(block),'Sigue habiendo enlaces externos en '+id+': '+town.name);
  }
  assert(!/class="(?:local-area-sources|local-guide-sources)"/.test(html),'Siguen las notas de fuentes geográficas: '+town.name);
- assert.equal((html.match(/id="actualidad-television-local"/g)||[]).length,1,'Noticias ausentes o repetidas: '+town.name);
- assert(html.includes(`data-town-news-code="${town.code}"`)&&html.includes(`data-town-news-release="${TOWN_NEWS_RELEASE}"`),'Noticias de otra localidad: '+town.name);
+ assert.equal((html.match(/id="actualidad-television-local"/g)||[]).length,1,'Guías ausentes o repetidas: '+town.name);
+ assert(html.includes(`data-own-guides-code="${town.code}"`)&&html.includes(`data-own-guides-release="${OWN_GUIDES_RELEASE}"`),'Guías de otra localidad: '+town.name);
  const newsBlock=html.match(/<section\b[^>]*id="actualidad-television-local"[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
- const datedNews=(newsBlock.match(/<time datetime="/g)||[]).length;
- assert(datedNews>=1&&datedNews<=3,'La reserva de noticias debe conservar hasta tres titulares reales fechados: '+town.name);
+ const expectedGuides=guidesForLocality(editorialNews,town.publicPath,town.publicPath.split('/')[1].replace('antenas-',''),3);
+ assert.equal((newsBlock.match(/<h3>/g)||[]).length,expectedGuides.length,'Número de guías incorrecto: '+town.name);
+ for(const g of expectedGuides)assert(newsBlock.includes(`href="${g.route}"`),'Guía incorrecta: '+town.name);
+ assert(!/<a\b[^>]*href="https?:/i.test(newsBlock)&&!newsBlock.includes('town-news-source'),'Titular externo en la ficha: '+town.name);
  for(const id of ['canales-tdt-provincia','actualidad-television-local','tiempo'])assert(html.includes(`href="#${id}"`),'Falta acceso a información práctica: '+town.name);
  const localArea=localAreaFor(town);
  assert.equal((html.match(/data-local-area-code=/g)||[]).length,1,`Bloque de dirección duplicado o ausente: ${town.name}`);

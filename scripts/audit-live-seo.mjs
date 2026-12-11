@@ -1,4 +1,4 @@
-import {editorialNews,newsRoute} from './editorial-news.mjs';
+import {editorialNews,newsRoute,OWN_GUIDES_RELEASE,guidesForLocality} from './editorial-news.mjs';
 // Public HTTP verification. Does not submit indexing requests or modify Search Console.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -104,6 +104,7 @@ if(!manifest.documents.some(doc=>doc.path===TDT_GUIDE_ROUTE&&doc.type==='guide'&
 if(await text200(DOMAIN+'/assets/tdt-update-guide.css')!==TDT_GUIDE_CSS)throw new Error('The UHD guide stylesheet is not current');
 const blog=await text200(DOMAIN+'/blog/');
 if(metaOf(blog,'robots')!=='index,follow')throw new Error('Public blog is blocked by robots noindex');
+if(!blog.includes(`data-own-guides-release="${OWN_GUIDES_RELEASE}"`)||blog.includes('id="news-items"')||blog.includes('id="cambios-satelite"'))throw new Error('El blog aún muestra noticias externas');
 if(!blog.includes(`data-tdt-guide-release="${TDT_GUIDE_RELEASE}"`)||!blog.includes(`href="${TDT_GUIDE_ROUTE}"`))throw new Error('The server-rendered blog lost the UHD guide link');
 const redirects=new Map(manifest.redirects.map(r=>[r.from,r.to]));
 const localSeo=JSON.parse(fs.readFileSync(path.join(root,'public-seo-manifest.json'),'utf8'));
@@ -155,7 +156,9 @@ function verifyTownRecovery(html,town){
   if(/class="(?:local-area-sources|local-guide-sources)"/.test(html))throw new Error('Siguen las notas de fuentes geográficas: '+town.name);
   if(!html.includes(`data-tdt-region="${tdtRegionalData.provinceRegions[town.province]}"`)||!html.includes(`data-tdt-reviewed="${TDT_REGIONAL_RELEASE}"`))throw new Error('Falta la referencia contrastada de canales: '+town.name);
   if(!html.includes(`data-weather-code="${town.code}"`)||!html.includes('/assets/local-weather.js'))throw new Error('Falta la previsión de la localidad: '+town.name);
-  if(!html.includes(`data-town-news-code="${town.code}"`)||!html.includes(`data-town-news-release="${TOWN_NEWS_RELEASE}"`))throw new Error('Faltan noticias en el HTML municipal: '+town.name);
+  if(!html.includes(`data-own-guides-code="${town.code}"`)||!html.includes(`data-own-guides-release="${OWN_GUIDES_RELEASE}"`)||html.includes('class="town-news-source"'))throw new Error('No se han publicado las guías propias en '+town.name);
+  const guideBlock=html.match(/<section\b[^>]*id="actualidad-television-local"[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
+  for(const guide of guidesForLocality(editorialNews,town.publicPath,town.publicPath.split('/')[1].replace('antenas-',''),3))if(!guideBlock.includes(`href="${guide.route}"`))throw new Error('Selección de guías no actualizada: '+town.name);
   if((html.match(/data-municipal-summary="20261127"/g)||[]).length!==10)throw new Error('El catálogo municipal aún repite las guías completas: '+town.name);
   if((html.match(/data-service-guide=/g)||[]).length!==10||!html.includes('data-zallatel-flow="20261023"')||!html.includes('id="preparar-visita-local"')||!html.includes(`data-service-release="${SERVICE_RELEASE}"`))throw new Error(`Municipal service release missing: ${town.name}`);
   if(!html.includes(`data-local-area-release="${LOCAL_AREA_RELEASE}"`))throw new Error(`Local visit preparation missing: ${town.name}`);

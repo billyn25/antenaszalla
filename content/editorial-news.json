@@ -2,22 +2,231 @@
   {
     "id": "2026-12-11-movistar-astra-motogp-champions",
     "slug": "movistar-astra-motogp-champions-diciembre-2026",
-    "title": "Movistar Plus+ en Astra: baja de DAZN MotoGP y vuelta de seis canales de fútbol",
-    "summary": "Los cambios registrados el 11 de diciembre en Astra 19,2° Este afectan a la oferta de pago, no a la TDT. Consulta las frecuencias y qué revisar si falta un canal.",
+    "title": "No encuentro un canal de Movistar Plus+ en Astra: qué comprobar",
+    "summary": "Diagnostica si una señal de pago ha cambiado de frecuencia, se ha retirado o no llega a tu receptor, sin tocar la parabólica innecesariamente.",
     "published": "2026-12-11",
     "updated": "2026-12-11",
     "category": "Satélite",
     "provinces": [],
-    "status": "Cambio observado en el satélite; sin comunicado oficial localizado",
-    "announcement": "10 de diciembre de 2026 (Mundoplus); registro de emisiones el 11 de diciembre (KingOfSat).",
+    "status": "Ejemplo documentado: cambios registrados en diciembre de 2026; no es una lista completa de frecuencias vigentes.",
+    "announcement": "Caso práctico contrastado a partir de los registros del 10 y 11 de diciembre de 2026.",
     "sections": [
-      {"heading": "Qué canales cambian", "paragraphs": ["DAZN MotoGP deja el dial 71 tras terminar el campeonato de 2026. No se ha anunciado una fecha de regreso. Movistar Plus+ vuelve a ofrecer los canales adicionales M+ Liga de Campeones 14 a 19, en definición estándar (SD), en los diales 170 a 175. Son señales destinadas a competiciones europeas con partidos simultáneos.", "KingOfSat registra la retirada de DAZN MotoGP y la presencia de las seis señales por Astra. Los cambios no corresponden a la televisión digital terrestre ni suponen un cambio de posición orbital."]},
-      {"heading": "Frecuencias registradas en Astra 19,2° Este", "paragraphs": ["Las señales adicionales de fútbol utilizan DVB-S, polarización vertical, symbol rate 22.000 kS/s y FEC 5/6. Su acceso está codificado y requiere un servicio compatible y autorizado. El canal de motociclismo ha cesado en la frecuencia indicada; el registro de su baja no especifica un nuevo destino."], "table": {"headers": ["Canal", "Frecuencia (MHz)", "Polarización", "Symbol rate", "Situación"], "rows": [["DAZN MotoGP", "11.097", "V", "No publicado en el registro de baja", "Retirado"], ["M+ Liga de Campeones 14", "10.876,50", "V", "22.000", "Activo"], ["M+ Liga de Campeones 15–19", "11.126,50", "V", "22.000", "Activos"]]}},
-      {"heading": "Qué hacer en viviendas y comunidades", "paragraphs": ["Si el único canal que ha desaparecido es DAZN MotoGP, no es necesario mover la parabólica ni cambiar el LNB. Comprueba primero la oferta disponible en el receptor de la plataforma. La búsqueda de canales de TDT no recuperará una señal de satélite.", "En una cabecera colectiva que procesa servicios concretos, conviene comprobar la programación y las frecuencias de entrada antes de modificarla. Si se distribuye la banda satélite a las tomas, verifica si el receptor recibe los transpondedores correspondientes; el acceso a los canales de pago depende del equipo y de la suscripción. Si también fallan otros canales, procede a medir la señal y comprobar conexiones y distribución."]}
+      {
+        "heading": "Primero distingue una baja de canal de una avería",
+        "paragraphs": [
+          "Si desaparece un solo servicio de una plataforma, comprueba primero si continúa en su oferta. Prueba otros canales del mismo receptor. Si estos se ven con normalidad, no presupongas que la antena está desorientada.",
+          "DAZN MotoGP deja el dial 71 tras terminar el campeonato de 2026. No se ha anunciado una fecha de regreso. Movistar Plus+ vuelve a ofrecer los canales adicionales M+ Liga de Campeones 14 a 19, en definición estándar (SD), en los diales 170 a 175. Son señales destinadas a competiciones europeas con partidos simultáneos.",
+          "KingOfSat registra la retirada de DAZN MotoGP y la presencia de las seis señales por Astra. Los cambios no corresponden a la televisión digital terrestre ni suponen un cambio de posición orbital."
+        ]
+      },
+      {
+        "heading": "Ejemplo: frecuencias de los canales de fútbol y MotoGP",
+        "paragraphs": [
+          "Las señales adicionales de fútbol utilizan DVB-S, polarización vertical, symbol rate 22.000 kS/s y FEC 5/6. Su acceso está codificado y requiere un servicio compatible y autorizado. El canal de motociclismo ha cesado en la frecuencia indicada; el registro de su baja no especifica un nuevo destino."
+        ],
+        "table": {
+          "headers": [
+            "Canal",
+            "Frecuencia (MHz)",
+            "Polarización",
+            "Symbol rate",
+            "Situación"
+          ],
+          "rows": [
+            [
+              "DAZN MotoGP",
+              "11.097",
+              "V",
+              "No publicado en el registro de baja",
+              "Retirado"
+            ],
+            [
+              "M+ Liga de Campeones 14",
+              "10.876,50",
+              "V",
+              "22.000",
+              "Activo"
+            ],
+            [
+              "M+ Liga de Campeones 15–19",
+              "11.126,50",
+              "V",
+              "22.000",
+              "Activos"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Cómo actuar en una vivienda o comunidad",
+        "paragraphs": [
+          "Si el único canal que ha desaparecido es DAZN MotoGP, no es necesario mover la parabólica ni cambiar el LNB. Comprueba primero la oferta disponible en el receptor de la plataforma. La búsqueda de canales de TDT no recuperará una señal de satélite.",
+          "En una cabecera colectiva que procesa servicios concretos, conviene comprobar la programación y las frecuencias de entrada antes de modificarla. Si se distribuye la banda satélite a las tomas, verifica si el receptor recibe los transpondedores correspondientes; el acceso a los canales de pago depende del equipo y de la suscripción. Si también fallan otros canales, procede a medir la señal y comprobar conexiones y distribución."
+        ]
+      }
     ],
     "sources": [
-      {"name": "Mundoplus — noticia del 10 de diciembre", "url": "https://www.mundoplus.tv/tv-digital/movistar-plus-se-despide-de-dazn-motogp-y-recupera-seis-canales-de-futbol/"},
-      {"name": "KingOfSat — cambios de emisiones del 11 de diciembre", "url": "https://en.kingofsat.net/news.php"}
+      {
+        "name": "Mundoplus — noticia del 10 de diciembre",
+        "url": "https://www.mundoplus.tv/tv-digital/movistar-plus-se-despide-de-dazn-motogp-y-recupera-seis-canales-de-futbol/"
+      },
+      {
+        "name": "KingOfSat — cambios de emisiones del 11 de diciembre",
+        "url": "https://en.kingofsat.net/news.php"
+      }
+    ]
+  },
+  {
+    "id": "guia-tdt-sintonizacion-manual",
+    "slug": "como-buscar-un-multiplex-tdt-manualmente",
+    "title": "Cómo buscar un grupo de canales TDT sin borrar toda la lista",
+    "summary": "Aprende a sintonizar manualmente un múltiplex, distinguir canal UHF y posición del mando, y decidir cuándo conviene pedir una medición.",
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "category": "TDT",
+    "provinces": [],
+    "status": "Guía válida para receptores compatibles con búsqueda manual; los menús dependen del fabricante.",
+    "announcement": "El cambio de canales de noviembre de 2026 sirve como ejemplo de reorganización de múltiples digitales.",
+    "sections": [
+      {
+        "heading": "Identifica los canales que te faltan",
+        "paragraphs": [
+          "Anota los nombres exactos, incluida la indicación HD o UHD. No confundas el número que usas en el mando con el canal radioeléctrico UHF. Un mismo múltiplex transporta varios servicios de televisión: que falten varios puede señalar un problema común, aunque no basta para diagnosticarlo.",
+          "Comprueba qué centro emisor llega a tu instalación. En una misma provincia pueden existir varias zonas de frecuencia o repetidores con cobertura distinta. Consulta los datos oficiales de tu localidad antes de elegir un canal de radiofrecuencia."
+        ]
+      },
+      {
+        "heading": "Busca solo el múltiplex afectado",
+        "paragraphs": [
+          "Abre el menú de instalación, canales o búsqueda de emisiones. Selecciona antena terrestre, no cable ni satélite. Si existe una opción de búsqueda manual digital, elige el canal UHF o la frecuencia que corresponda al centro que recibes. La búsqueda automática es una alternativa sencilla si no necesitas conservar el orden de canales.",
+          "Consulta el resultado y guarda los servicios encontrados. Si el receptor muestra nivel y calidad, observa ambos datos sin asumir que sus porcentajes son equivalentes entre marcas. Comprueba imagen y audio de los canales nuevos y compara con los que ya funcionaban."
+        ]
+      },
+      {
+        "heading": "Si no aparece ningún servicio",
+        "paragraphs": [
+          "Si solo faltan las versiones UHD, revisa compatibilidad DVB-T2 y HEVC y si RGE2 está disponible en la zona. Si ningún equipo compatible detecta el mismo múltiplex, no repitas búsquedas indefinidamente: puede ser necesario comprobar cobertura, señal en la toma y distribución.",
+          "En comunidades, compara el problema con otro vecino. Un módulo de cabecera o una central programable puede requerir revisión si no está distribuyendo ese grupo. No cambies la ganancia por ensayo y error."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Ministerio: guía de resintonización TDT",
+        "url": "https://television.digital.gob.es/atencion-a-la-ciudadania/notas-prensa/tdt/guia-facil-para-la-resintonizacion-de-la-tdt--todos-los-cambios-"
+      },
+      {
+        "name": "BOE: distribución de múltiples digitales y DVB-T2",
+        "url": "https://boe.es/buscar/doc.php?id=BOE-A-2026-16750"
+      }
+    ]
+  },
+  {
+    "id": "guia-tv-dvb-t2-hevc",
+    "slug": "comprobar-compatibilidad-tv-dvb-t2-hevc-uhd",
+    "title": "Cómo comprobar si tu televisor admite TDT UHD, DVB-T2 y HEVC",
+    "summary": "Revisa el modelo exacto del televisor y su sintonizador antes de comprar un receptor o cambiar la instalación. Una pantalla 4K no basta.",
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "category": "UHD",
+    "provinces": [],
+    "status": "La compatibilidad depende de las especificaciones del modelo, no del tamaño ni de la marca.",
+    "announcement": "Guía técnica basada en el estándar de emisión de RGE2 implantado en 2026.",
+    "sections": [
+      {
+        "heading": "Localiza la referencia completa del modelo",
+        "paragraphs": [
+          "Busca el modelo en Ajustes > Información del dispositivo o en la etiqueta del televisor, sin desmontarlo. Busca su ficha técnica o manual del fabricante para esa referencia exacta y su variante de mercado. Dos televisores de la misma gama pueden llevar sintonizadores distintos.",
+          "Comprueba que el sintonizador terrestre admite DVB-T2 y que la reproducción de la señal UHD utiliza HEVC (H.265). No basta con que el aparato tenga pantalla 4K, aplicaciones de vídeo UHD o entrada HDMI 4K."
+        ]
+      },
+      {
+        "heading": "Qué significa cada uno de los síntomas",
+        "paragraphs": [
+          "Si solo aparecen canales HD, pueden faltar compatibilidad o cobertura del múltiplex UHD. Si aparece el canal pero no se reproduce, guarda el mensaje de error y contrasta las especificaciones. Si también se pixelan los HD, comprueba antes la calidad de recepción: no es necesariamente un problema de compatibilidad."
+        ],
+        "table": {
+          "headers": [
+            "Resultado observado",
+            "Primera comprobación"
+          ],
+          "rows": [
+            [
+              "HD correcto, UHD ausente",
+              "Disponibilidad de RGE2 y compatibilidad del receptor"
+            ],
+            [
+              "UHD encontrado, pantalla negra",
+              "Descodificación HEVC, señal y especificaciones"
+            ],
+            [
+              "HD y UHD con cortes",
+              "Recepción y distribución de la antena"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Cuándo merece la pena un receptor externo",
+        "paragraphs": [
+          "Si la pantalla permite una entrada de vídeo adecuada pero el sintonizador no es compatible con el estándar, un receptor externo compatible puede ser una alternativa. Verifica además conexiones y formatos de salida para tu televisor. Si el múltiplex no llega a la toma, comprar un receptor no resolverá el problema de señal."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "BOE: emisión UHD y norma DVB-T2",
+        "url": "https://boe.es/buscar/doc.php?id=BOE-A-2026-16750"
+      },
+      {
+        "name": "Ministerio: preguntas frecuentes de televisión digital",
+        "url": "https://television.digital.gob.es/atencion-a-la-ciudadania/preguntas-frecuentes"
+      }
+    ]
+  },
+  {
+    "id": "guia-antena-comunitaria-faltan-canales",
+    "slug": "faltan-canales-antena-comunitaria-cabecera-tomas",
+    "title": "Faltan canales en una comunidad: cómo distinguir cabecera, toma y televisor",
+    "summary": "Una guía para vecinos y administradores: reúne síntomas y comprueba si el problema es común antes de solicitar ajustes o sustituir equipos.",
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "category": "TDT",
+    "provinces": [],
+    "status": "Diagnóstico orientativo; una intervención sobre la cabecera requiere medición técnica.",
+    "announcement": "La redistribución de canales de noviembre de 2026 recuerda la diferencia entre resintonizar y revisar una instalación colectiva.",
+    "sections": [
+      {
+        "heading": "Haz tres comprobaciones sin tocar la instalación común",
+        "paragraphs": [
+          "Anota los canales afectados y desde cuándo. Compara un televisor con otro en su propia toma y pregunta a un vecino si recibe los mismos servicios. Si puedes, prueba con un latiguillo de antena en buen estado. No manipules la cabecera ni accedas a tejados.",
+          "Si falla solo una toma, la revisión se centra en latiguillo, toma, cableado interior o receptor. Si fallan varios pisos a la vez, conviene comprobar la señal común. Si a un vecino le funciona un canal UHD y a otro no, compara también los modelos y la compatibilidad."
+        ]
+      },
+      {
+        "heading": "Qué datos puede recoger el administrador",
+        "paragraphs": [
+          "Pide a los vecinos el portal o planta, los canales concretos y si el fallo es permanente o intermitente. Indica si hubo obras, un cambio de equipo o una resintonización reciente. Recopilar síntomas reduce visitas repetidas y evita atribuir todos los fallos a un único repetidor.",
+          "El instalador puede medir la señal de entrada y de salida de cabecera y contrastarla con varias tomas. En centrales programables, debe verificar qué grupos de canales se distribuyen y que la configuración se ajuste a la recepción real; no es necesario modificar una cabecera que funciona correctamente."
+        ]
+      },
+      {
+        "heading": "Cuándo basta resintonizar",
+        "paragraphs": [
+          "Si un cambio oficial modifica la ubicación de un servicio y la instalación ya entrega correctamente el múltiplex correspondiente, una búsqueda en el televisor puede bastar. Si ese grupo no llega a las tomas o el equipo no lo admite, repetir la búsqueda no lo recuperará.",
+          "No conviene comprar amplificadores por adelantado. Una señal demasiado elevada, interferencias o problemas de cableado también pueden causar cortes. Una medición permite decidir si hace falta ajustar, reparar o sustituir algún componente."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Ministerio: resintonización y cambios de canales",
+        "url": "https://television.digital.gob.es/atencion-a-la-ciudadania/notas-prensa/tdt/guia-facil-para-la-resintonizacion-de-la-tdt--todos-los-cambios-"
+      },
+      {
+        "name": "Ministerio: preguntas frecuentes",
+        "url": "https://television.digital.gob.es/atencion-a-la-ciudadania/preguntas-frecuentes"
+      }
     ]
   }
 ]

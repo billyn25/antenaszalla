@@ -38,7 +38,8 @@ export function createTownNewsHandler({fetchImpl=fetch,now=Date.now}={}){
   };
 }
 
-export default createTownNewsHandler();
+// Distribution is static at build time. Never replace own guides with external headlines.
+export default async function editorialTownPage(_request,context){return context.next();}
 // Literal regex lets Netlify declare all eleven provinces without 2,007 routes.
 // The exact route/INE check above rejects unknown slugs and other page types.
 export const config={

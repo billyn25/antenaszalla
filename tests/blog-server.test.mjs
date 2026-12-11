@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normaliseNews, renderBlogHtml } from '../src/blog-render.mjs';
-import { createBlogHandler, createNewsLoader } from '../netlify/functions/blog.mjs';
+import { createBlogHandler, createNewsLoader, createEditorialBlogHandler } from '../netlify/functions/blog.mjs';
 import { getNewsResponse } from '../netlify/functions/novedades-tdt.mjs';
 
 const now = Date.parse('2026-11-13T08:00:00Z');
@@ -236,4 +236,11 @@ test('HEAD is bodyless and unsupported methods do not collect news', async () =>
   const response = await handle(new Request('https://antenaszalla.com/blog/', { method: 'HEAD' }));
   assert.equal(response.status, 200);
   assert.equal(await response.text(), '');
+});
+
+test('public editorial blog serves own guides without fetching syndicated news and retires old pages',async()=>{
+ const html='<html><body><section data-own-guides-release="20261211-guias-propias"><a href="/blog/guias/ejemplo/">Guía</a></section></body></html>';
+ const handle=createEditorialBlogHandler({template:()=>html});
+ const res=await handle(new Request('https://antenaszalla.com/blog/'));assert.equal(res.status,200);assert.equal(await res.text(),html);
+ const redirect=await handle(new Request('https://antenaszalla.com/blog/pagina/2/'));assert.equal(redirect.status,301);assert.equal(redirect.headers.get('location'),'https://antenaszalla.com/blog/');
 });

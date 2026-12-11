@@ -66,7 +66,7 @@ for(const doc of manifest.documents){
  if(doc.type==='town'){
   const town=townsByPath.get(doc.path);
   html=compactTownServiceCards(html,town);
-  const contextNav=`<nav class="wrap municipal-context-nav" aria-label="Información práctica en ${esc(displayPlaceName(town.name))}"><a href="#canales-tdt-provincia">Canales y UHD</a><a href="#actualidad-television-local">Noticias de televisión</a><a href="#tiempo">El tiempo en tu pueblo</a></nav>`;
+  const contextNav=`<nav class="wrap municipal-context-nav" aria-label="Información práctica en ${esc(displayPlaceName(town.name))}"><a href="#canales-tdt-provincia">Canales y UHD</a><a href="#actualidad-television-local">Guías de antenas</a><a href="#tiempo">El tiempo en tu pueblo</a></nav>`;
   html=html.replace(/(<aside\b[^>]*data-bilbao-route[^>]*>[\s\S]*?<\/aside>)/,block=>block+contextNav+renderLocalWeather(town));
   html=html.replace('</head>',localWeatherAssetTags()+'</head>');
   if(!html.includes('data-weather-code="'+town.code+'"'))throw new Error('Falta previsión municipal: '+town.name);
