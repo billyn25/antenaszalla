@@ -32,7 +32,7 @@ export function homeShowcase(html) {
  <div class="wrap zalla-showcase-grid">
   <div class="zalla-showcase-copy">
    <p class="zalla-showcase-kicker"><span aria-hidden="true"></span> URGENCIAS 24 H <span class="zalla-showcase-kicker-line" aria-hidden="true"></span> ZALLA · ENKARTERRI</p>
-   <h1 id="zalla-showcase-title">${heading}</h1>
+   <h1 id="zalla-showcase-title">${heading.replace(/ en Zalla$/u,'')}</h1>
    <p class="lead">Si faltan canales, el portero no llama o la puerta no abre, localizamos el fallo antes de cambiar equipos.</p>
    ${contact}
    <p class="zalla-showcase-note">Trato directo con el técnico. Indícanos el pueblo y qué falla.</p>
