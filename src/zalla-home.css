@@ -1,0 +1,77 @@
+/* A single visual system for Zalla's home, independent of municipal templates. */
+.zalla-showcase{
+ color:#f8fcff;
+ background:radial-gradient(ellipse at 86% 32%,#224a60 0,transparent 55%),linear-gradient(115deg,#091c2a 15%,#102d40 100%);
+ border-bottom:3px solid #78d9cd;
+}
+.zalla-showcase-grid{
+ display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(24px,5vw,76px);
+ align-items:center;padding-block:clamp(30px,5vw,75px);
+}
+.zalla-showcase-copy{min-width:0}
+.zalla-showcase-kicker{
+ display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+ margin:0 0 16px;color:#a9e3da;font-size:.73rem;font-weight:800;letter-spacing:.11em;
+}
+.zalla-showcase-kicker>span:first-child{width:7px;height:7px;border-radius:50%;background:#a9e3da}
+.zalla-showcase-kicker-line{width:15px;height:1px;background:#a9e3da}
+.zalla-showcase h1{
+ max-width:18ch;margin:0 0 16px;color:#fff;
+ font-size:clamp(2rem,4.35vw,4.4rem);line-height:1.04;letter-spacing:-.043em;font-weight:850;
+ text-wrap:balance;
+}
+.zalla-showcase .lead{max-width:51ch;margin:0 0 22px;color:#d9e7ef;font-size:clamp(.97rem,1.45vw,1.14rem);line-height:1.58}
+.zalla-showcase .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.zalla-showcase .actions .btn{
+ display:inline-flex;justify-content:center;align-items:center;min-height:48px;
+ padding:10px 15px;border-radius:10px;text-decoration:none;font-size:.94rem;
+}
+.zalla-showcase .actions .btn.call{background:#152e42;color:#fff;border:1px solid #91adbd}
+.zalla-showcase .actions .btn.wa{background:#a9e3da;color:#092926;border:1px solid transparent}
+.zalla-showcase .actions .btn:is(:hover,:focus-visible){filter:brightness(1.13)}
+.zalla-showcase-note{margin:12px 0 0;color:#c5d8e4;font-size:.86rem;line-height:1.45}
+.zalla-showcase-photo{
+ position:relative;display:block;min-width:0;height:clamp(310px,34vw,470px);
+ overflow:hidden;border-radius:19px;border:1px solid #ffffff3b;background:#223c4d;color:#fff!important;
+ text-decoration:none!important;box-shadow:0 20px 46px #0005;
+}
+.zalla-showcase-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 49%}
+.zalla-showcase-photo-caption{
+ position:absolute;bottom:0;inset-inline:0;display:flex;gap:10px;justify-content:space-between;align-items:end;
+ padding:32px 16px 13px;background:linear-gradient(transparent,#071923ed 76%);color:#fff;
+}
+.zalla-showcase-photo-caption>span:first-child{display:grid;gap:3px}
+.zalla-showcase-photo-caption small{color:#b4f1e7;letter-spacing:.09em;font-size:.63rem;font-weight:750}
+.zalla-showcase-photo-caption strong{font-size:clamp(.95rem,2vw,1.38rem)}
+.zalla-showcase-arrow{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#103246;font-size:19px}
+.zalla-showcase-shortcuts{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:16px 6px;
+}
+.zalla-showcase-shortcuts a{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:66px;
+ padding:10px 12px;border:1px solid #ccdce3;border-radius:12px;background:#fff;color:#17384b!important;
+ text-decoration:none!important;box-shadow:0 3px 8px #153a4710;
+}
+.zalla-showcase-shortcuts a:hover{background:#eaf7f5;border-color:#76aea6}
+.zalla-showcase-shortcuts strong,.zalla-showcase-shortcuts small{display:block;line-height:1.3}
+.zalla-showcase-shortcuts small{margin-top:3px;color:#415761;font-size:.78rem}
+.zalla-shortcut-num{padding:5px 6px;border-radius:6px;background:#def0ec;color:#1a544d;font-size:.72rem;font-weight:800}
+.zalla-shortcut-arr{font-weight:750}
+.zalla-showcase a:focus-visible,.zalla-showcase-shortcuts a:focus-visible{outline:3px solid #23907e;outline-offset:3px}
+#find-your-town{scroll-margin-top:125px}
+@media(max-width:760px){
+ .zalla-showcase-grid{grid-template-columns:minmax(0,1fr);gap:17px;padding-block:24px 19px}
+ .zalla-showcase h1{max-width:22ch;text-wrap:initial}
+ .zalla-showcase .lead{margin-bottom:15px}
+ .zalla-showcase-kicker{margin-bottom:11px}
+ .zalla-showcase-photo{height:clamp(175px,47vw,250px);border-radius:13px}
+ .zalla-showcase-photo img{object-position:center 55%}
+ .zalla-showcase-shortcuts{grid-template-columns:1fr;margin-block:12px 3px;gap:7px}
+ .zalla-showcase-shortcuts a{min-height:53px;padding:8px 11px}
+}
+@media(max-width:360px){
+ .zalla-showcase .actions .btn{min-height:44px;padding-inline:9px;font-size:.85rem}
+}
+.zalla-showcase .actions .btn{gap:7px;line-height:1.15}
+.zalla-showcase .actions svg{flex:none}
+@media(max-width:430px){.zalla-showcase-number{display:none}}
