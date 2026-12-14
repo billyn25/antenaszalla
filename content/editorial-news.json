@@ -228,5 +228,55 @@
         "url": "https://television.digital.gob.es/atencion-a-la-ciudadania/preguntas-frecuentes"
       }
     ]
+  },
+  {
+    "id": "2026-12-14-durango-etb1-on-tdt-makusi",
+    "slug": "etb1-on-tdt-makusi",
+    "title": "ETB1 ON, TDT y MAKUSI: qué comprobar si no encuentras un programa",
+    "summary": "¿Falta el canal o solo un programa? Distingue la señal de TDT del catálogo de MAKUSI y PRIMERAN antes de volver a sintonizar.",
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "category": "TDT",
+    "provinces": [
+      "bizkaia"
+    ],
+    "announcement": "Durante la feria de Durango, EITB utilizó la televisión y sus plataformas para contenidos distintos. Es un buen ejemplo para distinguir qué estás buscando antes de tocar la antena.",
+    "status": "Si ves otros canales de antena pero la aplicación no abre, empieza por comprobar la conexión. Resintonizar la TDT no descarga aplicaciones ni añade su catálogo.",
+    "sections": [
+      {
+        "heading": "Veo ETB1 ON, pero no encuentro un programa",
+        "paragraphs": [
+          "Busca el nombre y la hora en la programación de EITB. Fíjate si la emisión está anunciada para TDT o para una plataforma. La entrada TV o Antena de tu tele muestra la emisión en directo; en MAKUSI o PRIMERAN buscas contenidos por internet. Resintonizar la TDT no añade ese catálogo.",
+          "Si el mando abre una aplicación o un servicio interactivo en el televisor, esa parte puede necesitar internet aunque hayas entrado desde un canal de antena. El número del mando y el nombre del programa no indican por sí solos si lo estás viendo por TDT."
+        ]
+      },
+      {
+        "heading": "En mi lista ponía ETB3 o ETB4",
+        "paragraphs": [
+          "En marzo de 2026 EITB sustituyó aquellos dos canales por ETB1 ON y ETB2 ON, respectivamente. Si ahora ves los sustitutos, no borres la lista solo porque haya cambiado el nombre. Si falta el canal completo, comprueba que estás en la entrada TV o TDT, anota si faltan otros canales de EITB y compara con otra tele o con una vivienda conectada a la misma antena colectiva."
+        ]
+      },
+      {
+        "heading": "La antena funciona, pero la aplicación no carga",
+        "paragraphs": [
+          "Prueba otra aplicación y comprueba si esa plataforma abre en otro dispositivo conectado. Si las demás emisiones por antena funcionan, revisa antes la conexión, el dispositivo y la disponibilidad del contenido. Si faltan varios canales de antena en distintas tomas, anota cuáles, desde cuándo, en qué municipio y si también les pasa a otros vecinos."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "EITB: programación de ETB1 ON en TDT",
+        "url": "https://www.eitb.eus/es/television/programacion/"
+      },
+      {
+        "name": "EITB: cambio a ETB1 ON y ETB2 ON",
+        "url": "https://www.eitb.eus/es/grupo-eitb/detalle/10179457/etb1-y-etb2-culminan-su-adaptacion-al-entorno-digital-y-lanzan-sus-versiones-digitales-etb1-on-y-etb2-on/"
+      },
+      {
+        "name": "EITB: programación especial de la Azoka de Durango",
+        "url": "https://www.eitb.eus/es/grupo-eitb/detalle/10208775/eitb-junto-a-durangoko-azoka-ano-mas-con-programacion-especial-del-4-al-8-de-diciembre/"
+      }
+    ],
+    "catalogOnly": true
   }
 ]

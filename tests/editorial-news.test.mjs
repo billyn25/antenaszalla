@@ -12,7 +12,7 @@ test('editorial news uses unique stable URLs and dated sourced content',()=>{
  assert.throws(()=>validateEditorialNews([{...a,updated:'2026-02-30'}]),/Metadatos/);
 });
 test('regional articles are not linked from unrelated municipalities',()=>{
- const a=editorialNews[0];const local={...a,id:'regional',slug:'regional',provinces:['bizkaia']};
+ const a=editorialNews.find(a=>!a.provinces.length);const local={...a,id:'regional',slug:'regional',provinces:['bizkaia']};
  assert.deepEqual(selectEditorialNews([local,a],'bizkaia'),[local,a]);
  assert.deepEqual(selectEditorialNews([local,a],'burgos'),[a]);
  assert.deepEqual(selectEditorialNews([local,a],'bizkaia',1),[local]);
@@ -25,4 +25,15 @@ test('local guide selections are stable, varied, relevant and contain only inter
  assert(variants.size>10);const chosen=guidesForLocality(items,routes[0],'bizkaia');assert.deepEqual(chosen,guidesForLocality(items,routes[0],'bizkaia'));
  assert.equal(new Set(chosen.map(a=>a.id)).size,3);assert(!guidesForLocality(items,'/antenas-burgos/pueblo','burgos',99).some(a=>a.id==='local'));
  const html=renderGuideCards(guidePool(items),{full:true});assert(html.includes(OWN_GUIDES_RELEASE));assert(!/href="https?:/.test(html));
+});
+
+
+test('una guía del catálogo no reemplaza las recomendaciones de portada o pueblos',()=>{
+ const a=editorialNews.find(x=>x.catalogOnly);assert(a);
+ assert(guidePool().some(g=>g.id===a.id));
+ assert(renderGuideCards(guidePool(),{full:true}).includes(newsRoute(a)));
+ for(const [route,province] of [['/',null],['/antenas-bizkaia/durango','bizkaia'],['/antenas-burgos/lerma','burgos']]){
+  assert.deepEqual(guidesForLocality(editorialNews,route,province),guidesForLocality(editorialNews.filter(x=>x.id!==a.id),route,province));
+ }
+ assert.throws(()=>validateEditorialNews([{...a,catalogOnly:'yes'}]),/Distribución/);
 });

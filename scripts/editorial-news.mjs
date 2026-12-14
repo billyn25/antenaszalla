@@ -17,6 +17,7 @@ export function validateEditorialNews(items){
   if(!a||!text(a.id,150)||!text(a.slug,120)||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.slug)||ids.has(a.id)||slugs.has(a.slug))throw new Error('ID o URL duplicada/no válida de noticia');
   ids.add(a.id);slugs.add(a.slug);
   if(!text(a.title,150)||!text(a.summary,300)||!date(a.published)||!date(a.updated)||a.updated<a.published||!['TDT','Satélite','UHD','Cobertura'].includes(a.category)||!Array.isArray(a.provinces)||a.provinces.some(p=>!provinces.has(p))||!text(a.status,200)||!text(a.announcement,400))throw new Error('Metadatos incompletos: '+a.id);
+  if(a.catalogOnly!==undefined&&typeof a.catalogOnly!=='boolean')throw new Error('Distribución no válida: '+a.id);
   if(!Array.isArray(a.sources)||a.sources.length<1||a.sources.some(s=>!text(s.name,200)||!https(s.url)))throw new Error('Fuentes no válidas: '+a.id);
   if(!Array.isArray(a.sections)||!a.sections.length||a.sections.some(s=>!text(s.heading,150)||!Array.isArray(s.paragraphs)||!s.paragraphs.length||s.paragraphs.some(p=>!text(p))||(s.table&&(!Array.isArray(s.table.headers)||!s.table.headers.length||s.table.headers.some(x=>!text(x,100))||!Array.isArray(s.table.rows)||!s.table.rows.length||s.table.rows.some(row=>!Array.isArray(row)||row.length!==s.table.headers.length||row.some(x=>!text(x,250)))))))throw new Error('Contenido incompleto: '+a.id);
  }
@@ -35,7 +36,7 @@ export const OWN_GUIDES_RELEASE='20261211-guias-propias';
 export const guidePool=(items=editorialNews)=>[...items.map(a=>({...a,route:newsRoute(a)})),...baseGuides];
 function stableHash(value){let hash=2166136261;for(const c of value)hash=Math.imul(hash^c.charCodeAt(0),16777619);return hash>>>0;}
 export function guidesForLocality(items,route,province,limit=3){
- const eligible=guidePool(items).filter(a=>!province||!a.provinces.length||a.provinces.includes(province));
+ const eligible=guidePool(items).filter(a=>!a.catalogOnly&&(!province||!a.provinces.length||a.provinces.includes(province)));
  return eligible.sort((a,b)=>stableHash(route+'|'+a.id)-stableHash(route+'|'+b.id)||a.id.localeCompare(b.id)).slice(0,limit);
 }
 export function renderGuideCards(items,{full=false,code='',id='guias-propias'}={}){
