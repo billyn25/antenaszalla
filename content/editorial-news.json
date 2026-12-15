@@ -5,7 +5,7 @@
     "title": "No encuentro un canal de Movistar Plus+ en Astra: qué comprobar",
     "summary": "Diagnostica si una señal de pago ha cambiado de frecuencia, se ha retirado o no llega a tu receptor, sin tocar la parabólica innecesariamente.",
     "published": "2026-12-11",
-    "updated": "2026-12-11",
+    "updated": "2026-12-15",
     "category": "Satélite",
     "provinces": [],
     "status": "Ejemplo documentado: cambios registrados en diciembre de 2026; no es una lista completa de frecuencias vigentes.",
@@ -58,6 +58,14 @@
         }
       },
       {
+        "heading": "El receptor conserva el nombre pero el servicio ha cambiado",
+        "paragraphs": [
+          "El 14 de diciembre de 2026 Nowsat informó de la retirada de Canal Sur Andalucía y Canal 24 Horas de 11.156 MHz vertical en Astra 19,2° Este. En el listado de KingOfSat consultado el 15 de diciembre, ese transpondedor seguía activo y los identificadores de servicio (SID) que se habían usado para esos dos canales, 30505 y 30520, figuraban como Movistar Acción y La 2, respectivamente. Ambos constaban como codificados.",
+          "Si la lista guardada conserva el nombre antiguo, puedes encontrar una pantalla negra o un aviso de canal codificado aunque haya señal. Comprueba el nombre del servicio recién encontrado antes de borrar el favorito. Canal Sur Andalucía y Canal 24 Horas se localizan en abierto en 10.847 MHz vertical (DVB-S, 22.000 kS/s, FEC 5/6), con SID 30105 y 30107, respectivamente.",
+          "En una cabecera que selecciona servicios, mide 10.847 MHz a la entrada y comprueba qué SID tiene asignado el módulo antes de editarlo. Si la cabecera convierte la señal a DVB-T, verifica también imagen y sonido en una toma tras ajustar la selección. Cuando el receptor sintoniza directamente la banda satélite que llega a la toma, suele bastar una búsqueda manual del transpondedor."
+        ]
+      },
+      {
         "heading": "Cómo actuar en una vivienda o comunidad",
         "paragraphs": [
           "Si el único canal que ha desaparecido es DAZN MotoGP, no es necesario mover la parabólica ni cambiar el LNB. Comprueba primero la oferta disponible en el receptor de la plataforma. La búsqueda de canales de TDT no recuperará una señal de satélite.",
@@ -73,6 +81,18 @@
       {
         "name": "KingOfSat — cambios de emisiones del 11 de diciembre",
         "url": "https://en.kingofsat.net/news.php"
+      },
+      {
+        "name": "Nowsat — cambio de Canal Sur Andalucía y Canal 24 Horas, 14 de diciembre",
+        "url": "https://nowsat.info/canal-sur-andalucia-y-canal-24-horas-cambian-de-frecuencia-en-astra-1/"
+      },
+      {
+        "name": "KingOfSat — servicios de 11.156 MHz vertical",
+        "url": "https://es.kingofsat.net/tp38"
+      },
+      {
+        "name": "KingOfSat — servicios de 10.847 MHz vertical",
+        "url": "https://es.kingofsat.net/tp58"
       }
     ]
   },
