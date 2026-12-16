@@ -5,11 +5,11 @@
     "title": "No encuentro un canal de Movistar Plus+ en Astra: qué comprobar",
     "summary": "Diagnostica si una señal de pago ha cambiado de frecuencia, se ha retirado o no llega a tu receptor, sin tocar la parabólica innecesariamente.",
     "published": "2026-12-11",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "category": "Satélite",
     "provinces": [],
     "status": "Ejemplo documentado: cambios registrados en diciembre de 2026; no es una lista completa de frecuencias vigentes.",
-    "announcement": "Casos prácticos contrastados a partir de los registros del 10, 11, 14 y 15 de diciembre de 2026.",
+    "announcement": "Registros de diciembre de 2026. La revisión del 16 de diciembre confirma ocho servicios HD en dos frecuencias de Astra.",
     "sections": [
       {
         "heading": "Primero distingue una baja de canal de una avería",
@@ -89,6 +89,28 @@
         }
       },
       {
+        "heading": "Un mismo canal HD en dos frecuencias de Astra",
+        "paragraphs": [
+          "El 16 de diciembre de 2026, los listados de Astra 19,2° Este muestran ocho servicios HD codificados en 11.258,50 MHz (Astra 1P) y 11.435,60 MHz (Astra 1M). Ambos transpondedores usan polarización vertical, DVB-S2 con 8PSK, 22.000 kS/s y FEC 2/3. Algunos equipos muestran 11.436 MHz por redondeo. La emisión en paralelo se documentó en noviembre y sigue sin fecha pública de cese para 11.258,50 MHz.",
+          "Si ves el canal en el descodificador de Movistar Plus+, conserva su sintonía y accede desde la guía del equipo. Si deja de funcionar, comprueba si otros canales HD se ven y consulta al operador si solo falla ese servicio. Una búsqueda manual en un receptor compatible puede mostrar el nombre de la señal. Para verla necesitas acceso autorizado y un equipo compatible. Las dos frecuencias se reciben desde la misma posición orbital.",
+          "En una cabecera comunitaria que selecciona canales, anota la frecuencia y el identificador de servicio (SID) de cada entrada configurada. Comprueba si el equipo recibe 11.435,60 MHz e identifica el servicio esperado. Si hay una incidencia o el operador confirma una migración, verifica con el sistema autorizado que llegan imagen y sonido a una toma antes de dar el ajuste por terminado. Si la cabecera distribuye la banda satélite hasta las viviendas, empieza por medir la señal en una toma y comprobar el receptor.",
+          "Mundoplus publicó el 16 de diciembre una previsión de cierre de tres transpondedores SD el 1 de enero de 2027, sin identificar las frecuencias. Esa fecha sigue pendiente de confirmación por el operador. Si una cabecera aún usa entradas SD, anótalas para poder contrastarlas cuando se publiquen los datos. Mantén en servicio las entradas que funcionen."
+        ],
+        "table": {
+          "headers": ["Servicio HD", "SID en 11.258,50 MHz V", "SID en 11.435,60 MHz V"],
+          "rows": [
+            ["M+ Liga de Campeones", "30900", "30806"],
+            ["M+ Hits", "30902", "30809"],
+            ["M+ Clásicos", "30911", "30814"],
+            ["Caza y Pesca", "30904", "30804"],
+            ["M+ Deportes 1", "30912", "30805"],
+            ["M+ Golf", "30903", "30803"],
+            ["M+ Vamos 3", "30901", "30807"],
+            ["M+ Documentales", "30910", "30815"]
+          ]
+        }
+      },
+      {
         "heading": "Cómo actuar en una vivienda o comunidad",
         "paragraphs": [
           "Si el único canal que ha desaparecido es DAZN MotoGP, no es necesario mover la parabólica ni cambiar el LNB. Comprueba primero la oferta disponible en el receptor de la plataforma. La búsqueda de canales de TDT no recuperará una señal de satélite.",
@@ -128,6 +150,18 @@
       {
         "name": "Movistar — sustitución de equipos SD de satélite por iPlus HD",
         "url": "https://comunidad.movistar.es/discussions/novedades_tv/decos-sd-sat%C3%A9lite/5366924/replies/5366929"
+      },
+      {
+        "name": "KingOfSat — servicios de 11.258,50 MHz vertical",
+        "url": "https://es.kingofsat.tv/tp4"
+      },
+      {
+        "name": "KingOfSat — servicios de 11.435,60 MHz vertical",
+        "url": "https://es.kingofsat.net/tp17334"
+      },
+      {
+        "name": "Mundoplus — seguimiento del 16 de diciembre",
+        "url": "https://www.mundoplus.tv/tv-digital/movistar-plus-acelera-la-transformacion-de-su-television-por-satelite-con-los-primeros-apagados-en-sd/"
       }
     ]
   },
