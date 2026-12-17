@@ -367,5 +367,71 @@
       }
     ],
     "catalogOnly": true
+  },
+  {
+    "id": "2026-12-17-astra-canales-alemanes-hd",
+    "slug": "canales-alemanes-astra-11053-h",
+    "title": "Canales alemanes en Astra: cómo sintonizar 11.053 H y comprobar la toma",
+    "summary": "Localiza los nuevos canales HD en abierto de Astra y distingue el cese de tres señales de ARD de un problema en la toma o la cabecera.",
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "category": "Satélite",
+    "provinces": [],
+    "catalogOnly": true,
+    "status": "Altas anunciadas para el 1 de enero de 2027. Antes de esa fecha, el resultado de una búsqueda puede corresponder a las señales anteriores.",
+    "announcement": "El 15 de diciembre de 2026 Berliner Fernseh Gruppe anunció el inicio de DMF 1 HD, DMF 3 HD y TELEGOLD HD el 1 de enero de 2027. Hasta el 31 de diciembre está previsto que ese transpondedor siga ocupado por ONE HD, tagesschau24 HD y ARD alpha HD.",
+    "sections": [
+      {
+        "heading": "Qué cambia en la lista de canales",
+        "paragraphs": [
+          "Si tienes ONE, tagesschau24 o ARD alpha guardados y dejan de verse al terminar 2026, comprueba la fecha antes de solicitar una revisión de antena. Esas tres señales lineales tienen previsto cesar. Una nueva búsqueda permite añadir los canales anunciados para ese transpondedor, pero no recuperar los que han terminado. Comprueba los nombres de los servicios recién localizados antes de actualizar tus favoritos."
+        ]
+      },
+      {
+        "heading": "Cómo buscar los nuevos canales desde el receptor",
+        "paragraphs": [
+          "Desde el 1 de enero, si tu televisor o receptor sintoniza satélite directamente, selecciona Astra 19,2° Este y abre la búsqueda manual de transpondedores. Introduce los datos publicados y elige una búsqueda de canales en abierto si el menú la ofrece. Guarda primero los canales nuevos y comprueba imagen y sonido antes de reorganizar la lista. Si el equipo recibe los demás transpondedores DVB-S2 y también detecta este, empieza por la búsqueda manual."
+        ],
+        "table": {
+          "headers": [
+            "Posición",
+            "Transpondedor",
+            "Frecuencia y polarización",
+            "Symbol rate",
+            "Sistema"
+          ],
+          "rows": [
+            [
+              "Astra 19,2° Este",
+              "1.039",
+              "11.053 MHz horizontal",
+              "22.000 kS/s",
+              "DVB-S2 / 8PSK, FEC 2/3"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Qué revisar cuando la búsqueda no encuentra señal",
+        "paragraphs": [
+          "En una toma comunitaria, ver canales verticales de Astra no garantiza que también llegue la polarización horizontal. Si tu receptor no detecta 11.053 H, compara con otra toma de satélite que sepas cómo está alimentada y pregunta al mantenedor qué polarizaciones o bandas reparte la instalación. Una búsqueda repetida no puede añadir una señal que no llega al receptor.",
+          "Si la cabecera selecciona canales y los convierte a TDT para distribuirlos a las viviendas, el usuario busca en el modo antena del televisor. El instalador comprueba primero si 11.053 H llega a la entrada de la cabecera, revisa qué servicios están seleccionados y verifica imagen y sonido en una toma tras cambiar la asignación. Con recepción directa y señal disponible basta actualizar la lista."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Berliner Fernseh Gruppe — anuncio del 15 de diciembre de 2026",
+        "url": "https://www.presseportal.de/pm/74836/6410441"
+      },
+      {
+        "name": "TELEGOLD — parámetros de emisión HD",
+        "url": "https://www.telegold.de/telegold-hd/"
+      },
+      {
+        "name": "ARD — cierre de tres canales lineales",
+        "url": "https://www.ard.de/die-ard/presse-kontakt/ard-pressemeldungen/2026/03-04-ard-und-zdf-buendeln-angebote-und-stellen-drei-sender-ein-100.html"
+      }
+    ]
   }
 ]
