@@ -80,11 +80,31 @@
             "Versión HD registrada (MHz, V)"
           ],
           "rows": [
-            ["Movistar Plus+","11.097","10.758,50"],
-            ["M+ Vamos 2","11.097","10.758,50"],
-            ["M+ Liga de Campeones","11.097","11.258,50"],
-            ["#Vamos","11.156","10.817,50"],
-            ["M+ Deportes 2","11.156","10.906"]
+            [
+              "Movistar Plus+",
+              "11.097",
+              "10.758,50"
+            ],
+            [
+              "M+ Vamos 2",
+              "11.097",
+              "10.758,50"
+            ],
+            [
+              "M+ Liga de Campeones",
+              "11.097",
+              "11.258,50"
+            ],
+            [
+              "#Vamos",
+              "11.156",
+              "10.817,50"
+            ],
+            [
+              "M+ Deportes 2",
+              "11.156",
+              "10.906"
+            ]
           ]
         }
       },
@@ -97,16 +117,52 @@
           "Mundoplus publicó el 16 de diciembre una previsión de cierre de tres transpondedores SD el 1 de enero de 2027, sin identificar las frecuencias. Esa fecha sigue pendiente de confirmación por el operador. Si una cabecera aún usa entradas SD, anótalas para poder contrastarlas cuando se publiquen los datos. Mantén en servicio las entradas que funcionen."
         ],
         "table": {
-          "headers": ["Servicio HD", "SID en 11.258,50 MHz V", "SID en 11.435,60 MHz V"],
+          "headers": [
+            "Servicio HD",
+            "SID en 11.258,50 MHz V",
+            "SID en 11.435,60 MHz V"
+          ],
           "rows": [
-            ["M+ Liga de Campeones", "30900", "30806"],
-            ["M+ Hits", "30902", "30809"],
-            ["M+ Clásicos", "30911", "30814"],
-            ["Caza y Pesca", "30904", "30804"],
-            ["M+ Deportes 1", "30912", "30805"],
-            ["M+ Golf", "30903", "30803"],
-            ["M+ Vamos 3", "30901", "30807"],
-            ["M+ Documentales", "30910", "30815"]
+            [
+              "M+ Liga de Campeones",
+              "30900",
+              "30806"
+            ],
+            [
+              "M+ Hits",
+              "30902",
+              "30809"
+            ],
+            [
+              "M+ Clásicos",
+              "30911",
+              "30814"
+            ],
+            [
+              "Caza y Pesca",
+              "30904",
+              "30804"
+            ],
+            [
+              "M+ Deportes 1",
+              "30912",
+              "30805"
+            ],
+            [
+              "M+ Golf",
+              "30903",
+              "30803"
+            ],
+            [
+              "M+ Vamos 3",
+              "30901",
+              "30807"
+            ],
+            [
+              "M+ Documentales",
+              "30910",
+              "30815"
+            ]
           ]
         }
       },
@@ -372,14 +428,14 @@
     "id": "2026-12-17-astra-canales-alemanes-hd",
     "slug": "canales-alemanes-astra-11053-h",
     "title": "Canales alemanes en Astra: cómo sintonizar 11.053 H y comprobar la toma",
-    "summary": "Localiza los nuevos canales HD en abierto de Astra y distingue el cese de tres señales de ARD de un problema en la toma o la cabecera.",
+    "summary": "Comprueba qué canales alemanes cambian en Astra y compara dos frecuencias horizontales para saber si tu toma comunitaria recibe las bandas baja y alta.",
     "published": "2026-12-17",
     "updated": "2026-12-17",
     "category": "Satélite",
     "provinces": [],
     "catalogOnly": true,
-    "status": "Altas anunciadas para el 1 de enero de 2027. Antes de esa fecha, el resultado de una búsqueda puede corresponder a las señales anteriores.",
-    "announcement": "El 15 de diciembre de 2026 Berliner Fernseh Gruppe anunció el inicio de DMF 1 HD, DMF 3 HD y TELEGOLD HD el 1 de enero de 2027. Hasta el 31 de diciembre está previsto que ese transpondedor siga ocupado por ONE HD, tagesschau24 HD y ARD alpha HD.",
+    "status": "wedo TV Movies HD está en abierto desde diciembre de 2026. Las tres altas que relevan a ARD en 11.053 H están previstas para el 1 de enero de 2027.",
+    "announcement": "El 15 de diciembre de 2026 Berliner Fernseh Gruppe anunció el inicio de DMF 1 HD, DMF 3 HD y TELEGOLD HD el 1 de enero de 2027. Hasta el 31 de diciembre está previsto que ese transpondedor siga ocupado por ONE HD, tagesschau24 HD y ARD alpha HD. El 17 de diciembre SatCesc y Digital Fernsehen publicaron la vuelta de wedo TV Movies HD como señal lineal en abierto en 12.604 H.",
     "sections": [
       {
         "heading": "Qué cambia en la lista de canales",
@@ -417,6 +473,32 @@
           "En una toma comunitaria, ver canales verticales de Astra no garantiza que también llegue la polarización horizontal. Si tu receptor no detecta 11.053 H, compara con otra toma de satélite que sepas cómo está alimentada y pregunta al mantenedor qué polarizaciones o bandas reparte la instalación. Una búsqueda repetida no puede añadir una señal que no llega al receptor.",
           "Si la cabecera selecciona canales y los convierte a TDT para distribuirlos a las viviendas, el usuario busca en el modo antena del televisor. El instalador comprueba primero si 11.053 H llega a la entrada de la cabecera, revisa qué servicios están seleccionados y verifica imagen y sonido en una toma tras cambiar la asignación. Con recepción directa y señal disponible basta actualizar la lista."
         ]
+      },
+      {
+        "heading": "Si ves 11.053 H pero no encuentras wedo TV Movies HD",
+        "paragraphs": [
+          "Con una toma satélite y un receptor HD, busca manualmente 12.604 MHz en Astra 19,2° Este. Selecciona la polarización horizontal y los parámetros de la tabla. Si el equipo ofrece un filtro de canales en abierto, puedes activarlo. Comprueba que la entrada nueva muestra imagen y sonido. Una entrada anterior que abre una aplicación puede corresponder al servicio por internet.",
+          "Las dos frecuencias de esta guía son horizontales y usan bandas distintas. Si tu receptor detecta 11.053 H pero 12.604 H muestra cero calidad, pregunta qué bandas llegan a tu toma antes de ajustar la parabólica. En instalaciones individuales con LNB universal, comprueba el tipo de LNB y que el tono de 22 kHz esté en automático. Si la toma es comunitaria, deja la medición y los ajustes de cabecera al mantenedor.",
+          "Para el instalador, comprueba 12.604 H en la entrada de la cabecera y en una toma de usuario si la red reparte señal de satélite. Si la comunidad distribuye una selección de canales convertidos a TDT, verifica si el servicio está incluido y qué módulo lo procesa. En ese caso, el vecino lo busca en modo antena una vez que la cabecera lo distribuye."
+        ],
+        "table": {
+          "headers": [
+            "Servicio",
+            "Posición orbital",
+            "Frecuencia y polarización",
+            "Symbol rate",
+            "Sistema"
+          ],
+          "rows": [
+            [
+              "wedo TV Movies HD",
+              "Astra 19,2° Este",
+              "12.604 MHz horizontal",
+              "22.000 kS/s",
+              "DVB-S / QPSK, FEC 5/6"
+            ]
+          ]
+        }
       }
     ],
     "sources": [
@@ -431,6 +513,18 @@
       {
         "name": "ARD — cierre de tres canales lineales",
         "url": "https://www.ard.de/die-ard/presse-kontakt/ard-pressemeldungen/2026/03-04-ard-und-zdf-buendeln-angebote-und-stellen-drei-sender-ein-100.html"
+      },
+      {
+        "name": "SatCesc — vuelta de wedo TV Movies HD a Astra",
+        "url": "https://satcesc.com/2026/12/17/canal-cine-wedo-tv-movies-astra/"
+      },
+      {
+        "name": "Digital Fernsehen — emisión lineal y datos de recepción",
+        "url": "https://www.digitalfernsehen.de/news/empfang/satellit/weiterer-deutscher-hd-sender-unverschluesselt-auf-astra-gestartet-1193360/"
+      },
+      {
+        "name": "Televes — distribución de polarizaciones y bandas de satélite",
+        "url": "https://www.televes.com/es/cat/faqs?page=5"
       }
     ]
   }
