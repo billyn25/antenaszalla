@@ -428,14 +428,14 @@
     "id": "2026-12-17-astra-canales-alemanes-hd",
     "slug": "canales-alemanes-astra-11053-h",
     "title": "Canales alemanes en Astra: cómo sintonizar 11.053 H y comprobar la toma",
-    "summary": "Comprueba qué canales alemanes cambian en Astra y compara dos frecuencias horizontales para saber si tu toma comunitaria recibe las bandas baja y alta.",
+    "summary": "Identifica qué canales alemanes se retiran de Astra y comprueba con dos frecuencias horizontales si tu toma comunitaria recibe las bandas baja y alta.",
     "published": "2026-12-17",
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "category": "Satélite",
     "provinces": [],
     "catalogOnly": true,
-    "status": "wedo TV Movies HD está en abierto desde diciembre de 2026. Las tres altas que relevan a ARD en 11.053 H están previstas para el 1 de enero de 2027.",
-    "announcement": "El 15 de diciembre de 2026 Berliner Fernseh Gruppe anunció el inicio de DMF 1 HD, DMF 3 HD y TELEGOLD HD el 1 de enero de 2027. Hasta el 31 de diciembre está previsto que ese transpondedor siga ocupado por ONE HD, tagesschau24 HD y ARD alpha HD. El 17 de diciembre SatCesc y Digital Fernsehen publicaron la vuelta de wedo TV Movies HD como señal lineal en abierto en 12.604 H.",
+    "status": "Retirada de diez señales en abierto constatada en diciembre, con versiones HD también afectadas. Las tres altas que relevan a ARD en 11.053 H están previstas para el 1 de enero de 2027.",
+    "announcement": "El 15 de diciembre Berliner Fernseh Gruppe anunció tres altas el 1 de enero de 2027, tras el cese previsto de tres señales de ARD el 31 de diciembre. El 17 de diciembre se documentaron la vuelta de wedo TV Movies HD y la retirada programada de diez canales en abierto, detectada desde el día 16.",
     "sections": [
       {
         "heading": "Qué cambia en la lista de canales",
@@ -499,6 +499,48 @@
             ]
           ]
         }
+      },
+      {
+        "heading": "Si dejaron de verse Xplore, Dyn Sport Mix u otros canales temáticos",
+        "paragraphs": [
+          "El registro de bajas afecta a Xplore, Dyn Sport Mix, One Terra, Deluxe Rap, Deluxe Dance by Kontor, Just Cooking, Just Fishing, Höhenrausch, Crime Time y Serien+ en abierto. Se retiraron también varias emisiones HD. Las frecuencias de la tabla son las que la instalación utilizaba antes del cese.",
+          "Si la entrada guardada muestra pantalla negra aunque el receptor marque calidad, prueba un canal que siga activo en Astra. El medidor puede indicar que aún recibe el transpondedor aunque el contenido de un servicio haya cesado. Si los demás canales funcionan y solo faltan los retirados, resintonizar no recuperará esas emisiones. Algunos pueden seguir por internet, según la plataforma y el país.",
+          "Si también faltan otros canales que siguen activos, comprueba los transpondedores de esos servicios antes de mover la parabólica. En una cabecera que convierte canales a TDT, verifica en la entrada el servicio que quieres distribuir y revisa qué programa tiene asignado el transmodulador. Solo hay que cambiar la asignación si la comunidad decide distribuir otro canal."
+        ],
+        "table": {
+          "headers": [
+            "Recepción anterior en Astra 19,2° Este",
+            "Frecuencia (MHz)",
+            "Polarización",
+            "Symbol rate (kS/s)"
+          ],
+          "rows": [
+            [
+              "En abierto",
+              "12.110",
+              "H",
+              "27.500"
+            ],
+            [
+              "En abierto",
+              "12.610",
+              "V",
+              "22.000"
+            ],
+            [
+              "Versiones HD de plataforma",
+              "12.640",
+              "V",
+              "23.500"
+            ],
+            [
+              "Versiones HD de plataforma",
+              "12.670",
+              "V",
+              "23.500"
+            ]
+          ]
+        }
       }
     ],
     "sources": [
@@ -525,6 +567,22 @@
       {
         "name": "Televes — distribución de polarizaciones y bandas de satélite",
         "url": "https://www.televes.com/es/cat/faqs?page=5"
+      },
+      {
+        "name": "Digital Fernsehen — retirada programada confirmada por Astra",
+        "url": "https://www.digitalfernsehen.de/news/empfang/satellit/massenabschaltung-zehn-free-tv-sender-auf-satellit-astra-weg-1193386/"
+      },
+      {
+        "name": "KingOfSat — bajas registradas el 17 de diciembre",
+        "url": "https://es.kingofsat.tv/news19.2E"
+      },
+      {
+        "name": "Astra — listado de frecuencias anterior a la retirada",
+        "url": "https://astra.de/sites/default/files/2026-12/Alle%20TV%20Sender%20%C3%BCber%2019%2C2%20Grad%20Ost.pdf"
+      },
+      {
+        "name": "LyngSat — parámetros históricos de Serien+",
+        "url": "https://www.lyngsat.com/tvchannels/de/Serien--.html"
       }
     ]
   }
