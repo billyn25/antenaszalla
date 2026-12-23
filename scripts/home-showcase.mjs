@@ -1,4 +1,5 @@
 import {escapeHtml as esc} from './public-seo.mjs';
+import {displayPlaceName} from './seo-metadata.mjs';
 
 // Lookup names only: every result still opens the existing municipality.
 const ALIASES = new Map([
@@ -47,4 +48,30 @@ export function homeShowcase(html) {
  return html.replace(hero,featured)
   .replace(/<nav class="zallatel-page-route wrap" aria-label="Recorre esta página">[\s\S]*?<\/nav>/,'')
   .replace('</head>','<link rel="stylesheet" href="/assets/zalla-home.css?v=20261213"></head>');
+}
+
+// Retain the current featured towns and other links. Add eight final municipal
+// destinations per province, chosen from the largest remaining municipalities.
+// Existing links (even those inside the expandable lists) stay where they are.
+export function expandHomeTownLinks(html, towns, limit=8) {
+ const section=html.match(/<section\b[^>]*\bid="pueblos-destacados"[^>]*>[\s\S]*?<\/section>/)?.[0];
+ if(!section)throw new Error('Falta el directorio de pueblos en portada');
+ const used=new Set([...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([,href])=>href));
+ let groups=0;
+ const updated=section.replace(/<article class="featured-province">[\s\S]*?<\/article>/g,article=>{
+  const province=article.match(/<h3><a href="(\/antenas-[a-z-]+\/)">/)?.[1];
+  const visible=article.match(/<div class="featured-towns">[\s\S]*?<\/div>/)?.[0];
+  if(!province||!visible)throw new Error('Falta el grupo de pueblos de '+(province||'la provincia'));
+  const additions=towns.filter(t=>t.publicPath?.startsWith(province)&&!used.has(t.publicPath)&&Number.isFinite(t.population)&&t.population>=0&&t.name)
+   .sort((a,b)=>b.population-a.population||a.name.localeCompare(b.name,'es')||a.publicPath.localeCompare(b.publicPath))
+   .slice(0,limit);
+  if(additions.length!==limit)throw new Error('Faltan fichas adicionales válidas en '+province);
+  for(const town of additions)used.add(town.publicPath);
+  groups++;
+  const links=additions.map(t=>`<a href="${esc(t.publicPath)}">Antenista en ${esc(displayPlaceName(t.name))}</a>`).join('');
+  return article.replace(visible,visible.slice(0,-6)+links+'</div>');
+ });
+ const provinces=new Set(towns.map(t=>t.publicPath.slice(0,t.publicPath.lastIndexOf('/')+1)));
+ if(groups!==provinces.size)throw new Error('No coinciden los grupos de portada con las provincias del catálogo');
+ return html.replace(section,updated);
 }

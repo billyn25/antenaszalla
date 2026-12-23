@@ -7,7 +7,7 @@ import {compactTownServiceCards} from './service-guides.mjs';
 import {regionalTdtSection} from './town-reception.mjs';
 import {renderLocalWeather,copyLocalWeatherAssets,localWeatherAssetTags} from './local-weather.mjs';
 
-import {homeShowcase,townAliases} from './home-showcase.mjs';
+import {homeShowcase,townAliases,expandHomeTownLinks} from './home-showcase.mjs';
 
 const root=path.resolve(process.env.PRODUCTION_ROOT||'dist');
 const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
@@ -84,7 +84,7 @@ for(const doc of manifest.documents){
   const finder=`<div class="town-finder" data-town-finder data-source="${dataUrl}"><label for="find-your-town">Busca tu pueblo en las 11 provincias</label><div class="town-finder-field"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="find-your-town" type="search" placeholder="Por ejemplo: Zalla, Eibar, Nájera…" autocomplete="off" aria-describedby="town-finder-status"></div><p id="town-finder-status" role="status" aria-live="polite">Escribe al menos dos letras. También puedes elegir una provincia debajo.</p><ul class="town-finder-results" data-town-results hidden></ul></div>`;
   html=html.replace('<div class="basque-coverage"',finder+'<div class="basque-coverage"');
   html=html.replace('</head>','<script src="/assets/town-finder.js?v=20261127" defer></script></head>');
-  html=homeShowcase(html);
+  html=expandHomeTownLinks(homeShowcase(html),towns);
   homeAfter=Buffer.byteLength(html);
  }
  fs.writeFileSync(file,html);
